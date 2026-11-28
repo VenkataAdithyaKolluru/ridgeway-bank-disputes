@@ -19,21 +19,38 @@ export function Chatbot({ caseId, me }: { caseId?: string | undefined; me: Me })
     { from: 'bot', text: `Hi ${(me.displayName ?? me.userId).split(' ')[0]} — ask me about your current stage, deadlines, Critic checks, or navigation. Card numbers are never allowed.` },
   ]);
 
-  const ask = async (qText: string) => {
+  const logRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (logRef.current) logRef.current.scrollTop = logRef.current.scrollHeight;
+  }, [msgs, open]);
+
+  const ask = async (qText: string, overrideCaseId?: string) => {
     const clean = qText.trim();
     if (!clean || busy) return;
     setInput('');
     setMsgs((m) => [...m, { from: 'user', text: clean }]);
     setBusy(true);
+    const targetCase = overrideCaseId ?? caseId;
     try {
       const r = await api<{ reply: string; suggestedLinks: { label: string; href: string }[] }>('POST', '/v1/assistant/chat', {
-        message: clean, ...(caseId ? { caseId } : {}),
+        message: clean, ...(targetCase ? { caseId: targetCase } : {}),
       });
       setMsgs((m) => [...m, { from: 'bot', text: r.reply, links: r.suggestedLinks }]);
     } catch (e) {
       setMsgs((m) => [...m, { from: 'bot', text: (e as ApiError).message }]);
     } finally { setBusy(false); }
   };
+
+  useEffect(() => {
+    const handler = (ev: Event) => {
+      const detail = (ev as CustomEvent<{ question?: string; caseId?: string }>).detail;
+      setOpen(true);
+      if (detail?.question) void ask(detail.question, detail.caseId);
+    };
+    window.addEventListener('rw:ask-copilot', handler);
+    return () => window.removeEventListener('rw:ask-copilot', handler);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [caseId]);
 
   if (!open) {
     return (
@@ -55,7 +72,7 @@ export function Chatbot({ caseId, me }: { caseId?: string | undefined; me: Me })
       <div className="copilot-chips">
         {QUICK_PROMPTS.map((p) => <button key={p} type="button" className="small" disabled={busy} onClick={() => void ask(p)}>{p}</button>)}
       </div>
-      <div className="copilot-log" aria-live="polite">
+      <div className="copilot-log" ref={logRef} aria-live="polite">
         {msgs.map((m, i) => (
           <div key={i} className={`chat-msg ${m.from}`}>
             <div>{m.text}</div>

@@ -4,13 +4,13 @@ import { DETAIL_LABEL, isFlagged, type EmailRow } from './ContactEmails';
 
 // Contact agent dashboard: what needs action now, and the agent's own recent disputes.
 // What the platform found, and what the agent does about it. These emails are never raised from here.
-function flagAdvice(e: EmailRow): { found: string; action: string } {
-  if (e.panDetected) return { found: 'The customer included a card number.', action: 'Do not copy it anywhere. Ask the customer to resend the email without card details, and tell an analyst.' };
-  if (e.injectionMarkers) return { found: 'The email contains instructions aimed at the system.', action: 'Its text is not used. Tell an analyst, who will review it.' };
-  if (e.malwareDetected) return { found: 'An attachment failed the malware check.', action: 'Do not open the attachment. Tell an analyst.' };
-  return { found: 'The platform flagged this email for review.', action: 'Tell an analyst.' };
+function flagAdvice(e: EmailRow): { tag: string; tone: string; found: string; action: string } {
+  if (e.panDetected) return { tag: 'Card number redacted', tone: 'risk-overdue', found: 'Customer included a full card number.', action: 'Do not copy it anywhere. Ask the customer to resend without card details, and notify an analyst.' };
+  if (e.injectionMarkers) return { tag: 'Instruction-like text', tone: 'risk-at_risk', found: 'Email contains instructions aimed at the AI/system.', action: 'Text is quarantined and ignored. Notify an analyst to review.' };
+  if (e.malwareDetected) return { tag: 'Malware blocked', tone: 'risk-overdue', found: 'An attachment failed the malware scan.', action: 'Do not open the attachment. Notify an analyst.' };
+  return { tag: 'Flagged', tone: 'risk-at_risk', found: 'Held back for safety review.', action: 'Notify an analyst.' };
 }
-const titleOf = (e: EmailRow) => (e.subject === '[redacted]' ? `Email ${e.id}` : e.subject);
+const titleOf = (e: EmailRow) => (e.subject === '[redacted]' ? `Email ${e.id}` : `${e.id} · ${e.subject}`);
 
 export function ContactHome({ me }: { me: Me }) {
   const emails = useAsync(() => api<EmailRow[]>('GET', '/v1/emails'), []);
@@ -43,14 +43,17 @@ export function ContactHome({ me }: { me: Me }) {
         <h3 id="urgent">Urgent: flagged emails ({urgent.length})</h3>
         <p className="small muted">The platform held these emails back. They are not used for disputes. Each one needs the action shown.</p>
         {emails.loading && !emails.data ? <Loading /> : emails.error ? <ErrorState error={emails.error} retry={emails.reload} /> : urgent.length === 0 ? <Empty>No urgent emails.</Empty> : (
-          <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+          <ul className="flagged-list">
             {urgent.map((e) => {
               const advice = flagAdvice(e);
               return (
-                <li key={e.id} style={{ padding: '10px 0', borderBottom: '1px solid var(--border)' }}>
-                  <strong>{titleOf(e)}</strong>
+                <li key={e.id} className="flagged-item">
+                  <div className="row" style={{ justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
+                    <strong className="mono" style={{ fontSize: 13 }}>{titleOf(e)}</strong>
+                    <span className={`chip ${advice.tone}`}>{advice.tag}</span>
+                  </div>
                   <div className="small">{advice.found}</div>
-                  <div className="small" style={{ color: 'var(--danger)' }}>{advice.action}</div>
+                  <div className="small" style={{ color: 'var(--danger)', fontWeight: 500 }}>Action: {advice.action}</div>
                 </li>
               );
             })}

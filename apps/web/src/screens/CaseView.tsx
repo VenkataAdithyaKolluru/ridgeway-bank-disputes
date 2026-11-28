@@ -127,6 +127,11 @@ export function CaseView({ id, me }: { id: string; me: Me }) {
                 {stageAgent.checklist.map((pt) => <li key={pt}>{pt}</li>)}
               </ul>
               <p className="small muted">{stageAgent.coachingTip}</p>
+              <div className="row" style={{ marginTop: 8, flexWrap: 'wrap', gap: 6 }}>
+                <button type="button" className="small" onClick={() => window.dispatchEvent(new CustomEvent('rw:ask-copilot', { detail: { question: 'What do I do at this stage?', caseId: c.id } }))}>Ask AI: What do I do?</button>
+                <button type="button" className="small" onClick={() => window.dispatchEvent(new CustomEvent('rw:ask-copilot', { detail: { question: 'Explain Critic findings', caseId: c.id } }))}>Ask AI: Explain Critic</button>
+                <button type="button" className="small" onClick={() => window.dispatchEvent(new CustomEvent('rw:ask-copilot', { detail: { question: 'Deadlines and SLA', caseId: c.id } }))}>Ask AI: Deadlines</button>
+              </div>
             </section>
           )}
           <CustomerInfoPanel c={c} has={has} busy={busy} send={send} />
@@ -310,7 +315,10 @@ function GatePanel({ c, codes, assistants, hints, isolation, has, meRoles, busy,
           <div className="field"><label htmlFor="rsn">Reason</label><input id="rsn" value={reason} onChange={(e) => setReason(e.target.value)} placeholder="At least 10 characters, for example the RBI window" aria-describedby="rsn-hint" /><span id="rsn-hint" className="small muted">Required, at least 10 characters.</span></div>
         </div>
         {!has('approver') && <p className="small muted">An approver records this decision.</p>}
-        <button className="primary" disabled={busy || !has('approver') || !decision || reason.trim().length < 10} onClick={approve}>Record decision <kbd>a</kbd></button>
+        <div className="row">
+          <button className="primary" disabled={busy || !has('approver') || !decision || reason.trim().length < 10} onClick={approve}>Record decision <kbd>a</kbd></button>
+          {DEMO_TOOLS && has('approver') && <button type="button" className="ghost small" onClick={() => { if (!decision) setDecision('grant'); setReason('Within the RBI shadow credit window'); }}>Fill sample reason</button>}
+        </div>
       </>
     );
   } else if (c.status === 'awaiting_h3') {
@@ -447,7 +455,9 @@ function SidePanels({ c, isolated, has, busy, send, reload }: { c: DisputeCase; 
   };
   const [attBusy, setAttBusy] = useState(false);
   const open = !['closed', 'withdrawn', 'handed_off_fraud'].includes(c.status);
-  const preFiling = !['filed', 'awaiting_h6_maker', 'awaiting_h6_checker', 'awaiting_final_letter'].includes(c.status);
+  const showEvidence = ['gathering_evidence', 'awaiting_h3'].includes(c.status);
+  const showLetterReq = ['awaiting_h1', 'awaiting_h3'].includes(c.status);
+  const showWithdraw = ['categorising', 'awaiting_h1'].includes(c.status) || (has('contact_agent') && !['filed', 'awaiting_h6_maker', 'awaiting_h6_checker', 'awaiting_final_letter'].includes(c.status));
   const toggleMissing = (f: string) => setMissingFields((prev) => (prev.includes(f) ? prev.filter((x) => x !== f) : [...prev, f]));
   const attach = async () => {
     if (!attName.trim() || !attText.trim()) return;
@@ -464,7 +474,7 @@ function SidePanels({ c, isolated, has, busy, send, reload }: { c: DisputeCase; 
   };
   return (
     <>
-      {!isolated && (
+      {!isolated && showEvidence && (
         <section className="panel" aria-labelledby="att">
         <h3 id="att">Evidence attachments</h3>
         {DEMO_TOOLS && (() => {
@@ -509,7 +519,7 @@ function SidePanels({ c, isolated, has, busy, send, reload }: { c: DisputeCase; 
         )}
       </section>
       )}
-      {!isolated && open && has('analyst', 'approver', 'contact_agent') && (
+      {!isolated && open && showLetterReq && has('analyst', 'approver', 'contact_agent') && (
         <section className="panel" aria-labelledby="ltr">
           <h3 id="ltr">Request a letter</h3>
           <p className="small muted" style={{ marginBottom: 6 }}>Drafts a customer letter from an approved template. The letter then needs approval at H5 before it is sent.</p><div className="row"><label htmlFor="purpose" className="sr-only">Letter purpose</label><select id="purpose" value={purpose} onChange={(e) => setPurpose(e.target.value)}>{['acknowledgement', 'missing_information', 'temporary_credit', 'withdrawal'].map((p) => <option key={p} value={p}>{label(p)}</option>)}</select><button disabled={busy || (purpose === 'missing_information' && missingFields.length === 0)} onClick={() => void send({ type: 'RequestLetter', purpose, ...(purpose === 'missing_information' ? { missingFields } : {}) }, 'Letter drafted from an approved template')}>Draft from template</button></div>
@@ -528,7 +538,7 @@ function SidePanels({ c, isolated, has, busy, send, reload }: { c: DisputeCase; 
           <p className="small muted" style={{ marginTop: 4 }}>Letters are filled from approved templates and the case record only, then approved by a person.</p>
         </section>
       )}
-      {open && preFiling && has('analyst', 'contact_agent') && (!isolated || has('contact_agent')) && (
+      {open && showWithdraw && has('analyst', 'contact_agent') && (!isolated || has('contact_agent')) && (
         <section className="panel" aria-labelledby="wd">
           <h3 id="wd">Customer recognises the payment</h3>
           <div className="row"><label htmlFor="wr" className="sr-only">Reason</label><input id="wr" placeholder="What the customer said" value={wReason} onChange={(e) => setWReason(e.target.value)} /><button disabled={busy || wReason.trim().length < 3} onClick={() => void send({ type: 'Withdraw', reason: wReason }, 'Dispute withdrawn')}>Withdraw dispute</button></div>
@@ -538,7 +548,12 @@ function SidePanels({ c, isolated, has, busy, send, reload }: { c: DisputeCase; 
         <section className="panel" aria-labelledby="nt">
           <h3 id="nt">Notes</h3>
           {c.notes.length === 0 ? <p className="small muted">No notes.</p> : <ul className="small" style={{ paddingLeft: 16, margin: '0 0 8px' }}>{c.notes.map((n, i) => <li key={i}><span className="mono">{n.by}</span> · {when(n.at)}: {n.text}</li>)}</ul>}
-          <div className="row"><label htmlFor="note" className="sr-only">Add a note</label><input id="note" value={note} onChange={(e) => setNote(e.target.value)} placeholder="Add a note (no card numbers)" style={{ flex: 1 }} /><button disabled={busy || !note.trim()} onClick={() => { void send({ type: 'AddNote', text: note }, 'Note added'); setNote(''); }}>Add</button></div>
+          <div className="row">
+            <label htmlFor="note" className="sr-only">Add a note</label>
+            <input id="note" value={note} onChange={(e) => setNote(e.target.value)} placeholder="Add a note (no card numbers)" style={{ flex: 1 }} />
+            {DEMO_TOOLS && <button type="button" className="ghost small" onClick={() => setNote('Verified customer statement and merchant descriptor.')}>Fill sample</button>}
+            <button disabled={busy || !note.trim()} onClick={() => { void send({ type: 'AddNote', text: note }, 'Note added'); setNote(''); }}>Add</button>
+          </div>
         </section>
       )}
     </>

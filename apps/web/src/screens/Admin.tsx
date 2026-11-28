@@ -116,6 +116,15 @@ export function Admin({ me }: { me: Me }) {
             <textarea id="rule-json" value={ruleJson} onChange={(e) => setRuleJson(e.target.value)} placeholder='Paste candidate RuleTable JSON (version, effectiveFrom, approvedBy, networks)...' />
             <div className="row" style={{ marginTop: 8 }}>
               <button disabled={busy || !ruleJson.trim()} onClick={() => void simulate()}>Simulate impact</button>
+              <button type="button" className="ghost small" onClick={() => setRuleJson(JSON.stringify({
+                version: '2099.01',
+                effectiveFrom: '2099-01-01',
+                approvedBy: ['network.liaison', 'compliance.officer'],
+                networks: {
+                  NETWORK_A: { reasonCodes: [{ code: 'A-10', label: 'Goods or services not received', categories: ['not_received'], chargebackWindowDays: 90, representmentWindowDays: 45, evidence: [{ id: 'receipt', label: 'Order confirmation', required: true }] }] },
+                  NETWORK_B: { reasonCodes: [{ code: 'B-20', label: 'Duplicate processing', categories: ['duplicate'], chargebackWindowDays: 90, representmentWindowDays: 45, evidence: [{ id: 'statement', label: 'Duplicate statement entry', required: true }] }] },
+                },
+              }, null, 2))}>Load sample rule table</button>
               {impact && <span className={`chip ${impact.safeToSubmit ? 'critic-pass' : 'risk-overdue'}`}>{impact.safeToSubmit ? 'Safe to submit' : 'Issues detected'}</span>}
             </div>
             {impact && (

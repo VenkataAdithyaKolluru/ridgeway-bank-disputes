@@ -133,7 +133,13 @@ export function Batch({ me }: { me: Me }) {
             <input id="csv-file" type="file" accept=".csv,.txt,text/csv,text/plain" onChange={async (e) => { const f = e.target.files?.[0]; if (f) setCsv(await f.text()); e.target.value = ''; }} />
           </div>
           <textarea id="csv" value={csv} onChange={(e) => setCsv(e.target.value)} placeholder="case_ref,outcome,rebuttal_note" aria-label="Network response file contents" />
-          <button style={{ marginTop: 8 }} disabled={busy || !csv.trim()} onClick={() => void run(async () => { const r = await api<{ applied: number; rejected: string[] }>('POST', '/v1/network-responses', { csv }); setCsv(''); if (r.rejected.length) throw new ApiError(422, `${r.applied} applied; rejected: ${r.rejected.join('; ')}`); }, 'Response file applied')}>Apply response file</button>
+          <div className="row" style={{ marginTop: 8 }}>
+            <button disabled={busy || !csv.trim()} onClick={() => void run(async () => { const r = await api<{ applied: number; rejected: string[] }>('POST', '/v1/network-responses', { csv }); setCsv(''); if (r.rejected.length) throw new ApiError(422, `${r.applied} applied; rejected: ${r.rejected.join('; ')}`); }, 'Response file applied')}>Apply response file</button>
+            <button type="button" className="ghost small" onClick={() => {
+              const rows = (batch?.items ?? []).filter((i) => i.decision === 'approved').map((i) => `${i.caseId},won,Accepted by merchant acquirer`);
+              setCsv(['case_ref,outcome,rebuttal_note', ...(rows.length ? rows : ['D-SAMPLE-001,won,Accepted by merchant acquirer'])].join('\n'));
+            }}>Fill sample CSV</button>
+          </div>
         </section>
       )}
     </section>
