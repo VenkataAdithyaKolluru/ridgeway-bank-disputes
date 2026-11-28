@@ -2,7 +2,7 @@
 // Nothing here ever contains a card number: samples use tokens, and sample files are plain text.
 import { api } from './api';
 
-export const DEMO_TOOLS = import.meta.env.MODE !== 'production' && import.meta.env.VITE_DEMO_TOOLS !== 'false';
+export const DEMO_TOOLS = import.meta.env.VITE_DEMO_TOOLS === 'true' || (import.meta.env.MODE !== 'production' && import.meta.env.VITE_DEMO_TOOLS !== 'false');
 
 export type SampleTxn = {
   transactionId: string; cardToken: string; customerRef: string; transactionDate: string; amountMinor: number; currency: string;

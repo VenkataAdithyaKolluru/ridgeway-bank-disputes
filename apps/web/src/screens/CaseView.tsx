@@ -134,12 +134,21 @@ export function CaseView({ id, me }: { id: string; me: Me }) {
               </div>
             </section>
           )}
-          <CustomerInfoPanel c={c} has={has} busy={busy} send={send} />
+          {c.status === 'awaiting_customer_info' && <CustomerInfoPanel c={c} has={has} busy={busy} send={send} />}
           <GatePanel key={`${c.id}:${c.status}:${c.version}`} c={c} codes={reasonCodes} assistants={assistants} hints={evidenceHints ?? {}} isolation={isolation} has={has} meRoles={me.roles} busy={busy} send={send} />
           {!isolation?.isolated && c.letters.filter((l) => l.status === 'awaiting_h5').map((l, idx) => (
             <LetterPanel key={l.letterId} l={l} has={has} busy={busy} send={send} meId={me.userId} allowShortcut={idx === 0 && !['awaiting_h2', 'awaiting_h6_checker'].includes(c.status)} />
           ))}
           <SidePanels c={c} isolated={Boolean(isolation?.isolated)} has={has} busy={busy} send={send} reload={q.reload} />
+          {!isolation?.isolated && c.status !== 'awaiting_customer_info' && (
+            <details className="panel" style={{ marginTop: 12 }}>
+              <summary style={{ cursor: 'pointer', fontWeight: 600 }}>Additional case actions &amp; notes (optional)</summary>
+              <div style={{ marginTop: 12 }}>
+                <CustomerInfoPanel c={c} has={has} busy={busy} send={send} />
+                <OptionalSidePanels c={c} has={has} busy={busy} send={send} />
+              </div>
+            </details>
+          )}
         </div>
       </div>
 
@@ -348,6 +357,7 @@ function GatePanel({ c, codes, assistants, hints, isolation, has, meRoles, busy,
             );
           })}
         </ul>
+        {unmetRequired && <p className="notice small" style={{ marginTop: 8 }}>Step 2 locked: attach all required evidence in Step 1 below to unlock filing confirmation.</p>}
         <div className="row" style={{ marginTop: 8 }}>
           <button className="primary" disabled={busy || !has('analyst') || !ecode || !items.length || unmetRequired} onClick={confirm}>Confirm and queue for filing <kbd>c</kbd></button>
           {Boolean(assistants?.missingRequiredCount) && has('analyst', 'contact_agent') && (
@@ -442,10 +452,6 @@ const MISSING_FIELDS = ['transaction reference', 'transaction date', 'amount', '
 
 function SidePanels({ c, isolated, has, busy, send, reload }: { c: DisputeCase; isolated: boolean; has: Has; busy: boolean; send: Send; reload: () => void }) {
   const toast = useToast();
-  const [note, setNote] = useState('');
-  const [purpose, setPurpose] = useState('acknowledgement');
-  const [missingFields, setMissingFields] = useState<string[]>([]);
-  const [wReason, setWReason] = useState('');
   const [attName, setAttName] = useState('');
   const [attText, setAttText] = useState('');
   // Text files only. The server still refuses any attachment that contains a card number.
@@ -456,9 +462,6 @@ function SidePanels({ c, isolated, has, busy, send, reload }: { c: DisputeCase; 
   const [attBusy, setAttBusy] = useState(false);
   const open = !['closed', 'withdrawn', 'handed_off_fraud'].includes(c.status);
   const showEvidence = ['gathering_evidence', 'awaiting_h3'].includes(c.status);
-  const showLetterReq = ['awaiting_h1', 'awaiting_h3'].includes(c.status);
-  const showWithdraw = ['categorising', 'awaiting_h1'].includes(c.status) || (has('contact_agent') && !['filed', 'awaiting_h6_maker', 'awaiting_h6_checker', 'awaiting_final_letter'].includes(c.status));
-  const toggleMissing = (f: string) => setMissingFields((prev) => (prev.includes(f) ? prev.filter((x) => x !== f) : [...prev, f]));
   const attach = async () => {
     if (!attName.trim() || !attText.trim()) return;
     setAttBusy(true);
@@ -472,54 +475,66 @@ function SidePanels({ c, isolated, has, busy, send, reload }: { c: DisputeCase; 
       toast((e as ApiError).message, 'error');
     } finally { setAttBusy(false); }
   };
+  if (isolated || !showEvidence) return null;
+  return (
+    <section className="panel" aria-labelledby="att">
+      <h3 id="att">Step 1 · Attach required evidence</h3>
+      {DEMO_TOOLS && (() => {
+        // Demo only: prepares a plain-text sample for the next required item that is not yet matched. Tokens only.
+        const next = (c.evidenceSuggestion?.proposal.items ?? []).find((i) => i.required && !i.satisfiedBy);
+        if (!next) return null;
+        const sample = sampleDocument(next.label, {
+          transactionId: c.intake.transactionId, cardToken: c.intake.cardToken, customerRef: c.intake.customerRef,
+          transactionDate: c.intake.transactionDate, amountMinor: c.intake.amountMinor, currency: c.intake.currency,
+          tradingName: c.merchant?.tradingName ?? 'Merchant', location: c.merchant?.location ?? '', descriptorOnStatement: c.merchant?.descriptorOnStatement ?? '',
+        });
+        return (
+          <p style={{ margin: '6px 0' }}>
+            <button type="button" className="ghost small" onClick={() => { setAttName(sample.name); setAttText(sample.text); }}>
+              Attach sample file for “{next.label}”
+            </button>
+          </p>
+        );
+      })()}
+      {c.attachments.length === 0 ? <p className="small muted">No attachments yet.</p> : (
+        <ul className="small" style={{ paddingLeft: 16, margin: '0 0 8px' }}>
+          {c.attachments.map((a) => <li key={a.id}><span className="mono">{a.name}</span> ({a.kind})</li>)}
+        </ul>
+      )}
+      {open && has('analyst', 'contact_agent') && (
+        <div style={{ marginTop: 8 }}>
+          <div className="row">
+            <label htmlFor="att-name" className="sr-only">Attachment file name</label>
+            <input id="att-name" value={attName} onChange={(e) => setAttName(e.target.value)} placeholder="File name (e.g. receipt.txt)" style={{ flex: 1 }} />
+          </div>
+          <div className="row" style={{ marginTop: 6 }}>
+            <label htmlFor="att-text" className="sr-only">Attachment summary or text</label>
+            <input id="att-text" value={attText} onChange={(e) => setAttText(e.target.value)} placeholder="Evidence text or summary (no card numbers)" style={{ flex: 1 }} />
+            <button disabled={busy || attBusy || !attName.trim() || !attText.trim()} onClick={() => void attach()}>Attach</button>
+          </div>
+          <div className="row" style={{ marginTop: 6 }}>
+            <label className="small" htmlFor="att-file">Or load a text file (.txt, .csv, .eml, .md, .json):</label>
+            <input id="att-file" type="file" accept=".txt,.csv,.eml,.md,.json,text/plain,text/csv" onChange={(e) => { const f = e.target.files?.[0]; if (f) void loadAttachmentFile(f, setAttName, setAttText); e.target.value = ''; }} />
+          </div>
+          <p className="small muted" style={{ marginTop: 4 }}>PDFs and images are not read by the platform. Attach them in the source system and summarise them in the text box.</p>
+        </div>
+      )}
+    </section>
+  );
+}
+
+function OptionalSidePanels({ c, has, busy, send }: { c: DisputeCase; has: Has; busy: boolean; send: Send }) {
+  const [note, setNote] = useState('');
+  const [purpose, setPurpose] = useState('acknowledgement');
+  const [missingFields, setMissingFields] = useState<string[]>([]);
+  const [wReason, setWReason] = useState('');
+  const open = !['closed', 'withdrawn', 'handed_off_fraud'].includes(c.status);
+  const showLetterReq = ['awaiting_h1', 'awaiting_h3'].includes(c.status);
+  const showWithdraw = ['categorising', 'awaiting_h1'].includes(c.status) || (has('contact_agent') && !['filed', 'awaiting_h6_maker', 'awaiting_h6_checker', 'awaiting_final_letter'].includes(c.status));
+  const toggleMissing = (f: string) => setMissingFields((prev) => (prev.includes(f) ? prev.filter((x) => x !== f) : [...prev, f]));
   return (
     <>
-      {!isolated && showEvidence && (
-        <section className="panel" aria-labelledby="att">
-        <h3 id="att">Evidence attachments</h3>
-        {DEMO_TOOLS && (() => {
-          // Demo only: prepares a plain-text sample for the next required item that is not yet matched. Tokens only.
-          const next = (c.evidenceSuggestion?.proposal.items ?? []).find((i) => i.required && !i.satisfiedBy);
-          if (!next) return null;
-          const sample = sampleDocument(next.label, {
-            transactionId: c.intake.transactionId, cardToken: c.intake.cardToken, customerRef: c.intake.customerRef,
-            transactionDate: c.intake.transactionDate, amountMinor: c.intake.amountMinor, currency: c.intake.currency,
-            tradingName: c.merchant?.tradingName ?? 'Merchant', location: c.merchant?.location ?? '', descriptorOnStatement: c.merchant?.descriptorOnStatement ?? '',
-          });
-          return (
-            <p style={{ margin: '6px 0' }}>
-              <button type="button" className="ghost small" onClick={() => { setAttName(sample.name); setAttText(sample.text); }}>
-                Attach sample file for “{next.label}”
-              </button>
-            </p>
-          );
-        })()}
-        {c.attachments.length === 0 ? <p className="small muted">No attachments yet.</p> : (
-          <ul className="small" style={{ paddingLeft: 16, margin: '0 0 8px' }}>
-            {c.attachments.map((a) => <li key={a.id}><span className="mono">{a.name}</span> ({a.kind})</li>)}
-          </ul>
-        )}
-        {open && has('analyst', 'contact_agent') && (
-          <div style={{ marginTop: 8 }}>
-            <div className="row">
-              <label htmlFor="att-name" className="sr-only">Attachment file name</label>
-              <input id="att-name" value={attName} onChange={(e) => setAttName(e.target.value)} placeholder="File name (e.g. receipt.txt)" style={{ flex: 1 }} />
-            </div>
-            <div className="row" style={{ marginTop: 6 }}>
-              <label htmlFor="att-text" className="sr-only">Attachment summary or text</label>
-              <input id="att-text" value={attText} onChange={(e) => setAttText(e.target.value)} placeholder="Evidence text or summary (no card numbers)" style={{ flex: 1 }} />
-              <button disabled={busy || attBusy || !attName.trim() || !attText.trim()} onClick={() => void attach()}>Attach</button>
-            </div>
-            <div className="row" style={{ marginTop: 6 }}>
-              <label className="small" htmlFor="att-file">Or load a text file (.txt, .csv, .eml, .md, .json):</label>
-              <input id="att-file" type="file" accept=".txt,.csv,.eml,.md,.json,text/plain,text/csv" onChange={(e) => { const f = e.target.files?.[0]; if (f) void loadAttachmentFile(f, setAttName, setAttText); e.target.value = ''; }} />
-            </div>
-            <p className="small muted" style={{ marginTop: 4 }}>PDFs and images are not read by the platform. Attach them in the source system and summarise them in the text box.</p>
-          </div>
-        )}
-      </section>
-      )}
-      {!isolated && open && showLetterReq && has('analyst', 'approver', 'contact_agent') && (
+      {open && showLetterReq && has('analyst', 'approver', 'contact_agent') && (
         <section className="panel" aria-labelledby="ltr">
           <h3 id="ltr">Request a letter</h3>
           <p className="small muted" style={{ marginBottom: 6 }}>Drafts a customer letter from an approved template. The letter then needs approval at H5 before it is sent.</p><div className="row"><label htmlFor="purpose" className="sr-only">Letter purpose</label><select id="purpose" value={purpose} onChange={(e) => setPurpose(e.target.value)}>{['acknowledgement', 'missing_information', 'temporary_credit', 'withdrawal'].map((p) => <option key={p} value={p}>{label(p)}</option>)}</select><button disabled={busy || (purpose === 'missing_information' && missingFields.length === 0)} onClick={() => void send({ type: 'RequestLetter', purpose, ...(purpose === 'missing_information' ? { missingFields } : {}) }, 'Letter drafted from an approved template')}>Draft from template</button></div>
@@ -538,24 +553,22 @@ function SidePanels({ c, isolated, has, busy, send, reload }: { c: DisputeCase; 
           <p className="small muted" style={{ marginTop: 4 }}>Letters are filled from approved templates and the case record only, then approved by a person.</p>
         </section>
       )}
-      {open && showWithdraw && has('analyst', 'contact_agent') && (!isolated || has('contact_agent')) && (
+      {open && showWithdraw && has('analyst', 'contact_agent') && (
         <section className="panel" aria-labelledby="wd">
           <h3 id="wd">Customer recognises the payment</h3>
           <div className="row"><label htmlFor="wr" className="sr-only">Reason</label><input id="wr" placeholder="What the customer said" value={wReason} onChange={(e) => setWReason(e.target.value)} /><button disabled={busy || wReason.trim().length < 3} onClick={() => void send({ type: 'Withdraw', reason: wReason }, 'Dispute withdrawn')}>Withdraw dispute</button></div>
         </section>
       )}
-      {!isolated && (
-        <section className="panel" aria-labelledby="nt">
-          <h3 id="nt">Notes</h3>
-          {c.notes.length === 0 ? <p className="small muted">No notes.</p> : <ul className="small" style={{ paddingLeft: 16, margin: '0 0 8px' }}>{c.notes.map((n, i) => <li key={i}><span className="mono">{n.by}</span> · {when(n.at)}: {n.text}</li>)}</ul>}
-          <div className="row">
-            <label htmlFor="note" className="sr-only">Add a note</label>
-            <input id="note" value={note} onChange={(e) => setNote(e.target.value)} placeholder="Add a note (no card numbers)" style={{ flex: 1 }} />
-            {DEMO_TOOLS && <button type="button" className="ghost small" onClick={() => setNote('Verified customer statement and merchant descriptor.')}>Fill sample</button>}
-            <button disabled={busy || !note.trim()} onClick={() => { void send({ type: 'AddNote', text: note }, 'Note added'); setNote(''); }}>Add</button>
-          </div>
-        </section>
-      )}
+      <section className="panel" aria-labelledby="nt">
+        <h3 id="nt">Notes</h3>
+        {c.notes.length === 0 ? <p className="small muted">No notes.</p> : <ul className="small" style={{ paddingLeft: 16, margin: '0 0 8px' }}>{c.notes.map((n, i) => <li key={i}><span className="mono">{n.by}</span> · {when(n.at)}: {n.text}</li>)}</ul>}
+        <div className="row">
+          <label htmlFor="note" className="sr-only">Add a note</label>
+          <input id="note" value={note} onChange={(e) => setNote(e.target.value)} placeholder="Add a note (no card numbers)" style={{ flex: 1 }} />
+          {DEMO_TOOLS && <button type="button" className="ghost small" onClick={() => setNote('Verified customer statement and merchant descriptor.')}>Fill sample</button>}
+          <button disabled={busy || !note.trim()} onClick={() => { void send({ type: 'AddNote', text: note }, 'Note added'); setNote(''); }}>Add</button>
+        </div>
+      </section>
     </>
   );
 }

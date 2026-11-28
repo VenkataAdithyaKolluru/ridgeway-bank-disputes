@@ -22,7 +22,9 @@ COPY packages/ packages/
 COPY apps/ apps/
 COPY fixtures/ fixtures/
 
-# Build the React frontend
+# Build the React frontend (enable demo tools for synthetic prototype)
+ARG VITE_DEMO_TOOLS=true
+ENV VITE_DEMO_TOOLS=$VITE_DEMO_TOOLS
 RUN npm run build -w @rw/web
 
 ENV NODE_ENV=development
