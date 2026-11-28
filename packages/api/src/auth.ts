@@ -27,21 +27,19 @@ export function oidcAuthenticator(c: AppConfig): Authenticator {
 }
 
 // Development sign-in: synthetic users only, refused in production by config validation.
-// Four consolidated roles. Each persona carries the union of the platform roles it replaces, so every permission
-// check in the machine and the API is unchanged. Two accounts for approver and admin exist because the platform
-// requires two different people for maker-checker (H4, H6), dual-approved letters (H5) and admin change requests.
+// Separate per-stage personas for H1-H6 isolation and dual control (spec 6.6, 8.2).
 export const DEV_USERS: Actor[] = [
-  // 1. Customer. Customer portal; each demo account is tied to one customer reference (CUSTOMER_REF_FOR in app.ts).
   { userId: 'cust.gld1', displayName: 'Customer (demo customer 1)', kind: 'human', roles: ['customer'], queues: [] },
   { userId: 'cust.gld2', displayName: 'Customer (test account 2)', kind: 'human', roles: ['customer'], queues: [] },
-  // 2. Operations Agent: contact centre plus analyst work in both queues.
-  { userId: 'ops.agent', displayName: 'Operations Agent', kind: 'human', roles: ['contact_agent', 'analyst'], queues: ['disputes-a', 'disputes-b'] },
-  // 3. Operations Approver: approver plus lead (assignment, risk, batch preparation). Approver 2 is the second person.
-  { userId: 'ops.approver1', displayName: 'Operations Approver 1', kind: 'human', roles: ['approver', 'lead'], queues: ['disputes-a', 'disputes-b'] },
-  { userId: 'ops.approver2', displayName: 'Operations Approver 2', kind: 'human', roles: ['approver'], queues: [] },
-  // 4. Admin: governance, KPIs and audit. Admin B is the second administrator for dual control.
-  { userId: 'admin.a', displayName: 'Admin A', kind: 'human', roles: ['admin', 'conduct', 'auditor'], queues: [] },
-  { userId: 'admin.b', displayName: 'Admin B', kind: 'human', roles: ['admin', 'conduct', 'auditor'], queues: [] },
+  { userId: 'cc.priya', displayName: 'Priya Nair (Contact Agent)', kind: 'human', roles: ['contact_agent'], queues: [] },
+  { userId: 'ana.meera', displayName: 'Meera Iyer (Analyst · Queue A)', kind: 'human', roles: ['analyst'], queues: ['disputes-a'] },
+  { userId: 'ana.ravi', displayName: 'Ravi Menon (Analyst · Queue B)', kind: 'human', roles: ['analyst'], queues: ['disputes-b'] },
+  { userId: 'apr.sana', displayName: 'Sana Khan (Approver 1)', kind: 'human', roles: ['approver'], queues: [] },
+  { userId: 'apr.dev', displayName: 'Dev Patel (Approver 2)', kind: 'human', roles: ['approver'], queues: [] },
+  { userId: 'lead.arjun', displayName: 'Arjun Rao (Team Lead)', kind: 'human', roles: ['lead'], queues: ['disputes-a', 'disputes-b'] },
+  { userId: 'adm.kiran', displayName: 'Kiran Das (Admin 1)', kind: 'human', roles: ['admin'], queues: [] },
+  { userId: 'adm.leela', displayName: 'Leela Verma (Admin 2)', kind: 'human', roles: ['admin'], queues: [] },
+  { userId: 'conduct.tara', displayName: 'Tara Sen (Conduct & Audit)', kind: 'human', roles: ['conduct', 'auditor'], queues: [] },
 ];
 
 export function devAuthenticator(secret: string): Authenticator & { issue(userId: string): Promise<string> } {

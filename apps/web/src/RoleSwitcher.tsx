@@ -6,7 +6,10 @@ import './role.css';
 // Demo only: switch between the consolidated personas without signing out.
 // The switch uses the same development sign-in as the sign-in screen, so permissions are the persona's own.
 type DevUser = { userId: string; displayName: string; roles: string[] };
-const PERSONA_ORDER = ['cust.gld1', 'ops.agent', 'ops.approver1', 'ops.approver2', 'admin.a', 'admin.b', 'cust.gld2'];
+const PERSONA_ORDER = [
+  'cust.gld1', 'cc.priya', 'ana.meera', 'ana.ravi', 'apr.sana', 'apr.dev',
+  'lead.arjun', 'adm.kiran', 'adm.leela', 'conduct.tara', 'cust.gld2',
+];
 
 export function RoleSwitcher({ me, onSwitch }: { me: Me; onSwitch: (m: Me) => void }) {
   const [users, setUsers] = useState<DevUser[]>([]);

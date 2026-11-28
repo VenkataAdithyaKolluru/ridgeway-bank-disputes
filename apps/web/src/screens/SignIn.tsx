@@ -6,12 +6,14 @@ import { ErrorState } from '../ui';
 
 type DevUser = { userId: string; displayName: string; roles: string[] };
 
-// The four consolidated roles, shown first. The second accounts are listed under the disclosure below.
 const PRIMARY_STAGE_ROLES: Record<string, string> = {
-  'cust.gld1': 'Customer · Check a payment and track disputes',
-  'ops.agent': 'Operations Agent · Intake, categories, evidence, posting prep',
-  'ops.approver1': 'Operations Approver 1 · Queue, credit, batch prepare, letters',
-  'admin.a': 'Admin · KPIs, cost and governance, audit, rules',
+  'cust.gld1': 'Customer · Check payment & track disputes',
+  'cc.priya': 'Stage 1 · Contact Agent (Intake & Recognition)',
+  'ana.meera': 'Stage 2 · Analyst Queue A (H1, H3 & H6 Maker)',
+  'apr.sana': 'Stage 3 · Approver 1 (H2, H4, H5 & H6 Checker)',
+  'lead.arjun': 'Oversight · Team Lead (Deadline Risk & Reassign)',
+  'adm.kiran': 'Admin 1 · Kill Switches, Rules & KPIs',
+  'conduct.tara': 'Conduct & Audit · Letters & Hash Chain',
 };
 
 const POINTS = [
