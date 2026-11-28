@@ -139,7 +139,7 @@ export function CaseView({ id, me }: { id: string; me: Me }) {
           {!isolation?.isolated && c.letters.filter((l) => l.status === 'awaiting_h5').map((l, idx) => (
             <LetterPanel key={l.letterId} l={l} has={has} busy={busy} send={send} meId={me.userId} allowShortcut={idx === 0 && !['awaiting_h2', 'awaiting_h6_checker'].includes(c.status)} />
           ))}
-          <SidePanels c={c} isolated={Boolean(isolation?.isolated)} has={has} busy={busy} send={send} reload={q.reload} />
+          <SidePanels c={c} codes={reasonCodes} hints={evidenceHints ?? {}} isolated={Boolean(isolation?.isolated)} has={has} busy={busy} send={send} reload={q.reload} />
           {!isolation?.isolated && c.status !== 'awaiting_customer_info' && (
             <details className="panel" style={{ marginTop: 12 }}>
               <summary style={{ cursor: 'pointer', fontWeight: 600 }}>Additional case actions &amp; notes (optional)</summary>
@@ -450,7 +450,7 @@ function LetterPanel({ l, has, busy, send, meId, allowShortcut }: { l: Letter; h
 
 const MISSING_FIELDS = ['transaction reference', 'transaction date', 'amount', 'customer reference', 'card token from the app', 'receipt', 'cancellation confirmation'] as const;
 
-function SidePanels({ c, isolated, has, busy, send, reload }: { c: DisputeCase; isolated: boolean; has: Has; busy: boolean; send: Send; reload: () => void }) {
+function SidePanels({ c, codes, hints, isolated, has, busy, send, reload }: { c: DisputeCase; codes: ReasonCode[]; hints: Record<string, string[]>; isolated: boolean; has: Has; busy: boolean; send: Send; reload: () => void }) {
   const toast = useToast();
   const [attName, setAttName] = useState('');
   const [attText, setAttText] = useState('');
@@ -481,16 +481,20 @@ function SidePanels({ c, isolated, has, busy, send, reload }: { c: DisputeCase; 
       <h3 id="att">Step 1 · Attach required evidence</h3>
       {DEMO_TOOLS && (() => {
         // Demo only: prepares a plain-text sample for the next required item that is not yet matched. Tokens only.
-        const next = (c.evidenceSuggestion?.proposal.items ?? []).find((i) => i.required && !i.satisfiedBy);
+        const fallbackItems = codes.find((x) => x.code === (c.evidenceSuggestion?.proposal.reasonCode ?? c.category?.reasonCode))?.evidence.map((e) => ({ ...e, satisfiedBy: null })) ?? [];
+        const itemsList = c.evidenceSuggestion?.proposal.items?.length ? c.evidenceSuggestion.proposal.items : fallbackItems;
+        const next = itemsList.find((i) => i.required && !i.satisfiedBy);
         if (!next) return null;
-        const sample = sampleDocument(next.label, {
+        const baseSample = sampleDocument(next.label, {
           transactionId: c.intake.transactionId, cardToken: c.intake.cardToken, customerRef: c.intake.customerRef,
           transactionDate: c.intake.transactionDate, amountMinor: c.intake.amountMinor, currency: c.intake.currency,
           tradingName: c.merchant?.tradingName ?? 'Merchant', location: c.merchant?.location ?? '', descriptorOnStatement: c.merchant?.descriptorOnStatement ?? '',
         });
+        const keywordHint = hints[next.id]?.[0];
+        const sampleText = keywordHint ? `${baseSample.text}\nEvidence keyword: ${keywordHint}` : baseSample.text;
         return (
           <p style={{ margin: '6px 0' }}>
-            <button type="button" className="ghost small" onClick={() => { setAttName(sample.name); setAttText(sample.text); }}>
+            <button type="button" className="ghost small" onClick={() => { setAttName(baseSample.name); setAttText(sampleText); }}>
               Attach sample file for “{next.label}”
             </button>
           </p>
