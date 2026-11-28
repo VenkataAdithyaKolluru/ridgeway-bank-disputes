@@ -246,9 +246,11 @@ function GatePanel({ c, codes, assistants, hints, isolation, has, meRoles, busy,
   const ruleItems = useMemo(() => codes.find((x) => x.code === ecode)?.evidence ?? [], [codes, ecode]);
   const [items, setItems] = useState<EvidenceItem[]>([]);
   useEffect(() => {
-    const base = esUsable && es.proposal.reasonCode === ecode ? es.proposal.items : ruleItems.map((e) => ({ ...e, satisfiedBy: null }));
+    const base = esUsable && es.proposal.reasonCode === ecode
+      ? es.proposal.items
+      : ruleItems.map((e) => ({ ...e, satisfiedBy: assistants?.evidenceMatchDetails?.[e.id]?.attachmentId ?? null }));
     setItems(base);
-  }, [ecode, esUsable, es, ruleItems]);
+  }, [ecode, esUsable, es, ruleItems, assistants]);
   const [decision, setDecision] = useState('');
   const [amount, setAmount] = useState(String(c.intake.amountMinor / 100));
   const [reason, setReason] = useState('');
