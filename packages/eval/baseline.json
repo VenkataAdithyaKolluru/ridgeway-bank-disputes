@@ -1,0 +1,11 @@
+{
+  "stub": {
+    "reason_code_accuracy": 1,
+    "reason_code_accuracy_high_volume_min": 1,
+    "category_accuracy": 1,
+    "evidence_recall": 1,
+    "critic_recall": 1,
+    "critic_false_block_rate": 0,
+    "secondary_parity": 1
+  }
+}

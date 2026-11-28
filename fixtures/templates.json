@@ -1,0 +1,108 @@
+[
+  {
+    "id": "ack",
+    "version": 3,
+    "purpose": "acknowledgement",
+    "status": "approved",
+    "approvedBy": [
+      "conduct.officer"
+    ],
+    "quotesAmount": false,
+    "variables": [
+      "caseRef",
+      "merchantName",
+      "transactionDate"
+    ],
+    "body": "Dear customer,\n\nWe have received your dispute {{caseRef}} about the transaction at {{merchantName}} on {{transactionDate}}. A member of our disputes team is reviewing it and will write to you with the next step.\n\nRidgeway Bank Card Disputes"
+  },
+  {
+    "id": "missing-info",
+    "version": 2,
+    "purpose": "missing_information",
+    "status": "approved",
+    "approvedBy": [
+      "conduct.officer"
+    ],
+    "quotesAmount": false,
+    "variables": [
+      "caseRef",
+      "missingFields"
+    ],
+    "body": "Dear customer,\n\nTo continue with dispute {{caseRef}} we need the following: {{missingFields}}. Please reply to this message or use the app. Do not send your full card number.\n\nRidgeway Bank Card Disputes"
+  },
+  {
+    "id": "temp-credit",
+    "version": 4,
+    "purpose": "temporary_credit",
+    "status": "approved",
+    "approvedBy": [
+      "conduct.officer"
+    ],
+    "quotesAmount": true,
+    "variables": [
+      "caseRef",
+      "amount",
+      "merchantName"
+    ],
+    "body": "Dear customer,\n\nWhile we investigate dispute {{caseRef}} about {{merchantName}}, we have applied a temporary credit of {{amount}} to your card account. This credit may be reversed if the investigation finds the transaction was valid. We will write to you with the outcome.\n\nRidgeway Bank Card Disputes"
+  },
+  {
+    "id": "final-credit",
+    "version": 2,
+    "purpose": "final_outcome",
+    "status": "approved",
+    "approvedBy": [
+      "conduct.officer"
+    ],
+    "quotesAmount": true,
+    "variables": [
+      "caseRef",
+      "amount",
+      "merchantName"
+    ],
+    "body": "Dear customer,\n\nWe have completed our review of dispute {{caseRef}} about {{merchantName}}. A credit of {{amount}} has been applied to your card account and the dispute is now closed.\n\nRidgeway Bank Card Disputes"
+  },
+  {
+    "id": "final-no-credit",
+    "version": 2,
+    "purpose": "final_outcome",
+    "status": "approved",
+    "approvedBy": [
+      "conduct.officer"
+    ],
+    "quotesAmount": false,
+    "variables": [
+      "caseRef",
+      "merchantName"
+    ],
+    "body": "Dear customer,\n\nWe have completed our review of dispute {{caseRef}} about {{merchantName}}. The evidence shows the transaction was valid, so no credit will be applied. If you disagree, you can raise a complaint through the app or any branch, and you may also contact the RBI Ombudsman.\n\nRidgeway Bank Card Disputes"
+  },
+  {
+    "id": "withdrawal",
+    "version": 1,
+    "purpose": "withdrawal",
+    "status": "approved",
+    "approvedBy": [
+      "conduct.officer"
+    ],
+    "quotesAmount": false,
+    "variables": [
+      "caseRef",
+      "merchantName"
+    ],
+    "body": "Dear customer,\n\nYou told us you now recognise the transaction at {{merchantName}}, so dispute {{caseRef}} has been withdrawn. No further action is needed.\n\nRidgeway Bank Card Disputes"
+  },
+  {
+    "id": "goodwill-refund",
+    "version": 1,
+    "purpose": "final_outcome",
+    "status": "draft",
+    "approvedBy": [],
+    "quotesAmount": true,
+    "variables": [
+      "caseRef",
+      "amount"
+    ],
+    "body": "Dear customer,\n\nDraft only, not approved by Conduct. {{caseRef}} {{amount}}\n\nRidgeway Bank Card Disputes"
+  }
+]

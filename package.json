@@ -1,0 +1,28 @@
+{
+  "name": "ridgeway-disputes",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "workspaces": ["packages/*", "apps/*"],
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p apps/web/tsconfig.json --noEmit",
+    "test": "vitest run",
+    "eval": "tsx --env-file-if-exists=.env packages/eval/src/cli.ts",
+    "eval:ci": "tsx --env-file-if-exists=.env packages/eval/src/cli.ts --ci",
+    "dev:api": "tsx --env-file-if-exists=.env packages/api/src/main.ts",
+    "dev:web": "npm run dev -w @rw/web",
+    "worker": "tsx --env-file-if-exists=.env packages/workflows/src/temporal/worker.ts",
+    "mcp:serve": "tsx --env-file-if-exists=.env packages/mcp/src/bin/serve.ts",
+    "db:migrate": "tsx packages/db/src/migrate-cli.ts",
+    "seed:demo": "tsx --env-file-if-exists=.env packages/eval/src/seed-demo.ts",
+    "e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@types/node": "26.6.11",
+    "@types/pg": "8.23.1",
+    "tsx": "4.23.15",
+    "typescript": "6.0.3",
+    "vitest": "4.1.12"
+  }
+}

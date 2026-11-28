@@ -1,0 +1,8 @@
+{
+  "name": "@rw/core",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts", "./machine": "./src/machine/index.ts" },
+  "dependencies": { "@opentelemetry/api": "1.10.0", "zod": "4.6.7" }
+}

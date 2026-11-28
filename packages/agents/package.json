@@ -1,0 +1,8 @@
+{
+  "name": "@rw/agents",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "dependencies": { "@rw/core": "1.0.0", "@rw/llm": "1.0.0", "@rw/mcp": "1.0.0", "@modelcontextprotocol/sdk": "1.32.2", "zod": "4.6.7", "@rw/db": "1.0.0", "@opentelemetry/api": "1.10.0" }
+}

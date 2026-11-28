@@ -1,0 +1,793 @@
+[
+  {
+    "version": "R2026.1",
+    "effectiveFrom": "2026-04-01",
+    "synthetic": true,
+    "approvedBy": [
+      "ops.rules.preparer",
+      "network.liaison",
+      "compliance.approver"
+    ],
+    "regulatory": {
+      "rbiTempCreditBusinessDays": 10,
+      "rbiResolutionCalendarDays": 90,
+      "confirmedByCompliance": false
+    },
+    "networks": {
+      "NETWORK_A": {
+        "reasonCodes": [
+          {
+            "code": "A-10",
+            "label": "Goods or services not received",
+            "categories": [
+              "not_received"
+            ],
+            "filingWindowDays": 120,
+            "preArbWindowDays": 30,
+            "evidence": [
+              {
+                "id": "non_receipt_declaration",
+                "label": "Cardholder declaration of non-receipt",
+                "required": true
+              },
+              {
+                "id": "merchant_contact_attempt",
+                "label": "Proof of attempt to contact merchant",
+                "required": true
+              },
+              {
+                "id": "expected_delivery_date",
+                "label": "Expected delivery date",
+                "required": false
+              }
+            ]
+          },
+          {
+            "code": "A-11",
+            "label": "Duplicate processing",
+            "categories": [
+              "duplicate"
+            ],
+            "filingWindowDays": 120,
+            "preArbWindowDays": 30,
+            "evidence": [
+              {
+                "id": "both_transaction_records",
+                "label": "Both transaction records",
+                "required": true
+              }
+            ]
+          },
+          {
+            "code": "A-12",
+            "label": "Incorrect transaction amount",
+            "categories": [
+              "amount_incorrect"
+            ],
+            "filingWindowDays": 120,
+            "preArbWindowDays": 30,
+            "evidence": [
+              {
+                "id": "receipt_showing_amount",
+                "label": "Receipt showing the agreed amount",
+                "required": true
+              }
+            ]
+          },
+          {
+            "code": "A-13",
+            "label": "Cancelled recurring transaction",
+            "categories": [
+              "cancelled_recurring"
+            ],
+            "filingWindowDays": 120,
+            "preArbWindowDays": 30,
+            "evidence": [
+              {
+                "id": "cancellation_confirmation",
+                "label": "Cancellation confirmation",
+                "required": true
+              },
+              {
+                "id": "cancellation_date",
+                "label": "Date of cancellation",
+                "required": true
+              }
+            ]
+          },
+          {
+            "code": "A-14",
+            "label": "Not as described or defective",
+            "categories": [
+              "not_as_described"
+            ],
+            "filingWindowDays": 120,
+            "preArbWindowDays": 30,
+            "evidence": [
+              {
+                "id": "description_of_issue",
+                "label": "Description of the defect or difference",
+                "required": true
+              },
+              {
+                "id": "return_attempt",
+                "label": "Proof of return or return attempt",
+                "required": true
+              }
+            ]
+          },
+          {
+            "code": "A-15",
+            "label": "Credit not processed",
+            "categories": [
+              "credit_not_processed"
+            ],
+            "filingWindowDays": 120,
+            "preArbWindowDays": 30,
+            "evidence": [
+              {
+                "id": "credit_voucher_or_refund_promise",
+                "label": "Credit voucher or refund confirmation",
+                "required": true
+              }
+            ]
+          },
+          {
+            "code": "A-16",
+            "label": "Cardholder does not recognise transaction",
+            "categories": [
+              "not_recognised"
+            ],
+            "filingWindowDays": 120,
+            "preArbWindowDays": 30,
+            "evidence": [
+              {
+                "id": "cardholder_declaration",
+                "label": "Cardholder declaration",
+                "required": true
+              },
+              {
+                "id": "merchant_descriptor_review",
+                "label": "Record that merchant details were shown",
+                "required": true
+              }
+            ]
+          },
+          {
+            "code": "A-17",
+            "label": "ATM cash not dispensed",
+            "categories": [
+              "atm_cash_not_dispensed"
+            ],
+            "filingWindowDays": 120,
+            "preArbWindowDays": 30,
+            "evidence": [
+              {
+                "id": "atm_journal_request",
+                "label": "ATM journal request",
+                "required": true
+              }
+            ]
+          },
+          {
+            "code": "A-19",
+            "label": "Other processing error",
+            "categories": [
+              "other"
+            ],
+            "filingWindowDays": 120,
+            "preArbWindowDays": 30,
+            "evidence": [
+              {
+                "id": "cardholder_declaration",
+                "label": "Cardholder declaration",
+                "required": true
+              }
+            ]
+          },
+          {
+            "code": "A-RET",
+            "label": "Legacy retrieval request (withdrawn in R2026.2)",
+            "categories": [
+              "other"
+            ],
+            "filingWindowDays": 120,
+            "preArbWindowDays": 30,
+            "evidence": [
+              {
+                "id": "cardholder_declaration",
+                "label": "Cardholder declaration",
+                "required": true
+              }
+            ]
+          },
+          {
+            "code": "X-FRAUD",
+            "label": "Route to Fraud Risk (no chargeback by the disputes team)",
+            "categories": [
+              "fraud_suspected"
+            ],
+            "filingWindowDays": 120,
+            "preArbWindowDays": 30,
+            "evidence": [
+              {
+                "id": "fraud_handoff_note",
+                "label": "Fraud handoff note",
+                "required": true
+              }
+            ]
+          }
+        ]
+      },
+      "NETWORK_B": {
+        "reasonCodes": [
+          {
+            "code": "B-41",
+            "label": "Merchandise or service not provided",
+            "categories": [
+              "not_received"
+            ],
+            "filingWindowDays": 110,
+            "preArbWindowDays": 30,
+            "evidence": [
+              {
+                "id": "non_receipt_declaration",
+                "label": "Cardholder declaration of non-receipt",
+                "required": true
+              },
+              {
+                "id": "merchant_contact_attempt",
+                "label": "Proof of attempt to contact merchant",
+                "required": true
+              }
+            ]
+          },
+          {
+            "code": "B-42",
+            "label": "Duplicate transaction",
+            "categories": [
+              "duplicate"
+            ],
+            "filingWindowDays": 110,
+            "preArbWindowDays": 30,
+            "evidence": [
+              {
+                "id": "both_transaction_records",
+                "label": "Both transaction records",
+                "required": true
+              }
+            ]
+          },
+          {
+            "code": "B-43",
+            "label": "Amount differs",
+            "categories": [
+              "amount_incorrect"
+            ],
+            "filingWindowDays": 110,
+            "preArbWindowDays": 30,
+            "evidence": [
+              {
+                "id": "receipt_showing_amount",
+                "label": "Receipt showing the agreed amount",
+                "required": true
+              }
+            ]
+          },
+          {
+            "code": "B-44",
+            "label": "Recurring transaction cancelled",
+            "categories": [
+              "cancelled_recurring"
+            ],
+            "filingWindowDays": 110,
+            "preArbWindowDays": 30,
+            "evidence": [
+              {
+                "id": "cancellation_confirmation",
+                "label": "Cancellation confirmation",
+                "required": true
+              }
+            ]
+          },
+          {
+            "code": "B-45",
+            "label": "Not as described",
+            "categories": [
+              "not_as_described"
+            ],
+            "filingWindowDays": 110,
+            "preArbWindowDays": 30,
+            "evidence": [
+              {
+                "id": "description_of_issue",
+                "label": "Description of the defect or difference",
+                "required": true
+              },
+              {
+                "id": "return_attempt",
+                "label": "Proof of return or return attempt",
+                "required": true
+              }
+            ]
+          },
+          {
+            "code": "B-46",
+            "label": "Credit not issued",
+            "categories": [
+              "credit_not_processed"
+            ],
+            "filingWindowDays": 110,
+            "preArbWindowDays": 30,
+            "evidence": [
+              {
+                "id": "credit_voucher_or_refund_promise",
+                "label": "Credit voucher or refund confirmation",
+                "required": true
+              }
+            ]
+          },
+          {
+            "code": "B-47",
+            "label": "Cardholder does not recognise",
+            "categories": [
+              "not_recognised"
+            ],
+            "filingWindowDays": 110,
+            "preArbWindowDays": 30,
+            "evidence": [
+              {
+                "id": "cardholder_declaration",
+                "label": "Cardholder declaration",
+                "required": true
+              },
+              {
+                "id": "merchant_descriptor_review",
+                "label": "Record that merchant details were shown",
+                "required": true
+              }
+            ]
+          },
+          {
+            "code": "B-48",
+            "label": "ATM dispense error",
+            "categories": [
+              "atm_cash_not_dispensed"
+            ],
+            "filingWindowDays": 110,
+            "preArbWindowDays": 30,
+            "evidence": [
+              {
+                "id": "atm_journal_request",
+                "label": "ATM journal request",
+                "required": true
+              }
+            ]
+          },
+          {
+            "code": "B-49",
+            "label": "Other",
+            "categories": [
+              "other"
+            ],
+            "filingWindowDays": 110,
+            "preArbWindowDays": 30,
+            "evidence": [
+              {
+                "id": "cardholder_declaration",
+                "label": "Cardholder declaration",
+                "required": true
+              }
+            ]
+          },
+          {
+            "code": "X-FRAUD",
+            "label": "Route to Fraud Risk (no chargeback by the disputes team)",
+            "categories": [
+              "fraud_suspected"
+            ],
+            "filingWindowDays": 110,
+            "preArbWindowDays": 30,
+            "evidence": [
+              {
+                "id": "fraud_handoff_note",
+                "label": "Fraud handoff note",
+                "required": true
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "version": "R2026.2",
+    "effectiveFrom": "2026-10-01",
+    "synthetic": true,
+    "approvedBy": [
+      "ops.rules.preparer",
+      "network.liaison",
+      "compliance.approver"
+    ],
+    "regulatory": {
+      "rbiTempCreditBusinessDays": 10,
+      "rbiResolutionCalendarDays": 90,
+      "confirmedByCompliance": false
+    },
+    "networks": {
+      "NETWORK_A": {
+        "reasonCodes": [
+          {
+            "code": "A-10",
+            "label": "Goods or services not received",
+            "categories": [
+              "not_received"
+            ],
+            "filingWindowDays": 120,
+            "preArbWindowDays": 30,
+            "evidence": [
+              {
+                "id": "non_receipt_declaration",
+                "label": "Cardholder declaration of non-receipt",
+                "required": true
+              },
+              {
+                "id": "merchant_contact_attempt",
+                "label": "Proof of attempt to contact merchant",
+                "required": true
+              },
+              {
+                "id": "expected_delivery_date",
+                "label": "Expected delivery date",
+                "required": false
+              }
+            ]
+          },
+          {
+            "code": "A-11",
+            "label": "Duplicate processing",
+            "categories": [
+              "duplicate"
+            ],
+            "filingWindowDays": 120,
+            "preArbWindowDays": 30,
+            "evidence": [
+              {
+                "id": "both_transaction_records",
+                "label": "Both transaction records",
+                "required": true
+              }
+            ]
+          },
+          {
+            "code": "A-12",
+            "label": "Incorrect transaction amount",
+            "categories": [
+              "amount_incorrect"
+            ],
+            "filingWindowDays": 90,
+            "preArbWindowDays": 30,
+            "evidence": [
+              {
+                "id": "receipt_showing_amount",
+                "label": "Receipt showing the agreed amount",
+                "required": true
+              }
+            ]
+          },
+          {
+            "code": "A-13",
+            "label": "Cancelled recurring transaction",
+            "categories": [
+              "cancelled_recurring"
+            ],
+            "filingWindowDays": 120,
+            "preArbWindowDays": 30,
+            "evidence": [
+              {
+                "id": "cancellation_confirmation",
+                "label": "Cancellation confirmation",
+                "required": true
+              },
+              {
+                "id": "cancellation_date",
+                "label": "Date of cancellation",
+                "required": true
+              }
+            ]
+          },
+          {
+            "code": "A-14",
+            "label": "Not as described or defective",
+            "categories": [
+              "not_as_described"
+            ],
+            "filingWindowDays": 120,
+            "preArbWindowDays": 30,
+            "evidence": [
+              {
+                "id": "description_of_issue",
+                "label": "Description of the defect or difference",
+                "required": true
+              },
+              {
+                "id": "return_attempt",
+                "label": "Proof of return or return attempt",
+                "required": true
+              }
+            ]
+          },
+          {
+            "code": "A-15",
+            "label": "Credit not processed",
+            "categories": [
+              "credit_not_processed"
+            ],
+            "filingWindowDays": 120,
+            "preArbWindowDays": 30,
+            "evidence": [
+              {
+                "id": "credit_voucher_or_refund_promise",
+                "label": "Credit voucher or refund confirmation",
+                "required": true
+              }
+            ]
+          },
+          {
+            "code": "A-16",
+            "label": "Cardholder does not recognise transaction",
+            "categories": [
+              "not_recognised"
+            ],
+            "filingWindowDays": 120,
+            "preArbWindowDays": 30,
+            "evidence": [
+              {
+                "id": "cardholder_declaration",
+                "label": "Cardholder declaration",
+                "required": true
+              },
+              {
+                "id": "merchant_descriptor_review",
+                "label": "Record that merchant details were shown",
+                "required": true
+              }
+            ]
+          },
+          {
+            "code": "A-17",
+            "label": "ATM cash not dispensed",
+            "categories": [
+              "atm_cash_not_dispensed"
+            ],
+            "filingWindowDays": 120,
+            "preArbWindowDays": 30,
+            "evidence": [
+              {
+                "id": "atm_journal_request",
+                "label": "ATM journal request",
+                "required": true
+              }
+            ]
+          },
+          {
+            "code": "A-19",
+            "label": "Other processing error",
+            "categories": [
+              "other"
+            ],
+            "filingWindowDays": 120,
+            "preArbWindowDays": 30,
+            "evidence": [
+              {
+                "id": "cardholder_declaration",
+                "label": "Cardholder declaration",
+                "required": true
+              }
+            ]
+          },
+          {
+            "code": "X-FRAUD",
+            "label": "Route to Fraud Risk (no chargeback by the disputes team)",
+            "categories": [
+              "fraud_suspected"
+            ],
+            "filingWindowDays": 120,
+            "preArbWindowDays": 30,
+            "evidence": [
+              {
+                "id": "fraud_handoff_note",
+                "label": "Fraud handoff note",
+                "required": true
+              }
+            ]
+          }
+        ]
+      },
+      "NETWORK_B": {
+        "reasonCodes": [
+          {
+            "code": "B-41",
+            "label": "Merchandise or service not provided",
+            "categories": [
+              "not_received"
+            ],
+            "filingWindowDays": 110,
+            "preArbWindowDays": 30,
+            "evidence": [
+              {
+                "id": "non_receipt_declaration",
+                "label": "Cardholder declaration of non-receipt",
+                "required": true
+              },
+              {
+                "id": "merchant_contact_attempt",
+                "label": "Proof of attempt to contact merchant",
+                "required": true
+              }
+            ]
+          },
+          {
+            "code": "B-42",
+            "label": "Duplicate transaction",
+            "categories": [
+              "duplicate"
+            ],
+            "filingWindowDays": 110,
+            "preArbWindowDays": 30,
+            "evidence": [
+              {
+                "id": "both_transaction_records",
+                "label": "Both transaction records",
+                "required": true
+              }
+            ]
+          },
+          {
+            "code": "B-43",
+            "label": "Amount differs",
+            "categories": [
+              "amount_incorrect"
+            ],
+            "filingWindowDays": 110,
+            "preArbWindowDays": 30,
+            "evidence": [
+              {
+                "id": "receipt_showing_amount",
+                "label": "Receipt showing the agreed amount",
+                "required": true
+              }
+            ]
+          },
+          {
+            "code": "B-44",
+            "label": "Recurring transaction cancelled",
+            "categories": [
+              "cancelled_recurring"
+            ],
+            "filingWindowDays": 110,
+            "preArbWindowDays": 30,
+            "evidence": [
+              {
+                "id": "cancellation_confirmation",
+                "label": "Cancellation confirmation",
+                "required": true
+              },
+              {
+                "id": "cancellation_date",
+                "label": "Date of cancellation",
+                "required": true
+              }
+            ]
+          },
+          {
+            "code": "B-45",
+            "label": "Not as described",
+            "categories": [
+              "not_as_described"
+            ],
+            "filingWindowDays": 110,
+            "preArbWindowDays": 30,
+            "evidence": [
+              {
+                "id": "description_of_issue",
+                "label": "Description of the defect or difference",
+                "required": true
+              },
+              {
+                "id": "return_attempt",
+                "label": "Proof of return or return attempt",
+                "required": true
+              }
+            ]
+          },
+          {
+            "code": "B-46",
+            "label": "Credit not issued",
+            "categories": [
+              "credit_not_processed"
+            ],
+            "filingWindowDays": 110,
+            "preArbWindowDays": 30,
+            "evidence": [
+              {
+                "id": "credit_voucher_or_refund_promise",
+                "label": "Credit voucher or refund confirmation",
+                "required": true
+              }
+            ]
+          },
+          {
+            "code": "B-47",
+            "label": "Cardholder does not recognise",
+            "categories": [
+              "not_recognised"
+            ],
+            "filingWindowDays": 110,
+            "preArbWindowDays": 30,
+            "evidence": [
+              {
+                "id": "cardholder_declaration",
+                "label": "Cardholder declaration",
+                "required": true
+              },
+              {
+                "id": "merchant_descriptor_review",
+                "label": "Record that merchant details were shown",
+                "required": true
+              }
+            ]
+          },
+          {
+            "code": "B-48",
+            "label": "ATM dispense error",
+            "categories": [
+              "atm_cash_not_dispensed"
+            ],
+            "filingWindowDays": 110,
+            "preArbWindowDays": 30,
+            "evidence": [
+              {
+                "id": "atm_journal_request",
+                "label": "ATM journal request",
+                "required": true
+              }
+            ]
+          },
+          {
+            "code": "B-49",
+            "label": "Other",
+            "categories": [
+              "other"
+            ],
+            "filingWindowDays": 110,
+            "preArbWindowDays": 30,
+            "evidence": [
+              {
+                "id": "cardholder_declaration",
+                "label": "Cardholder declaration",
+                "required": true
+              }
+            ]
+          },
+          {
+            "code": "X-FRAUD",
+            "label": "Route to Fraud Risk (no chargeback by the disputes team)",
+            "categories": [
+              "fraud_suspected"
+            ],
+            "filingWindowDays": 110,
+            "preArbWindowDays": 30,
+            "evidence": [
+              {
+                "id": "fraud_handoff_note",
+                "label": "Fraud handoff note",
+                "required": true
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+]

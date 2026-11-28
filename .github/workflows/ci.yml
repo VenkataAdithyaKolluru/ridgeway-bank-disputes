@@ -1,0 +1,27 @@
+name: ci
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      APPROVAL_TOKEN_SECRET: ci-only-secret-ci-only-secret-ci-only-0000
+      LLM_PRIMARY_PROVIDER: stub
+      LLM_SECONDARY_PROVIDER: stub
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - name: Type check (strict)
+        run: npm run typecheck
+      - name: Unit, integration and Temporal workflow tests
+        run: npm test
+      - name: Evaluation gate (blocks on any zero-tolerance failure or >2 point regression)
+        run: npm run eval:ci
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: eval-report, path: eval-report.json }
+      - name: End-to-end UI tests
+        run: npx playwright install --with-deps chromium && npm run e2e

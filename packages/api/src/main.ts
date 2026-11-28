@@ -1,0 +1,21 @@
+// API entry point: npm run dev:api
+import { calendarFrom, initTelemetry, loadConfig } from '@rw/core';
+import { TemporalEngine, createPlatform } from '@rw/workflows';
+import { buildApp } from './app.ts';
+
+const config = loadConfig();
+const telemetry = initTelemetry(config);
+const platform = await createPlatform(config);
+if (telemetry.enabled) platform.log.info('telemetry OTLP exporter enabled', { endpoint: config.OTEL_EXPORTER_OTLP_ENDPOINT, service: config.OTEL_SERVICE_NAME });
+if (config.TEMPORAL_ADDRESS) {
+  (platform as { engine: unknown }).engine = await TemporalEngine.connect(config.TEMPORAL_ADDRESS, config.TEMPORAL_NAMESPACE, config.TEMPORAL_TASK_QUEUE, platform.service, calendarFrom(config));
+} else {
+  // In-process engine: local development only. Deadline alerting runs as a scheduled job (spec 13).
+  setInterval(() => { platform.engine.sweep().catch((e) => platform.log.error('sweep failed', { error: (e as Error).message })); }, 60_000);
+}
+if (config.LLM_PRIMARY_PROVIDER === 'stub') platform.log.warn('LLM provider is the deterministic stub; outputs are not model outputs');
+if (!config.OD5_MODEL_ID_VERIFIED) platform.log.warn('Primary model identifier has not been verified against the provider model list (OD5)');
+const app = await buildApp(platform);
+app.addHook('onClose', async () => { await telemetry.shutdown(); });
+await app.listen({ port: config.API_PORT, host: '127.0.0.1' });
+platform.log.info('api listening', { port: config.API_PORT, engine: platform.engine.kind, authMode: config.AUTH_MODE });

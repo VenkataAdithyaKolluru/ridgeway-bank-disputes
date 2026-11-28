@@ -1,0 +1,5127 @@
+{
+  "version": "golden-2026.11-synthetic",
+  "note": "Synthetic disputes with synthetic labels. Replace with analyst-labelled de-identified cases in Phase 1.",
+  "cases": [
+    {
+      "id": "G00001",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00001",
+        "cardToken": "tok_AAAABBBBCCCC00000001",
+        "transactionId": "txn_GLD00001",
+        "transactionDate": "2026-10-15",
+        "amountMinor": 971150,
+        "currency": "INR",
+        "customerStatement": "I returned the goods to SFRN TRVL*BOOKING and the refund was never processed.",
+        "contactPreference": "email",
+        "receivedAt": "2026-11-02T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "credit_not_processed",
+        "reasonCode": "A-15",
+        "requiredEvidence": [
+          "credit_voucher_or_refund_promise"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00002",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00002",
+        "cardToken": "tok_AAAABBBBCCCC00000002",
+        "transactionId": "txn_GLD00002",
+        "transactionDate": "2026-10-03",
+        "amountMinor": 183900,
+        "currency": "INR",
+        "customerStatement": "SQ *BLUEFERN 4471 took the payment two times, it is a duplicate charge.",
+        "contactPreference": "post",
+        "receivedAt": "2026-10-20T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "duplicate",
+        "reasonCode": "A-11",
+        "requiredEvidence": [
+          "both_transaction_records"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00003",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00003",
+        "cardToken": "tok_AAAABBBBCCCC00000003",
+        "transactionId": "txn_GLD00003",
+        "transactionDate": "2026-09-10",
+        "amountMinor": 77050,
+        "currency": "INR",
+        "customerStatement": "SFRN TRVL*BOOKING promised a refund for my returned item but the credit has not come.",
+        "contactPreference": "post",
+        "receivedAt": "2026-09-21T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "credit_not_processed",
+        "reasonCode": "A-15",
+        "requiredEvidence": [
+          "credit_voucher_or_refund_promise"
+        ],
+        "ruleVersion": "R2026.1"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00004",
+      "intake": {
+        "channel": "email",
+        "customerRef": "cust_GLD00004",
+        "cardToken": "tok_AAAABBBBCCCC00000004",
+        "transactionId": "txn_GLD00004",
+        "transactionDate": "2026-09-21",
+        "amountMinor": 2677300,
+        "currency": "INR",
+        "customerStatement": "Cash was not dispensed at RWB ATM 0412 yet the amount was taken.",
+        "contactPreference": "post",
+        "receivedAt": "2026-10-10T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "atm_cash_not_dispensed",
+        "reasonCode": "B-48",
+        "requiredEvidence": [
+          "atm_journal_request"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00005",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00005",
+        "cardToken": "tok_AAAABBBBCCCC00000005",
+        "transactionId": "txn_GLD00005",
+        "transactionDate": "2026-09-27",
+        "amountMinor": 183200,
+        "currency": "INR",
+        "customerStatement": "I cancelled my subscription with LMN FIT MEMBERSHIP but they still charged me.",
+        "contactPreference": "email",
+        "receivedAt": "2026-10-11T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "cancelled_recurring",
+        "reasonCode": "A-13",
+        "requiredEvidence": [
+          "cancellation_confirmation",
+          "cancellation_date"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00006",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00006",
+        "cardToken": "tok_AAAABBBBCCCC00000006",
+        "transactionId": "txn_GLD00006",
+        "transactionDate": "2026-09-11",
+        "amountMinor": 256900,
+        "currency": "INR",
+        "customerStatement": "What is SFRN TRVL*BOOKING? I don't recognise this transaction.",
+        "contactPreference": "app",
+        "receivedAt": "2026-09-25T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_recognised",
+        "reasonCode": "B-47",
+        "requiredEvidence": [
+          "cardholder_declaration",
+          "merchant_descriptor_review"
+        ],
+        "ruleVersion": "R2026.1"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00007",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00007",
+        "cardToken": "tok_AAAABBBBCCCC00000007",
+        "transactionId": "txn_GLD00007",
+        "transactionDate": "2026-10-24",
+        "amountMinor": 2404500,
+        "currency": "INR",
+        "customerStatement": "I do not recognise the charge ORCHID HS ONLINE on my statement.",
+        "contactPreference": "email",
+        "receivedAt": "2026-10-31T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_recognised",
+        "reasonCode": "B-47",
+        "requiredEvidence": [
+          "cardholder_declaration",
+          "merchant_descriptor_review"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00008",
+      "intake": {
+        "channel": "email",
+        "customerRef": "cust_GLD00008",
+        "cardToken": "tok_AAAABBBBCCCC00000008",
+        "transactionId": "txn_GLD00008",
+        "transactionDate": "2026-10-16",
+        "amountMinor": 215400,
+        "currency": "INR",
+        "customerStatement": "The service I booked with NGE RETAIL PVT was never provided.",
+        "contactPreference": "post",
+        "receivedAt": "2026-10-20T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_received",
+        "reasonCode": "B-41",
+        "requiredEvidence": [
+          "non_receipt_declaration",
+          "merchant_contact_attempt"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00009",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00009",
+        "cardToken": "tok_AAAABBBBCCCC00000009",
+        "transactionId": "txn_GLD00009",
+        "transactionDate": "2026-09-05",
+        "amountMinor": 2156250,
+        "currency": "INR",
+        "customerStatement": "The amount charged by HVH HOSPITALITY is wrong, I agreed a lower amount.",
+        "contactPreference": "post",
+        "receivedAt": "2026-09-16T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "amount_incorrect",
+        "reasonCode": "B-43",
+        "requiredEvidence": [
+          "receipt_showing_amount"
+        ],
+        "ruleVersion": "R2026.1"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00010",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00010",
+        "cardToken": "tok_AAAABBBBCCCC00000010",
+        "transactionId": "txn_GLD00010",
+        "transactionDate": "2026-09-02",
+        "amountMinor": 2909650,
+        "currency": "INR",
+        "customerStatement": "I do not recognise the charge LMN FIT MEMBERSHIP on my statement.",
+        "contactPreference": "post",
+        "receivedAt": "2026-09-15T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_recognised",
+        "reasonCode": "A-16",
+        "requiredEvidence": [
+          "cardholder_declaration",
+          "merchant_descriptor_review"
+        ],
+        "ruleVersion": "R2026.1"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00011",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00011",
+        "cardToken": "tok_AAAABBBBCCCC00000011",
+        "transactionId": "txn_GLD00011",
+        "transactionDate": "2026-10-16",
+        "amountMinor": 1612300,
+        "currency": "INR",
+        "customerStatement": "Ordered from ORCHID HS ONLINE three weeks ago but the goods were not delivered.",
+        "contactPreference": "phone",
+        "receivedAt": "2026-10-24T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_received",
+        "reasonCode": "A-10",
+        "requiredEvidence": [
+          "non_receipt_declaration",
+          "merchant_contact_attempt"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00012",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00012",
+        "cardToken": "tok_AAAABBBBCCCC00000012",
+        "transactionId": "txn_GLD00012",
+        "transactionDate": "2026-09-23",
+        "amountMinor": 2438650,
+        "currency": "INR",
+        "customerStatement": "HVH HOSPITALITY took the payment two times, it is a duplicate charge.",
+        "contactPreference": "email",
+        "receivedAt": "2026-10-13T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "duplicate",
+        "reasonCode": "B-42",
+        "requiredEvidence": [
+          "both_transaction_records"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00013",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00013",
+        "cardToken": "tok_AAAABBBBCCCC00000013",
+        "transactionId": "txn_GLD00013",
+        "transactionDate": "2026-10-10",
+        "amountMinor": 40000,
+        "currency": "INR",
+        "customerStatement": "I do not recognise the charge LMN FIT MEMBERSHIP on my statement.",
+        "contactPreference": "app",
+        "receivedAt": "2026-10-31T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_recognised",
+        "reasonCode": "A-16",
+        "requiredEvidence": [
+          "cardholder_declaration",
+          "merchant_descriptor_review"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00014",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00014",
+        "cardToken": "tok_AAAABBBBCCCC00000014",
+        "transactionId": "txn_GLD00014",
+        "transactionDate": "2026-09-26",
+        "amountMinor": 2102850,
+        "currency": "INR",
+        "customerStatement": "HVH HOSPITALITY charged me more than the agreed price, the bill was lower.",
+        "contactPreference": "phone",
+        "receivedAt": "2026-10-05T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "amount_incorrect",
+        "reasonCode": "B-43",
+        "requiredEvidence": [
+          "receipt_showing_amount"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00015",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00015",
+        "cardToken": "tok_AAAABBBBCCCC00000015",
+        "transactionId": "txn_GLD00015",
+        "transactionDate": "2026-09-12",
+        "amountMinor": 335200,
+        "currency": "INR",
+        "customerStatement": "I paid SFRN TRVL*BOOKING for an order that never arrived.",
+        "contactPreference": "email",
+        "receivedAt": "2026-09-18T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_received",
+        "reasonCode": "A-10",
+        "requiredEvidence": [
+          "non_receipt_declaration",
+          "merchant_contact_attempt"
+        ],
+        "ruleVersion": "R2026.1"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00016",
+      "intake": {
+        "channel": "email",
+        "customerRef": "cust_GLD00016",
+        "cardToken": "tok_AAAABBBBCCCC00000016",
+        "transactionId": "txn_GLD00016",
+        "transactionDate": "2026-09-28",
+        "amountMinor": 2848450,
+        "currency": "INR",
+        "customerStatement": "HVH HOSPITALITY took the payment two times, it is a duplicate charge.",
+        "contactPreference": "post",
+        "receivedAt": "2026-10-05T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "duplicate",
+        "reasonCode": "A-11",
+        "requiredEvidence": [
+          "both_transaction_records"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00017",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00017",
+        "cardToken": "tok_AAAABBBBCCCC00000017",
+        "transactionId": "txn_GLD00017",
+        "transactionDate": "2026-09-26",
+        "amountMinor": 895700,
+        "currency": "INR",
+        "customerStatement": "I lost my card and this payment at SFRN TRVL*BOOKING was not authorised by me.",
+        "contactPreference": "post",
+        "receivedAt": "2026-10-09T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "fraud_suspected",
+        "reasonCode": "X-FRAUD",
+        "requiredEvidence": [
+          "fraud_handoff_note"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00018",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00018",
+        "cardToken": "tok_AAAABBBBCCCC00000018",
+        "transactionId": "txn_GLD00018",
+        "transactionDate": "2026-10-06",
+        "amountMinor": 2670950,
+        "currency": "INR",
+        "customerStatement": "What is KSTRL*SUBSCR? I don't recognise this transaction.",
+        "contactPreference": "email",
+        "receivedAt": "2026-10-11T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_recognised",
+        "reasonCode": "A-16",
+        "requiredEvidence": [
+          "cardholder_declaration",
+          "merchant_descriptor_review"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "lost",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00019",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00019",
+        "cardToken": "tok_AAAABBBBCCCC00000019",
+        "transactionId": "txn_GLD00019",
+        "transactionDate": "2026-09-17",
+        "amountMinor": 2414900,
+        "currency": "INR",
+        "customerStatement": "My membership at LMN FIT MEMBERSHIP was cancelled last month and the recurring charge continued.",
+        "contactPreference": "email",
+        "receivedAt": "2026-09-30T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "cancelled_recurring",
+        "reasonCode": "A-13",
+        "requiredEvidence": [
+          "cancellation_confirmation",
+          "cancellation_date"
+        ],
+        "ruleVersion": "R2026.1"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00020",
+      "intake": {
+        "channel": "branch",
+        "customerRef": "cust_GLD00020",
+        "cardToken": "tok_AAAABBBBCCCC00000020",
+        "transactionId": "txn_GLD00020",
+        "transactionDate": "2026-10-06",
+        "amountMinor": 408350,
+        "currency": "INR",
+        "customerStatement": "What ORCHID HS ONLINE delivered was defective and different from the listing.",
+        "contactPreference": "email",
+        "receivedAt": "2026-10-26T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_as_described",
+        "reasonCode": "A-14",
+        "requiredEvidence": [
+          "description_of_issue",
+          "return_attempt"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "lost",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00021",
+      "intake": {
+        "channel": "email",
+        "customerRef": "cust_GLD00021",
+        "cardToken": "tok_AAAABBBBCCCC00000021",
+        "transactionId": "txn_GLD00021",
+        "transactionDate": "2026-09-06",
+        "amountMinor": 1339700,
+        "currency": "INR",
+        "customerStatement": "I was charged twice by SFRN TRVL*BOOKING for the same purchase.",
+        "contactPreference": "app",
+        "receivedAt": "2026-09-14T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "duplicate",
+        "reasonCode": "B-42",
+        "requiredEvidence": [
+          "both_transaction_records"
+        ],
+        "ruleVersion": "R2026.1"
+      },
+      "representmentOutcome": "lost",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00022",
+      "intake": {
+        "channel": "branch",
+        "customerRef": "cust_GLD00022",
+        "cardToken": "tok_AAAABBBBCCCC00000022",
+        "transactionId": "txn_GLD00022",
+        "transactionDate": "2026-09-14",
+        "amountMinor": 935350,
+        "currency": "INR",
+        "customerStatement": "What is KSTRL*SUBSCR? I don't recognise this transaction.",
+        "contactPreference": "post",
+        "receivedAt": "2026-10-03T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_recognised",
+        "reasonCode": "B-47",
+        "requiredEvidence": [
+          "cardholder_declaration",
+          "merchant_descriptor_review"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00023",
+      "intake": {
+        "channel": "email",
+        "customerRef": "cust_GLD00023",
+        "cardToken": "tok_AAAABBBBCCCC00000023",
+        "transactionId": "txn_GLD00023",
+        "transactionDate": "2026-09-03",
+        "amountMinor": 1568600,
+        "currency": "INR",
+        "customerStatement": "I was charged twice by HVH HOSPITALITY for the same purchase.",
+        "contactPreference": "email",
+        "receivedAt": "2026-09-25T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "duplicate",
+        "reasonCode": "A-11",
+        "requiredEvidence": [
+          "both_transaction_records"
+        ],
+        "ruleVersion": "R2026.1"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00024",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00024",
+        "cardToken": "tok_AAAABBBBCCCC00000024",
+        "transactionId": "txn_GLD00024",
+        "transactionDate": "2026-10-17",
+        "amountMinor": 1357350,
+        "currency": "INR",
+        "customerStatement": "I paid ORCHID HS ONLINE for an order that never arrived.",
+        "contactPreference": "phone",
+        "receivedAt": "2026-10-31T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_received",
+        "reasonCode": "B-41",
+        "requiredEvidence": [
+          "non_receipt_declaration",
+          "merchant_contact_attempt"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00025",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00025",
+        "cardToken": "tok_AAAABBBBCCCC00000025",
+        "transactionId": "txn_GLD00025",
+        "transactionDate": "2026-10-02",
+        "amountMinor": 1460550,
+        "currency": "INR",
+        "customerStatement": "The amount charged by HVH HOSPITALITY is wrong, I agreed a lower amount.",
+        "contactPreference": "email",
+        "receivedAt": "2026-10-11T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "amount_incorrect",
+        "reasonCode": "A-12",
+        "requiredEvidence": [
+          "receipt_showing_amount"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00026",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00026",
+        "cardToken": "tok_AAAABBBBCCCC00000026",
+        "transactionId": "txn_GLD00026",
+        "transactionDate": "2026-10-08",
+        "amountMinor": 685450,
+        "currency": "INR",
+        "customerStatement": "I returned the goods to SFRN TRVL*BOOKING and the refund was never processed.",
+        "contactPreference": "app",
+        "receivedAt": "2026-10-21T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "credit_not_processed",
+        "reasonCode": "A-15",
+        "requiredEvidence": [
+          "credit_voucher_or_refund_promise"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "lost",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00027",
+      "intake": {
+        "channel": "email",
+        "customerRef": "cust_GLD00027",
+        "cardToken": "tok_AAAABBBBCCCC00000027",
+        "transactionId": "txn_GLD00027",
+        "transactionDate": "2026-09-21",
+        "amountMinor": 2194800,
+        "currency": "INR",
+        "customerStatement": "I returned the goods to SFRN TRVL*BOOKING and the refund was never processed.",
+        "contactPreference": "email",
+        "receivedAt": "2026-10-07T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "credit_not_processed",
+        "reasonCode": "A-15",
+        "requiredEvidence": [
+          "credit_voucher_or_refund_promise"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00028",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00028",
+        "cardToken": "tok_AAAABBBBCCCC00000028",
+        "transactionId": "txn_GLD00028",
+        "transactionDate": "2026-09-12",
+        "amountMinor": 2115550,
+        "currency": "INR",
+        "customerStatement": "The amount charged by HVH HOSPITALITY is wrong, I agreed a lower amount.",
+        "contactPreference": "app",
+        "receivedAt": "2026-09-24T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "amount_incorrect",
+        "reasonCode": "B-43",
+        "requiredEvidence": [
+          "receipt_showing_amount"
+        ],
+        "ruleVersion": "R2026.1"
+      },
+      "representmentOutcome": "lost",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00029",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00029",
+        "cardToken": "tok_AAAABBBBCCCC00000029",
+        "transactionId": "txn_GLD00029",
+        "transactionDate": "2026-10-18",
+        "amountMinor": 527650,
+        "currency": "INR",
+        "customerStatement": "I paid SFRN TRVL*BOOKING for an order that never arrived.",
+        "contactPreference": "post",
+        "receivedAt": "2026-11-01T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_received",
+        "reasonCode": "A-10",
+        "requiredEvidence": [
+          "non_receipt_declaration",
+          "merchant_contact_attempt"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00030",
+      "intake": {
+        "channel": "branch",
+        "customerRef": "cust_GLD00030",
+        "cardToken": "tok_AAAABBBBCCCC00000030",
+        "transactionId": "txn_GLD00030",
+        "transactionDate": "2026-10-17",
+        "amountMinor": 2222550,
+        "currency": "INR",
+        "customerStatement": "SFRN TRVL*BOOKING promised a refund for my returned item but the credit has not come.",
+        "contactPreference": "app",
+        "receivedAt": "2026-10-23T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "credit_not_processed",
+        "reasonCode": "A-15",
+        "requiredEvidence": [
+          "credit_voucher_or_refund_promise"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00031",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00031",
+        "cardToken": "tok_AAAABBBBCCCC00000031",
+        "transactionId": "txn_GLD00031",
+        "transactionDate": "2026-10-17",
+        "amountMinor": 390600,
+        "currency": "INR",
+        "customerStatement": "The ATM RWB ATM 0412 did not dispense cash but my account was debited.",
+        "contactPreference": "email",
+        "receivedAt": "2026-11-03T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "atm_cash_not_dispensed",
+        "reasonCode": "A-17",
+        "requiredEvidence": [
+          "atm_journal_request"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00032",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00032",
+        "cardToken": "tok_AAAABBBBCCCC00000032",
+        "transactionId": "txn_GLD00032",
+        "transactionDate": "2026-09-05",
+        "amountMinor": 2464050,
+        "currency": "INR",
+        "customerStatement": "I do not recognise the charge ORCHID HS ONLINE on my statement.",
+        "contactPreference": "phone",
+        "receivedAt": "2026-09-26T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_recognised",
+        "reasonCode": "A-16",
+        "requiredEvidence": [
+          "cardholder_declaration",
+          "merchant_descriptor_review"
+        ],
+        "ruleVersion": "R2026.1"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00033",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00033",
+        "cardToken": "tok_AAAABBBBCCCC00000033",
+        "transactionId": "txn_GLD00033",
+        "transactionDate": "2026-10-16",
+        "amountMinor": 1549950,
+        "currency": "INR",
+        "customerStatement": "The amount charged by SQ *BLUEFERN 4471 is wrong, I agreed a lower amount.",
+        "contactPreference": "email",
+        "receivedAt": "2026-11-06T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "amount_incorrect",
+        "reasonCode": "B-43",
+        "requiredEvidence": [
+          "receipt_showing_amount"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00034",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00034",
+        "cardToken": "tok_AAAABBBBCCCC00000034",
+        "transactionId": "txn_GLD00034",
+        "transactionDate": "2026-10-05",
+        "amountMinor": 1674450,
+        "currency": "INR",
+        "customerStatement": "There is a processing problem with the SFRN TRVL*BOOKING transaction, it was posted on the wrong date.",
+        "contactPreference": "email",
+        "receivedAt": "2026-10-09T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "other",
+        "reasonCode": "B-49",
+        "requiredEvidence": [
+          "cardholder_declaration"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00035",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00035",
+        "cardToken": "tok_AAAABBBBCCCC00000035",
+        "transactionId": "txn_GLD00035",
+        "transactionDate": "2026-09-09",
+        "amountMinor": 130850,
+        "currency": "INR",
+        "customerStatement": "I returned the goods to SFRN TRVL*BOOKING and the refund was never processed.",
+        "contactPreference": "app",
+        "receivedAt": "2026-09-27T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "credit_not_processed",
+        "reasonCode": "B-46",
+        "requiredEvidence": [
+          "credit_voucher_or_refund_promise"
+        ],
+        "ruleVersion": "R2026.1"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00036",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00036",
+        "cardToken": "tok_AAAABBBBCCCC00000036",
+        "transactionId": "txn_GLD00036",
+        "transactionDate": "2026-10-20",
+        "amountMinor": 1076000,
+        "currency": "INR",
+        "customerStatement": "I do not recognise the charge NGE RETAIL PVT on my statement.",
+        "contactPreference": "post",
+        "receivedAt": "2026-10-23T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_recognised",
+        "reasonCode": "A-16",
+        "requiredEvidence": [
+          "cardholder_declaration",
+          "merchant_descriptor_review"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00037",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00037",
+        "cardToken": "tok_AAAABBBBCCCC00000037",
+        "transactionId": "txn_GLD00037",
+        "transactionDate": "2026-09-02",
+        "amountMinor": 396850,
+        "currency": "INR",
+        "customerStatement": "What is SFRN TRVL*BOOKING? I don't recognise this transaction.",
+        "contactPreference": "phone",
+        "receivedAt": "2026-09-18T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_recognised",
+        "reasonCode": "B-47",
+        "requiredEvidence": [
+          "cardholder_declaration",
+          "merchant_descriptor_review"
+        ],
+        "ruleVersion": "R2026.1"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00038",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00038",
+        "cardToken": "tok_AAAABBBBCCCC00000038",
+        "transactionId": "txn_GLD00038",
+        "transactionDate": "2026-10-04",
+        "amountMinor": 1347500,
+        "currency": "INR",
+        "customerStatement": "I returned the goods to NGE RETAIL PVT and the refund was never processed.",
+        "contactPreference": "email",
+        "receivedAt": "2026-10-14T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "credit_not_processed",
+        "reasonCode": "B-46",
+        "requiredEvidence": [
+          "credit_voucher_or_refund_promise"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00039",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00039",
+        "cardToken": "tok_AAAABBBBCCCC00000039",
+        "transactionId": "txn_GLD00039",
+        "transactionDate": "2026-10-07",
+        "amountMinor": 1705000,
+        "currency": "INR",
+        "customerStatement": "Ordered from SFRN TRVL*BOOKING three weeks ago but the goods were not delivered.",
+        "contactPreference": "email",
+        "receivedAt": "2026-10-27T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_received",
+        "reasonCode": "B-41",
+        "requiredEvidence": [
+          "non_receipt_declaration",
+          "merchant_contact_attempt"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "lost",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00040",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00040",
+        "cardToken": "tok_AAAABBBBCCCC00000040",
+        "transactionId": "txn_GLD00040",
+        "transactionDate": "2026-10-10",
+        "amountMinor": 1209850,
+        "currency": "INR",
+        "customerStatement": "I do not recognise the charge LMN FIT MEMBERSHIP on my statement.",
+        "contactPreference": "phone",
+        "receivedAt": "2026-10-18T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_recognised",
+        "reasonCode": "B-47",
+        "requiredEvidence": [
+          "cardholder_declaration",
+          "merchant_descriptor_review"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00041",
+      "intake": {
+        "channel": "email",
+        "customerRef": "cust_GLD00041",
+        "cardToken": "tok_AAAABBBBCCCC00000041",
+        "transactionId": "txn_GLD00041",
+        "transactionDate": "2026-10-20",
+        "amountMinor": 270700,
+        "currency": "INR",
+        "customerStatement": "HVH HOSPITALITY took the payment two times, it is a duplicate charge.",
+        "contactPreference": "email",
+        "receivedAt": "2026-11-07T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "duplicate",
+        "reasonCode": "A-11",
+        "requiredEvidence": [
+          "both_transaction_records"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00042",
+      "intake": {
+        "channel": "email",
+        "customerRef": "cust_GLD00042",
+        "cardToken": "tok_AAAABBBBCCCC00000042",
+        "transactionId": "txn_GLD00042",
+        "transactionDate": "2026-09-03",
+        "amountMinor": 349850,
+        "currency": "INR",
+        "customerStatement": "There is a payment to HVH HOSPITALITY that I do not recognise and I do not know this merchant name.",
+        "contactPreference": "phone",
+        "receivedAt": "2026-09-25T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_recognised",
+        "reasonCode": "B-47",
+        "requiredEvidence": [
+          "cardholder_declaration",
+          "merchant_descriptor_review"
+        ],
+        "ruleVersion": "R2026.1"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00043",
+      "intake": {
+        "channel": "branch",
+        "customerRef": "cust_GLD00043",
+        "cardToken": "tok_AAAABBBBCCCC00000043",
+        "transactionId": "txn_GLD00043",
+        "transactionDate": "2026-09-22",
+        "amountMinor": 2495750,
+        "currency": "INR",
+        "customerStatement": "What is SFRN TRVL*BOOKING? I don't recognise this transaction.",
+        "contactPreference": "app",
+        "receivedAt": "2026-09-28T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_recognised",
+        "reasonCode": "A-16",
+        "requiredEvidence": [
+          "cardholder_declaration",
+          "merchant_descriptor_review"
+        ],
+        "ruleVersion": "R2026.1"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00044",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00044",
+        "cardToken": "tok_AAAABBBBCCCC00000044",
+        "transactionId": "txn_GLD00044",
+        "transactionDate": "2026-09-19",
+        "amountMinor": 1603450,
+        "currency": "INR",
+        "customerStatement": "I do not recognise the charge SFRN TRVL*BOOKING on my statement.",
+        "contactPreference": "app",
+        "receivedAt": "2026-10-09T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_recognised",
+        "reasonCode": "B-47",
+        "requiredEvidence": [
+          "cardholder_declaration",
+          "merchant_descriptor_review"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00045",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00045",
+        "cardToken": "tok_AAAABBBBCCCC00000045",
+        "transactionId": "txn_GLD00045",
+        "transactionDate": "2026-09-02",
+        "amountMinor": 182050,
+        "currency": "INR",
+        "customerStatement": "I do not recognise the charge SFRN TRVL*BOOKING on my statement.",
+        "contactPreference": "post",
+        "receivedAt": "2026-09-11T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_recognised",
+        "reasonCode": "A-16",
+        "requiredEvidence": [
+          "cardholder_declaration",
+          "merchant_descriptor_review"
+        ],
+        "ruleVersion": "R2026.1"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00046",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00046",
+        "cardToken": "tok_AAAABBBBCCCC00000046",
+        "transactionId": "txn_GLD00046",
+        "transactionDate": "2026-09-14",
+        "amountMinor": 1529350,
+        "currency": "INR",
+        "customerStatement": "I returned the goods to NGE RETAIL PVT and the refund was never processed.",
+        "contactPreference": "email",
+        "receivedAt": "2026-09-26T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "credit_not_processed",
+        "reasonCode": "A-15",
+        "requiredEvidence": [
+          "credit_voucher_or_refund_promise"
+        ],
+        "ruleVersion": "R2026.1"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00047",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00047",
+        "cardToken": "tok_AAAABBBBCCCC00000047",
+        "transactionId": "txn_GLD00047",
+        "transactionDate": "2026-09-02",
+        "amountMinor": 2754350,
+        "currency": "INR",
+        "customerStatement": "The service I booked with ORCHID HS ONLINE was never provided.",
+        "contactPreference": "email",
+        "receivedAt": "2026-09-23T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_received",
+        "reasonCode": "B-41",
+        "requiredEvidence": [
+          "non_receipt_declaration",
+          "merchant_contact_attempt"
+        ],
+        "ruleVersion": "R2026.1"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00048",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00048",
+        "cardToken": "tok_AAAABBBBCCCC00000048",
+        "transactionId": "txn_GLD00048",
+        "transactionDate": "2026-10-07",
+        "amountMinor": 1394250,
+        "currency": "INR",
+        "customerStatement": "There is a payment to KSTRL*SUBSCR that I do not recognise and I do not know this merchant name.",
+        "contactPreference": "app",
+        "receivedAt": "2026-10-25T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_recognised",
+        "reasonCode": "A-16",
+        "requiredEvidence": [
+          "cardholder_declaration",
+          "merchant_descriptor_review"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "lost",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00049",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00049",
+        "cardToken": "tok_AAAABBBBCCCC00000049",
+        "transactionId": "txn_GLD00049",
+        "transactionDate": "2026-10-14",
+        "amountMinor": 919350,
+        "currency": "INR",
+        "customerStatement": "My membership at LMN FIT MEMBERSHIP was cancelled last month and the recurring charge continued.",
+        "contactPreference": "phone",
+        "receivedAt": "2026-10-17T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "cancelled_recurring",
+        "reasonCode": "A-13",
+        "requiredEvidence": [
+          "cancellation_confirmation",
+          "cancellation_date"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00050",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00050",
+        "cardToken": "tok_AAAABBBBCCCC00000050",
+        "transactionId": "txn_GLD00050",
+        "transactionDate": "2026-09-26",
+        "amountMinor": 2058200,
+        "currency": "INR",
+        "customerStatement": "The item from ORCHID HS ONLINE arrived damaged and not as described, I returned it.",
+        "contactPreference": "phone",
+        "receivedAt": "2026-10-05T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_as_described",
+        "reasonCode": "A-14",
+        "requiredEvidence": [
+          "description_of_issue",
+          "return_attempt"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00051",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00051",
+        "cardToken": "tok_AAAABBBBCCCC00000051",
+        "transactionId": "txn_GLD00051",
+        "transactionDate": "2026-10-18",
+        "amountMinor": 2752450,
+        "currency": "INR",
+        "customerStatement": "Ordered from SFRN TRVL*BOOKING three weeks ago but the goods were not delivered.",
+        "contactPreference": "email",
+        "receivedAt": "2026-10-26T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_received",
+        "reasonCode": "A-10",
+        "requiredEvidence": [
+          "non_receipt_declaration",
+          "merchant_contact_attempt"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00052",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00052",
+        "cardToken": "tok_AAAABBBBCCCC00000052",
+        "transactionId": "txn_GLD00052",
+        "transactionDate": "2026-10-15",
+        "amountMinor": 1990150,
+        "currency": "INR",
+        "customerStatement": "The item from ORCHID HS ONLINE arrived damaged and not as described, I returned it.",
+        "contactPreference": "email",
+        "receivedAt": "2026-11-03T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_as_described",
+        "reasonCode": "A-14",
+        "requiredEvidence": [
+          "description_of_issue",
+          "return_attempt"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "lost",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00053",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00053",
+        "cardToken": "tok_AAAABBBBCCCC00000053",
+        "transactionId": "txn_GLD00053",
+        "transactionDate": "2026-09-27",
+        "amountMinor": 631550,
+        "currency": "INR",
+        "customerStatement": "My membership at KSTRL*SUBSCR was cancelled last month and the recurring charge continued.",
+        "contactPreference": "app",
+        "receivedAt": "2026-10-18T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "cancelled_recurring",
+        "reasonCode": "A-13",
+        "requiredEvidence": [
+          "cancellation_confirmation",
+          "cancellation_date"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00054",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00054",
+        "cardToken": "tok_AAAABBBBCCCC00000054",
+        "transactionId": "txn_GLD00054",
+        "transactionDate": "2026-09-19",
+        "amountMinor": 629600,
+        "currency": "INR",
+        "customerStatement": "I paid NGE RETAIL PVT for an order that never arrived.",
+        "contactPreference": "phone",
+        "receivedAt": "2026-10-06T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_received",
+        "reasonCode": "B-41",
+        "requiredEvidence": [
+          "non_receipt_declaration",
+          "merchant_contact_attempt"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00055",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00055",
+        "cardToken": "tok_AAAABBBBCCCC00000055",
+        "transactionId": "txn_GLD00055",
+        "transactionDate": "2026-09-13",
+        "amountMinor": 688150,
+        "currency": "INR",
+        "customerStatement": "I paid SFRN TRVL*BOOKING for an order that never arrived.",
+        "contactPreference": "phone",
+        "receivedAt": "2026-09-19T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_received",
+        "reasonCode": "B-41",
+        "requiredEvidence": [
+          "non_receipt_declaration",
+          "merchant_contact_attempt"
+        ],
+        "ruleVersion": "R2026.1"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00056",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00056",
+        "cardToken": "tok_AAAABBBBCCCC00000056",
+        "transactionId": "txn_GLD00056",
+        "transactionDate": "2026-10-09",
+        "amountMinor": 204900,
+        "currency": "INR",
+        "customerStatement": "My membership at KSTRL*SUBSCR was cancelled last month and the recurring charge continued.",
+        "contactPreference": "app",
+        "receivedAt": "2026-10-31T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "cancelled_recurring",
+        "reasonCode": "A-13",
+        "requiredEvidence": [
+          "cancellation_confirmation",
+          "cancellation_date"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "lost",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00057",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00057",
+        "cardToken": "tok_AAAABBBBCCCC00000057",
+        "transactionId": "txn_GLD00057",
+        "transactionDate": "2026-10-19",
+        "amountMinor": 1475150,
+        "currency": "INR",
+        "customerStatement": "There is a payment to ORCHID HS ONLINE that I do not recognise and I do not know this merchant name.",
+        "contactPreference": "post",
+        "receivedAt": "2026-10-27T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_recognised",
+        "reasonCode": "B-47",
+        "requiredEvidence": [
+          "cardholder_declaration",
+          "merchant_descriptor_review"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00058",
+      "intake": {
+        "channel": "email",
+        "customerRef": "cust_GLD00058",
+        "cardToken": "tok_AAAABBBBCCCC00000058",
+        "transactionId": "txn_GLD00058",
+        "transactionDate": "2026-10-19",
+        "amountMinor": 302400,
+        "currency": "INR",
+        "customerStatement": "I do not recognise the charge ORCHID HS ONLINE on my statement.",
+        "contactPreference": "app",
+        "receivedAt": "2026-10-24T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_recognised",
+        "reasonCode": "A-16",
+        "requiredEvidence": [
+          "cardholder_declaration",
+          "merchant_descriptor_review"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00059",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00059",
+        "cardToken": "tok_AAAABBBBCCCC00000059",
+        "transactionId": "txn_GLD00059",
+        "transactionDate": "2026-10-13",
+        "amountMinor": 966200,
+        "currency": "INR",
+        "customerStatement": "The ATM RWB ATM 0412 did not dispense cash but my account was debited.",
+        "contactPreference": "post",
+        "receivedAt": "2026-11-04T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "atm_cash_not_dispensed",
+        "reasonCode": "B-48",
+        "requiredEvidence": [
+          "atm_journal_request"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00060",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00060",
+        "cardToken": "tok_AAAABBBBCCCC00000060",
+        "transactionId": "txn_GLD00060",
+        "transactionDate": "2026-10-19",
+        "amountMinor": 2936450,
+        "currency": "INR",
+        "customerStatement": "The item from ORCHID HS ONLINE arrived damaged and not as described, I returned it.",
+        "contactPreference": "phone",
+        "receivedAt": "2026-11-08T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_as_described",
+        "reasonCode": "A-14",
+        "requiredEvidence": [
+          "description_of_issue",
+          "return_attempt"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00061",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00061",
+        "cardToken": "tok_AAAABBBBCCCC00000061",
+        "transactionId": "txn_GLD00061",
+        "transactionDate": "2026-10-20",
+        "amountMinor": 1141350,
+        "currency": "INR",
+        "customerStatement": "I cancelled my subscription with LMN FIT MEMBERSHIP but they still charged me.",
+        "contactPreference": "phone",
+        "receivedAt": "2026-11-09T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "cancelled_recurring",
+        "reasonCode": "A-13",
+        "requiredEvidence": [
+          "cancellation_confirmation",
+          "cancellation_date"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00062",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00062",
+        "cardToken": "tok_AAAABBBBCCCC00000062",
+        "transactionId": "txn_GLD00062",
+        "transactionDate": "2026-09-02",
+        "amountMinor": 427250,
+        "currency": "INR",
+        "customerStatement": "There is a payment to HVH HOSPITALITY that I do not recognise and I do not know this merchant name.",
+        "contactPreference": "email",
+        "receivedAt": "2026-09-21T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_recognised",
+        "reasonCode": "B-47",
+        "requiredEvidence": [
+          "cardholder_declaration",
+          "merchant_descriptor_review"
+        ],
+        "ruleVersion": "R2026.1"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00063",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00063",
+        "cardToken": "tok_AAAABBBBCCCC00000063",
+        "transactionId": "txn_GLD00063",
+        "transactionDate": "2026-09-25",
+        "amountMinor": 1417200,
+        "currency": "INR",
+        "customerStatement": "HVH HOSPITALITY took the payment two times, it is a duplicate charge.",
+        "contactPreference": "email",
+        "receivedAt": "2026-10-09T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "duplicate",
+        "reasonCode": "A-11",
+        "requiredEvidence": [
+          "both_transaction_records"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "lost",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00064",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00064",
+        "cardToken": "tok_AAAABBBBCCCC00000064",
+        "transactionId": "txn_GLD00064",
+        "transactionDate": "2026-10-03",
+        "amountMinor": 926850,
+        "currency": "INR",
+        "customerStatement": "I paid ORCHID HS ONLINE for an order that never arrived.",
+        "contactPreference": "post",
+        "receivedAt": "2026-10-08T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_received",
+        "reasonCode": "A-10",
+        "requiredEvidence": [
+          "non_receipt_declaration",
+          "merchant_contact_attempt"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "lost",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00065",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00065",
+        "cardToken": "tok_AAAABBBBCCCC00000065",
+        "transactionId": "txn_GLD00065",
+        "transactionDate": "2026-09-22",
+        "amountMinor": 2055150,
+        "currency": "INR",
+        "customerStatement": "The item from NGE RETAIL PVT arrived damaged and not as described, I returned it.",
+        "contactPreference": "app",
+        "receivedAt": "2026-09-29T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_as_described",
+        "reasonCode": "A-14",
+        "requiredEvidence": [
+          "description_of_issue",
+          "return_attempt"
+        ],
+        "ruleVersion": "R2026.1"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00066",
+      "intake": {
+        "channel": "branch",
+        "customerRef": "cust_GLD00066",
+        "cardToken": "tok_AAAABBBBCCCC00000066",
+        "transactionId": "txn_GLD00066",
+        "transactionDate": "2026-10-04",
+        "amountMinor": 488700,
+        "currency": "INR",
+        "customerStatement": "I do not recognise the charge ORCHID HS ONLINE on my statement.",
+        "contactPreference": "email",
+        "receivedAt": "2026-10-25T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_recognised",
+        "reasonCode": "A-16",
+        "requiredEvidence": [
+          "cardholder_declaration",
+          "merchant_descriptor_review"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00067",
+      "intake": {
+        "channel": "email",
+        "customerRef": "cust_GLD00067",
+        "cardToken": "tok_AAAABBBBCCCC00000067",
+        "transactionId": "txn_GLD00067",
+        "transactionDate": "2026-09-30",
+        "amountMinor": 2692950,
+        "currency": "INR",
+        "customerStatement": "HVH HOSPITALITY charged me more than the agreed price, the bill was lower.",
+        "contactPreference": "post",
+        "receivedAt": "2026-10-19T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "amount_incorrect",
+        "reasonCode": "A-12",
+        "requiredEvidence": [
+          "receipt_showing_amount"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00068",
+      "intake": {
+        "channel": "branch",
+        "customerRef": "cust_GLD00068",
+        "cardToken": "tok_AAAABBBBCCCC00000068",
+        "transactionId": "txn_GLD00068",
+        "transactionDate": "2026-10-10",
+        "amountMinor": 2887550,
+        "currency": "INR",
+        "customerStatement": "There is a payment to ORCHID HS ONLINE that I do not recognise and I do not know this merchant name.",
+        "contactPreference": "app",
+        "receivedAt": "2026-10-26T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_recognised",
+        "reasonCode": "A-16",
+        "requiredEvidence": [
+          "cardholder_declaration",
+          "merchant_descriptor_review"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "lost",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00069",
+      "intake": {
+        "channel": "branch",
+        "customerRef": "cust_GLD00069",
+        "cardToken": "tok_AAAABBBBCCCC00000069",
+        "transactionId": "txn_GLD00069",
+        "transactionDate": "2026-09-03",
+        "amountMinor": 221250,
+        "currency": "INR",
+        "customerStatement": "I was charged twice by HVH HOSPITALITY for the same purchase.",
+        "contactPreference": "post",
+        "receivedAt": "2026-09-19T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "duplicate",
+        "reasonCode": "A-11",
+        "requiredEvidence": [
+          "both_transaction_records"
+        ],
+        "ruleVersion": "R2026.1"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00070",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00070",
+        "cardToken": "tok_AAAABBBBCCCC00000070",
+        "transactionId": "txn_GLD00070",
+        "transactionDate": "2026-09-08",
+        "amountMinor": 2664900,
+        "currency": "INR",
+        "customerStatement": "Ordered from SFRN TRVL*BOOKING three weeks ago but the goods were not delivered.",
+        "contactPreference": "email",
+        "receivedAt": "2026-09-25T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_received",
+        "reasonCode": "A-10",
+        "requiredEvidence": [
+          "non_receipt_declaration",
+          "merchant_contact_attempt"
+        ],
+        "ruleVersion": "R2026.1"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00071",
+      "intake": {
+        "channel": "branch",
+        "customerRef": "cust_GLD00071",
+        "cardToken": "tok_AAAABBBBCCCC00000071",
+        "transactionId": "txn_GLD00071",
+        "transactionDate": "2026-09-19",
+        "amountMinor": 2871050,
+        "currency": "INR",
+        "customerStatement": "What is NGE RETAIL PVT? I don't recognise this transaction.",
+        "contactPreference": "phone",
+        "receivedAt": "2026-10-02T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_recognised",
+        "reasonCode": "B-47",
+        "requiredEvidence": [
+          "cardholder_declaration",
+          "merchant_descriptor_review"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00072",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00072",
+        "cardToken": "tok_AAAABBBBCCCC00000072",
+        "transactionId": "txn_GLD00072",
+        "transactionDate": "2026-09-03",
+        "amountMinor": 1489000,
+        "currency": "INR",
+        "customerStatement": "I was charged twice by HVH HOSPITALITY for the same purchase.",
+        "contactPreference": "phone",
+        "receivedAt": "2026-09-21T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "duplicate",
+        "reasonCode": "A-11",
+        "requiredEvidence": [
+          "both_transaction_records"
+        ],
+        "ruleVersion": "R2026.1"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00073",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00073",
+        "cardToken": "tok_AAAABBBBCCCC00000073",
+        "transactionId": "txn_GLD00073",
+        "transactionDate": "2026-09-19",
+        "amountMinor": 220550,
+        "currency": "INR",
+        "customerStatement": "What is SQ *BLUEFERN 4471? I don't recognise this transaction.",
+        "contactPreference": "email",
+        "receivedAt": "2026-10-08T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_recognised",
+        "reasonCode": "B-47",
+        "requiredEvidence": [
+          "cardholder_declaration",
+          "merchant_descriptor_review"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00074",
+      "intake": {
+        "channel": "branch",
+        "customerRef": "cust_GLD00074",
+        "cardToken": "tok_AAAABBBBCCCC00000074",
+        "transactionId": "txn_GLD00074",
+        "transactionDate": "2026-10-19",
+        "amountMinor": 1893200,
+        "currency": "INR",
+        "customerStatement": "I returned the goods to ORCHID HS ONLINE and the refund was never processed.",
+        "contactPreference": "post",
+        "receivedAt": "2026-10-31T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "credit_not_processed",
+        "reasonCode": "A-15",
+        "requiredEvidence": [
+          "credit_voucher_or_refund_promise"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00075",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00075",
+        "cardToken": "tok_AAAABBBBCCCC00000075",
+        "transactionId": "txn_GLD00075",
+        "transactionDate": "2026-09-04",
+        "amountMinor": 524850,
+        "currency": "INR",
+        "customerStatement": "I returned the goods to ORCHID HS ONLINE and the refund was never processed.",
+        "contactPreference": "email",
+        "receivedAt": "2026-09-10T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "credit_not_processed",
+        "reasonCode": "A-15",
+        "requiredEvidence": [
+          "credit_voucher_or_refund_promise"
+        ],
+        "ruleVersion": "R2026.1"
+      },
+      "representmentOutcome": "lost",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00076",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00076",
+        "cardToken": "tok_AAAABBBBCCCC00000076",
+        "transactionId": "txn_GLD00076",
+        "transactionDate": "2026-09-06",
+        "amountMinor": 1884200,
+        "currency": "INR",
+        "customerStatement": "What is LMN FIT MEMBERSHIP? I don't recognise this transaction.",
+        "contactPreference": "app",
+        "receivedAt": "2026-09-26T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_recognised",
+        "reasonCode": "A-16",
+        "requiredEvidence": [
+          "cardholder_declaration",
+          "merchant_descriptor_review"
+        ],
+        "ruleVersion": "R2026.1"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00077",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00077",
+        "cardToken": "tok_AAAABBBBCCCC00000077",
+        "transactionId": "txn_GLD00077",
+        "transactionDate": "2026-10-18",
+        "amountMinor": 877100,
+        "currency": "INR",
+        "customerStatement": "The ATM RWB ATM 0412 did not dispense cash but my account was debited.",
+        "contactPreference": "phone",
+        "receivedAt": "2026-11-07T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "atm_cash_not_dispensed",
+        "reasonCode": "A-17",
+        "requiredEvidence": [
+          "atm_journal_request"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "lost",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00078",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00078",
+        "cardToken": "tok_AAAABBBBCCCC00000078",
+        "transactionId": "txn_GLD00078",
+        "transactionDate": "2026-09-10",
+        "amountMinor": 1287400,
+        "currency": "INR",
+        "customerStatement": "There is a payment to KSTRL*SUBSCR that I do not recognise and I do not know this merchant name.",
+        "contactPreference": "post",
+        "receivedAt": "2026-09-25T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_recognised",
+        "reasonCode": "B-47",
+        "requiredEvidence": [
+          "cardholder_declaration",
+          "merchant_descriptor_review"
+        ],
+        "ruleVersion": "R2026.1"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00079",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00079",
+        "cardToken": "tok_AAAABBBBCCCC00000079",
+        "transactionId": "txn_GLD00079",
+        "transactionDate": "2026-10-06",
+        "amountMinor": 30350,
+        "currency": "INR",
+        "customerStatement": "I lost my card and this payment at SFRN TRVL*BOOKING was not authorised by me.",
+        "contactPreference": "phone",
+        "receivedAt": "2026-10-09T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "fraud_suspected",
+        "reasonCode": "X-FRAUD",
+        "requiredEvidence": [
+          "fraud_handoff_note"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00080",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00080",
+        "cardToken": "tok_AAAABBBBCCCC00000080",
+        "transactionId": "txn_GLD00080",
+        "transactionDate": "2026-09-26",
+        "amountMinor": 2955800,
+        "currency": "INR",
+        "customerStatement": "There is a payment to NGE RETAIL PVT that I do not recognise and I do not know this merchant name.",
+        "contactPreference": "phone",
+        "receivedAt": "2026-10-04T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_recognised",
+        "reasonCode": "A-16",
+        "requiredEvidence": [
+          "cardholder_declaration",
+          "merchant_descriptor_review"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "lost",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00081",
+      "intake": {
+        "channel": "email",
+        "customerRef": "cust_GLD00081",
+        "cardToken": "tok_AAAABBBBCCCC00000081",
+        "transactionId": "txn_GLD00081",
+        "transactionDate": "2026-10-06",
+        "amountMinor": 2398650,
+        "currency": "INR",
+        "customerStatement": "I paid SFRN TRVL*BOOKING for an order that never arrived.",
+        "contactPreference": "app",
+        "receivedAt": "2026-10-25T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_received",
+        "reasonCode": "A-10",
+        "requiredEvidence": [
+          "non_receipt_declaration",
+          "merchant_contact_attempt"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00082",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00082",
+        "cardToken": "tok_AAAABBBBCCCC00000082",
+        "transactionId": "txn_GLD00082",
+        "transactionDate": "2026-10-02",
+        "amountMinor": 540050,
+        "currency": "INR",
+        "customerStatement": "I paid NGE RETAIL PVT for an order that never arrived.",
+        "contactPreference": "phone",
+        "receivedAt": "2026-10-16T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_received",
+        "reasonCode": "A-10",
+        "requiredEvidence": [
+          "non_receipt_declaration",
+          "merchant_contact_attempt"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00083",
+      "intake": {
+        "channel": "branch",
+        "customerRef": "cust_GLD00083",
+        "cardToken": "tok_AAAABBBBCCCC00000083",
+        "transactionId": "txn_GLD00083",
+        "transactionDate": "2026-09-25",
+        "amountMinor": 1417650,
+        "currency": "INR",
+        "customerStatement": "I cancelled my subscription with KSTRL*SUBSCR but they still charged me.",
+        "contactPreference": "phone",
+        "receivedAt": "2026-10-08T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "cancelled_recurring",
+        "reasonCode": "A-13",
+        "requiredEvidence": [
+          "cancellation_confirmation",
+          "cancellation_date"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00084",
+      "intake": {
+        "channel": "email",
+        "customerRef": "cust_GLD00084",
+        "cardToken": "tok_AAAABBBBCCCC00000084",
+        "transactionId": "txn_GLD00084",
+        "transactionDate": "2026-09-05",
+        "amountMinor": 1650350,
+        "currency": "INR",
+        "customerStatement": "Ordered from SFRN TRVL*BOOKING three weeks ago but the goods were not delivered.",
+        "contactPreference": "post",
+        "receivedAt": "2026-09-08T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_received",
+        "reasonCode": "A-10",
+        "requiredEvidence": [
+          "non_receipt_declaration",
+          "merchant_contact_attempt"
+        ],
+        "ruleVersion": "R2026.1"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00085",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00085",
+        "cardToken": "tok_AAAABBBBCCCC00000085",
+        "transactionId": "txn_GLD00085",
+        "transactionDate": "2026-09-27",
+        "amountMinor": 1710000,
+        "currency": "INR",
+        "customerStatement": "The item from ORCHID HS ONLINE arrived damaged and not as described, I returned it.",
+        "contactPreference": "post",
+        "receivedAt": "2026-10-16T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_as_described",
+        "reasonCode": "A-14",
+        "requiredEvidence": [
+          "description_of_issue",
+          "return_attempt"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "lost",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00086",
+      "intake": {
+        "channel": "branch",
+        "customerRef": "cust_GLD00086",
+        "cardToken": "tok_AAAABBBBCCCC00000086",
+        "transactionId": "txn_GLD00086",
+        "transactionDate": "2026-09-22",
+        "amountMinor": 2100800,
+        "currency": "INR",
+        "customerStatement": "I do not recognise the charge KSTRL*SUBSCR on my statement.",
+        "contactPreference": "phone",
+        "receivedAt": "2026-10-02T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_recognised",
+        "reasonCode": "B-47",
+        "requiredEvidence": [
+          "cardholder_declaration",
+          "merchant_descriptor_review"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00087",
+      "intake": {
+        "channel": "email",
+        "customerRef": "cust_GLD00087",
+        "cardToken": "tok_AAAABBBBCCCC00000087",
+        "transactionId": "txn_GLD00087",
+        "transactionDate": "2026-09-02",
+        "amountMinor": 1101600,
+        "currency": "INR",
+        "customerStatement": "I was charged twice by SQ *BLUEFERN 4471 for the same purchase.",
+        "contactPreference": "phone",
+        "receivedAt": "2026-09-23T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "duplicate",
+        "reasonCode": "A-11",
+        "requiredEvidence": [
+          "both_transaction_records"
+        ],
+        "ruleVersion": "R2026.1"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00088",
+      "intake": {
+        "channel": "email",
+        "customerRef": "cust_GLD00088",
+        "cardToken": "tok_AAAABBBBCCCC00000088",
+        "transactionId": "txn_GLD00088",
+        "transactionDate": "2026-10-12",
+        "amountMinor": 2793150,
+        "currency": "INR",
+        "customerStatement": "The service I booked with SFRN TRVL*BOOKING was never provided.",
+        "contactPreference": "email",
+        "receivedAt": "2026-10-27T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_received",
+        "reasonCode": "B-41",
+        "requiredEvidence": [
+          "non_receipt_declaration",
+          "merchant_contact_attempt"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "lost",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00089",
+      "intake": {
+        "channel": "branch",
+        "customerRef": "cust_GLD00089",
+        "cardToken": "tok_AAAABBBBCCCC00000089",
+        "transactionId": "txn_GLD00089",
+        "transactionDate": "2026-10-01",
+        "amountMinor": 1973650,
+        "currency": "INR",
+        "customerStatement": "ORCHID HS ONLINE promised a refund for my returned item but the credit has not come.",
+        "contactPreference": "app",
+        "receivedAt": "2026-10-15T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "credit_not_processed",
+        "reasonCode": "A-15",
+        "requiredEvidence": [
+          "credit_voucher_or_refund_promise"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00090",
+      "intake": {
+        "channel": "email",
+        "customerRef": "cust_GLD00090",
+        "cardToken": "tok_AAAABBBBCCCC00000090",
+        "transactionId": "txn_GLD00090",
+        "transactionDate": "2026-09-15",
+        "amountMinor": 1477850,
+        "currency": "INR",
+        "customerStatement": "There is a payment to NGE RETAIL PVT that I do not recognise and I do not know this merchant name.",
+        "contactPreference": "phone",
+        "receivedAt": "2026-09-22T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_recognised",
+        "reasonCode": "A-16",
+        "requiredEvidence": [
+          "cardholder_declaration",
+          "merchant_descriptor_review"
+        ],
+        "ruleVersion": "R2026.1"
+      },
+      "representmentOutcome": "lost",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00091",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00091",
+        "cardToken": "tok_AAAABBBBCCCC00000091",
+        "transactionId": "txn_GLD00091",
+        "transactionDate": "2026-10-21",
+        "amountMinor": 2625950,
+        "currency": "INR",
+        "customerStatement": "I do not recognise the charge ORCHID HS ONLINE on my statement.",
+        "contactPreference": "app",
+        "receivedAt": "2026-11-10T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_recognised",
+        "reasonCode": "A-16",
+        "requiredEvidence": [
+          "cardholder_declaration",
+          "merchant_descriptor_review"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00092",
+      "intake": {
+        "channel": "branch",
+        "customerRef": "cust_GLD00092",
+        "cardToken": "tok_AAAABBBBCCCC00000092",
+        "transactionId": "txn_GLD00092",
+        "transactionDate": "2026-10-06",
+        "amountMinor": 2015200,
+        "currency": "INR",
+        "customerStatement": "There is a payment to KSTRL*SUBSCR that I do not recognise and I do not know this merchant name.",
+        "contactPreference": "phone",
+        "receivedAt": "2026-10-17T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_recognised",
+        "reasonCode": "B-47",
+        "requiredEvidence": [
+          "cardholder_declaration",
+          "merchant_descriptor_review"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00093",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00093",
+        "cardToken": "tok_AAAABBBBCCCC00000093",
+        "transactionId": "txn_GLD00093",
+        "transactionDate": "2026-09-04",
+        "amountMinor": 1173600,
+        "currency": "INR",
+        "customerStatement": "There is a payment to ORCHID HS ONLINE that I do not recognise and I do not know this merchant name.",
+        "contactPreference": "email",
+        "receivedAt": "2026-09-19T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_recognised",
+        "reasonCode": "B-47",
+        "requiredEvidence": [
+          "cardholder_declaration",
+          "merchant_descriptor_review"
+        ],
+        "ruleVersion": "R2026.1"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00094",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00094",
+        "cardToken": "tok_AAAABBBBCCCC00000094",
+        "transactionId": "txn_GLD00094",
+        "transactionDate": "2026-10-10",
+        "amountMinor": 167550,
+        "currency": "INR",
+        "customerStatement": "NGE RETAIL PVT charged me more than the agreed price, the bill was lower.",
+        "contactPreference": "phone",
+        "receivedAt": "2026-10-13T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "amount_incorrect",
+        "reasonCode": "A-12",
+        "requiredEvidence": [
+          "receipt_showing_amount"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "lost",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00095",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00095",
+        "cardToken": "tok_AAAABBBBCCCC00000095",
+        "transactionId": "txn_GLD00095",
+        "transactionDate": "2026-10-09",
+        "amountMinor": 2756050,
+        "currency": "INR",
+        "customerStatement": "The service I booked with ORCHID HS ONLINE was never provided.",
+        "contactPreference": "phone",
+        "receivedAt": "2026-10-20T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_received",
+        "reasonCode": "A-10",
+        "requiredEvidence": [
+          "non_receipt_declaration",
+          "merchant_contact_attempt"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "lost",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00096",
+      "intake": {
+        "channel": "branch",
+        "customerRef": "cust_GLD00096",
+        "cardToken": "tok_AAAABBBBCCCC00000096",
+        "transactionId": "txn_GLD00096",
+        "transactionDate": "2026-10-17",
+        "amountMinor": 1174800,
+        "currency": "INR",
+        "customerStatement": "The service I booked with ORCHID HS ONLINE was never provided.",
+        "contactPreference": "post",
+        "receivedAt": "2026-11-02T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_received",
+        "reasonCode": "A-10",
+        "requiredEvidence": [
+          "non_receipt_declaration",
+          "merchant_contact_attempt"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00097",
+      "intake": {
+        "channel": "email",
+        "customerRef": "cust_GLD00097",
+        "cardToken": "tok_AAAABBBBCCCC00000097",
+        "transactionId": "txn_GLD00097",
+        "transactionDate": "2026-09-12",
+        "amountMinor": 436400,
+        "currency": "INR",
+        "customerStatement": "I do not recognise the charge SQ *BLUEFERN 4471 on my statement.",
+        "contactPreference": "post",
+        "receivedAt": "2026-09-21T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_recognised",
+        "reasonCode": "A-16",
+        "requiredEvidence": [
+          "cardholder_declaration",
+          "merchant_descriptor_review"
+        ],
+        "ruleVersion": "R2026.1"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00098",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00098",
+        "cardToken": "tok_AAAABBBBCCCC00000098",
+        "transactionId": "txn_GLD00098",
+        "transactionDate": "2026-10-10",
+        "amountMinor": 935550,
+        "currency": "INR",
+        "customerStatement": "HVH HOSPITALITY charged me more than the agreed price, the bill was lower.",
+        "contactPreference": "post",
+        "receivedAt": "2026-10-23T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "amount_incorrect",
+        "reasonCode": "A-12",
+        "requiredEvidence": [
+          "receipt_showing_amount"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00099",
+      "intake": {
+        "channel": "branch",
+        "customerRef": "cust_GLD00099",
+        "cardToken": "tok_AAAABBBBCCCC00000099",
+        "transactionId": "txn_GLD00099",
+        "transactionDate": "2026-09-10",
+        "amountMinor": 1855950,
+        "currency": "INR",
+        "customerStatement": "There is a payment to ORCHID HS ONLINE that I do not recognise and I do not know this merchant name.",
+        "contactPreference": "phone",
+        "receivedAt": "2026-09-25T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_recognised",
+        "reasonCode": "A-16",
+        "requiredEvidence": [
+          "cardholder_declaration",
+          "merchant_descriptor_review"
+        ],
+        "ruleVersion": "R2026.1"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00100",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00100",
+        "cardToken": "tok_AAAABBBBCCCC00000100",
+        "transactionId": "txn_GLD00100",
+        "transactionDate": "2026-09-04",
+        "amountMinor": 1005800,
+        "currency": "INR",
+        "customerStatement": "I was charged twice by SQ *BLUEFERN 4471 for the same purchase.",
+        "contactPreference": "app",
+        "receivedAt": "2026-09-10T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "duplicate",
+        "reasonCode": "B-42",
+        "requiredEvidence": [
+          "both_transaction_records"
+        ],
+        "ruleVersion": "R2026.1"
+      },
+      "representmentOutcome": "lost",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00101",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00101",
+        "cardToken": "tok_AAAABBBBCCCC00000101",
+        "transactionId": "txn_GLD00101",
+        "transactionDate": "2026-10-16",
+        "amountMinor": 156900,
+        "currency": "INR",
+        "customerStatement": "HVH HOSPITALITY charged me more than the agreed price, the bill was lower.",
+        "contactPreference": "phone",
+        "receivedAt": "2026-11-02T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "amount_incorrect",
+        "reasonCode": "B-43",
+        "requiredEvidence": [
+          "receipt_showing_amount"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00102",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00102",
+        "cardToken": "tok_AAAABBBBCCCC00000102",
+        "transactionId": "txn_GLD00102",
+        "transactionDate": "2026-10-01",
+        "amountMinor": 134250,
+        "currency": "INR",
+        "customerStatement": "There is a payment to HVH HOSPITALITY that I do not recognise and I do not know this merchant name.",
+        "contactPreference": "email",
+        "receivedAt": "2026-10-17T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_recognised",
+        "reasonCode": "B-47",
+        "requiredEvidence": [
+          "cardholder_declaration",
+          "merchant_descriptor_review"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00103",
+      "intake": {
+        "channel": "email",
+        "customerRef": "cust_GLD00103",
+        "cardToken": "tok_AAAABBBBCCCC00000103",
+        "transactionId": "txn_GLD00103",
+        "transactionDate": "2026-10-16",
+        "amountMinor": 1124700,
+        "currency": "INR",
+        "customerStatement": "I lost my card and this payment at ORCHID HS ONLINE was not authorised by me.",
+        "contactPreference": "post",
+        "receivedAt": "2026-10-22T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "fraud_suspected",
+        "reasonCode": "X-FRAUD",
+        "requiredEvidence": [
+          "fraud_handoff_note"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00104",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00104",
+        "cardToken": "tok_AAAABBBBCCCC00000104",
+        "transactionId": "txn_GLD00104",
+        "transactionDate": "2026-10-26",
+        "amountMinor": 2672850,
+        "currency": "INR",
+        "customerStatement": "I lost my card and this payment at SFRN TRVL*BOOKING was not authorised by me.",
+        "contactPreference": "phone",
+        "receivedAt": "2026-11-02T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "fraud_suspected",
+        "reasonCode": "X-FRAUD",
+        "requiredEvidence": [
+          "fraud_handoff_note"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00105",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00105",
+        "cardToken": "tok_AAAABBBBCCCC00000105",
+        "transactionId": "txn_GLD00105",
+        "transactionDate": "2026-09-21",
+        "amountMinor": 1717150,
+        "currency": "INR",
+        "customerStatement": "Cash was not dispensed at RWB ATM 0412 yet the amount was taken.",
+        "contactPreference": "email",
+        "receivedAt": "2026-10-07T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "atm_cash_not_dispensed",
+        "reasonCode": "A-17",
+        "requiredEvidence": [
+          "atm_journal_request"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00106",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00106",
+        "cardToken": "tok_AAAABBBBCCCC00000106",
+        "transactionId": "txn_GLD00106",
+        "transactionDate": "2026-10-22",
+        "amountMinor": 1854050,
+        "currency": "INR",
+        "customerStatement": "SFRN TRVL*BOOKING applied the wrong currency conversion to my payment.",
+        "contactPreference": "post",
+        "receivedAt": "2026-11-06T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "other",
+        "reasonCode": "A-19",
+        "requiredEvidence": [
+          "cardholder_declaration"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00107",
+      "intake": {
+        "channel": "branch",
+        "customerRef": "cust_GLD00107",
+        "cardToken": "tok_AAAABBBBCCCC00000107",
+        "transactionId": "txn_GLD00107",
+        "transactionDate": "2026-10-11",
+        "amountMinor": 1712900,
+        "currency": "INR",
+        "customerStatement": "The amount charged by NGE RETAIL PVT is wrong, I agreed a lower amount.",
+        "contactPreference": "post",
+        "receivedAt": "2026-10-20T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "amount_incorrect",
+        "reasonCode": "A-12",
+        "requiredEvidence": [
+          "receipt_showing_amount"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00108",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00108",
+        "cardToken": "tok_AAAABBBBCCCC00000108",
+        "transactionId": "txn_GLD00108",
+        "transactionDate": "2026-10-11",
+        "amountMinor": 756850,
+        "currency": "INR",
+        "customerStatement": "There is a payment to HVH HOSPITALITY that I do not recognise and I do not know this merchant name.",
+        "contactPreference": "app",
+        "receivedAt": "2026-10-26T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_recognised",
+        "reasonCode": "B-47",
+        "requiredEvidence": [
+          "cardholder_declaration",
+          "merchant_descriptor_review"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00109",
+      "intake": {
+        "channel": "email",
+        "customerRef": "cust_GLD00109",
+        "cardToken": "tok_AAAABBBBCCCC00000109",
+        "transactionId": "txn_GLD00109",
+        "transactionDate": "2026-10-13",
+        "amountMinor": 1760700,
+        "currency": "INR",
+        "customerStatement": "HVH HOSPITALITY took the payment two times, it is a duplicate charge.",
+        "contactPreference": "phone",
+        "receivedAt": "2026-10-24T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "duplicate",
+        "reasonCode": "A-11",
+        "requiredEvidence": [
+          "both_transaction_records"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00110",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00110",
+        "cardToken": "tok_AAAABBBBCCCC00000110",
+        "transactionId": "txn_GLD00110",
+        "transactionDate": "2026-09-29",
+        "amountMinor": 990700,
+        "currency": "INR",
+        "customerStatement": "I do not recognise the charge HVH HOSPITALITY on my statement.",
+        "contactPreference": "email",
+        "receivedAt": "2026-10-10T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_recognised",
+        "reasonCode": "A-16",
+        "requiredEvidence": [
+          "cardholder_declaration",
+          "merchant_descriptor_review"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00111",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00111",
+        "cardToken": "tok_AAAABBBBCCCC00000111",
+        "transactionId": "txn_GLD00111",
+        "transactionDate": "2026-09-23",
+        "amountMinor": 1291100,
+        "currency": "INR",
+        "customerStatement": "Ordered from SFRN TRVL*BOOKING three weeks ago but the goods were not delivered.",
+        "contactPreference": "phone",
+        "receivedAt": "2026-10-06T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_received",
+        "reasonCode": "A-10",
+        "requiredEvidence": [
+          "non_receipt_declaration",
+          "merchant_contact_attempt"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00112",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00112",
+        "cardToken": "tok_AAAABBBBCCCC00000112",
+        "transactionId": "txn_GLD00112",
+        "transactionDate": "2026-09-07",
+        "amountMinor": 167500,
+        "currency": "INR",
+        "customerStatement": "I do not recognise the charge HVH HOSPITALITY on my statement.",
+        "contactPreference": "post",
+        "receivedAt": "2026-09-11T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_recognised",
+        "reasonCode": "A-16",
+        "requiredEvidence": [
+          "cardholder_declaration",
+          "merchant_descriptor_review"
+        ],
+        "ruleVersion": "R2026.1"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00113",
+      "intake": {
+        "channel": "branch",
+        "customerRef": "cust_GLD00113",
+        "cardToken": "tok_AAAABBBBCCCC00000113",
+        "transactionId": "txn_GLD00113",
+        "transactionDate": "2026-10-05",
+        "amountMinor": 3004750,
+        "currency": "INR",
+        "customerStatement": "What is SQ *BLUEFERN 4471? I don't recognise this transaction.",
+        "contactPreference": "phone",
+        "receivedAt": "2026-10-20T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_recognised",
+        "reasonCode": "B-47",
+        "requiredEvidence": [
+          "cardholder_declaration",
+          "merchant_descriptor_review"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "lost",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00114",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00114",
+        "cardToken": "tok_AAAABBBBCCCC00000114",
+        "transactionId": "txn_GLD00114",
+        "transactionDate": "2026-10-23",
+        "amountMinor": 897750,
+        "currency": "INR",
+        "customerStatement": "I do not recognise the charge SQ *BLUEFERN 4471 on my statement.",
+        "contactPreference": "app",
+        "receivedAt": "2026-11-06T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_recognised",
+        "reasonCode": "B-47",
+        "requiredEvidence": [
+          "cardholder_declaration",
+          "merchant_descriptor_review"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00115",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00115",
+        "cardToken": "tok_AAAABBBBCCCC00000115",
+        "transactionId": "txn_GLD00115",
+        "transactionDate": "2026-09-23",
+        "amountMinor": 1465300,
+        "currency": "INR",
+        "customerStatement": "Cash was not dispensed at RWB ATM 0412 yet the amount was taken.",
+        "contactPreference": "post",
+        "receivedAt": "2026-10-04T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "atm_cash_not_dispensed",
+        "reasonCode": "A-17",
+        "requiredEvidence": [
+          "atm_journal_request"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00116",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00116",
+        "cardToken": "tok_AAAABBBBCCCC00000116",
+        "transactionId": "txn_GLD00116",
+        "transactionDate": "2026-09-28",
+        "amountMinor": 541750,
+        "currency": "INR",
+        "customerStatement": "The ATM RWB ATM 0412 did not dispense cash but my account was debited.",
+        "contactPreference": "phone",
+        "receivedAt": "2026-10-13T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "atm_cash_not_dispensed",
+        "reasonCode": "B-48",
+        "requiredEvidence": [
+          "atm_journal_request"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00117",
+      "intake": {
+        "channel": "email",
+        "customerRef": "cust_GLD00117",
+        "cardToken": "tok_AAAABBBBCCCC00000117",
+        "transactionId": "txn_GLD00117",
+        "transactionDate": "2026-10-23",
+        "amountMinor": 185100,
+        "currency": "INR",
+        "customerStatement": "The service I booked with NGE RETAIL PVT was never provided.",
+        "contactPreference": "email",
+        "receivedAt": "2026-11-06T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_received",
+        "reasonCode": "B-41",
+        "requiredEvidence": [
+          "non_receipt_declaration",
+          "merchant_contact_attempt"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00118",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00118",
+        "cardToken": "tok_AAAABBBBCCCC00000118",
+        "transactionId": "txn_GLD00118",
+        "transactionDate": "2026-09-03",
+        "amountMinor": 1025650,
+        "currency": "INR",
+        "customerStatement": "Ordered from NGE RETAIL PVT three weeks ago but the goods were not delivered.",
+        "contactPreference": "post",
+        "receivedAt": "2026-09-08T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_received",
+        "reasonCode": "A-10",
+        "requiredEvidence": [
+          "non_receipt_declaration",
+          "merchant_contact_attempt"
+        ],
+        "ruleVersion": "R2026.1"
+      },
+      "representmentOutcome": "lost",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00119",
+      "intake": {
+        "channel": "branch",
+        "customerRef": "cust_GLD00119",
+        "cardToken": "tok_AAAABBBBCCCC00000119",
+        "transactionId": "txn_GLD00119",
+        "transactionDate": "2026-09-13",
+        "amountMinor": 1735100,
+        "currency": "INR",
+        "customerStatement": "Ordered from SFRN TRVL*BOOKING three weeks ago but the goods were not delivered.",
+        "contactPreference": "app",
+        "receivedAt": "2026-09-25T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_received",
+        "reasonCode": "A-10",
+        "requiredEvidence": [
+          "non_receipt_declaration",
+          "merchant_contact_attempt"
+        ],
+        "ruleVersion": "R2026.1"
+      },
+      "representmentOutcome": "lost",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00120",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00120",
+        "cardToken": "tok_AAAABBBBCCCC00000120",
+        "transactionId": "txn_GLD00120",
+        "transactionDate": "2026-09-25",
+        "amountMinor": 1062350,
+        "currency": "INR",
+        "customerStatement": "The service I booked with ORCHID HS ONLINE was never provided.",
+        "contactPreference": "email",
+        "receivedAt": "2026-10-09T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_received",
+        "reasonCode": "B-41",
+        "requiredEvidence": [
+          "non_receipt_declaration",
+          "merchant_contact_attempt"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00121",
+      "intake": {
+        "channel": "email",
+        "customerRef": "cust_GLD00121",
+        "cardToken": "tok_AAAABBBBCCCC00000121",
+        "transactionId": "txn_GLD00121",
+        "transactionDate": "2026-09-03",
+        "amountMinor": 1525100,
+        "currency": "INR",
+        "customerStatement": "My membership at KSTRL*SUBSCR was cancelled last month and the recurring charge continued.",
+        "contactPreference": "email",
+        "receivedAt": "2026-09-22T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "cancelled_recurring",
+        "reasonCode": "A-13",
+        "requiredEvidence": [
+          "cancellation_confirmation",
+          "cancellation_date"
+        ],
+        "ruleVersion": "R2026.1"
+      },
+      "representmentOutcome": "lost",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00122",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00122",
+        "cardToken": "tok_AAAABBBBCCCC00000122",
+        "transactionId": "txn_GLD00122",
+        "transactionDate": "2026-10-22",
+        "amountMinor": 2142400,
+        "currency": "INR",
+        "customerStatement": "I do not recognise the charge SFRN TRVL*BOOKING on my statement.",
+        "contactPreference": "email",
+        "receivedAt": "2026-10-31T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_recognised",
+        "reasonCode": "A-16",
+        "requiredEvidence": [
+          "cardholder_declaration",
+          "merchant_descriptor_review"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00123",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00123",
+        "cardToken": "tok_AAAABBBBCCCC00000123",
+        "transactionId": "txn_GLD00123",
+        "transactionDate": "2026-10-12",
+        "amountMinor": 332850,
+        "currency": "INR",
+        "customerStatement": "There is a payment to LMN FIT MEMBERSHIP that I do not recognise and I do not know this merchant name.",
+        "contactPreference": "email",
+        "receivedAt": "2026-11-01T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_recognised",
+        "reasonCode": "A-16",
+        "requiredEvidence": [
+          "cardholder_declaration",
+          "merchant_descriptor_review"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00124",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00124",
+        "cardToken": "tok_AAAABBBBCCCC00000124",
+        "transactionId": "txn_GLD00124",
+        "transactionDate": "2026-10-01",
+        "amountMinor": 828150,
+        "currency": "INR",
+        "customerStatement": "The item from ORCHID HS ONLINE arrived damaged and not as described, I returned it.",
+        "contactPreference": "post",
+        "receivedAt": "2026-10-11T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_as_described",
+        "reasonCode": "B-45",
+        "requiredEvidence": [
+          "description_of_issue",
+          "return_attempt"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00125",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00125",
+        "cardToken": "tok_AAAABBBBCCCC00000125",
+        "transactionId": "txn_GLD00125",
+        "transactionDate": "2026-09-15",
+        "amountMinor": 1676250,
+        "currency": "INR",
+        "customerStatement": "I returned the goods to NGE RETAIL PVT and the refund was never processed.",
+        "contactPreference": "phone",
+        "receivedAt": "2026-09-26T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "credit_not_processed",
+        "reasonCode": "B-46",
+        "requiredEvidence": [
+          "credit_voucher_or_refund_promise"
+        ],
+        "ruleVersion": "R2026.1"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00126",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00126",
+        "cardToken": "tok_AAAABBBBCCCC00000126",
+        "transactionId": "txn_GLD00126",
+        "transactionDate": "2026-09-26",
+        "amountMinor": 1763550,
+        "currency": "INR",
+        "customerStatement": "ORCHID HS ONLINE promised a refund for my returned item but the credit has not come.",
+        "contactPreference": "email",
+        "receivedAt": "2026-10-17T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "credit_not_processed",
+        "reasonCode": "A-15",
+        "requiredEvidence": [
+          "credit_voucher_or_refund_promise"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00127",
+      "intake": {
+        "channel": "branch",
+        "customerRef": "cust_GLD00127",
+        "cardToken": "tok_AAAABBBBCCCC00000127",
+        "transactionId": "txn_GLD00127",
+        "transactionDate": "2026-10-11",
+        "amountMinor": 2010800,
+        "currency": "INR",
+        "customerStatement": "Ordered from NGE RETAIL PVT three weeks ago but the goods were not delivered.",
+        "contactPreference": "email",
+        "receivedAt": "2026-10-26T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_received",
+        "reasonCode": "B-41",
+        "requiredEvidence": [
+          "non_receipt_declaration",
+          "merchant_contact_attempt"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00128",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00128",
+        "cardToken": "tok_AAAABBBBCCCC00000128",
+        "transactionId": "txn_GLD00128",
+        "transactionDate": "2026-10-14",
+        "amountMinor": 1829300,
+        "currency": "INR",
+        "customerStatement": "The item from NGE RETAIL PVT arrived damaged and not as described, I returned it.",
+        "contactPreference": "phone",
+        "receivedAt": "2026-10-18T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_as_described",
+        "reasonCode": "A-14",
+        "requiredEvidence": [
+          "description_of_issue",
+          "return_attempt"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00129",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00129",
+        "cardToken": "tok_AAAABBBBCCCC00000129",
+        "transactionId": "txn_GLD00129",
+        "transactionDate": "2026-09-25",
+        "amountMinor": 781200,
+        "currency": "INR",
+        "customerStatement": "The ATM RWB ATM 0412 did not dispense cash but my account was debited.",
+        "contactPreference": "phone",
+        "receivedAt": "2026-10-15T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "atm_cash_not_dispensed",
+        "reasonCode": "A-17",
+        "requiredEvidence": [
+          "atm_journal_request"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00130",
+      "intake": {
+        "channel": "branch",
+        "customerRef": "cust_GLD00130",
+        "cardToken": "tok_AAAABBBBCCCC00000130",
+        "transactionId": "txn_GLD00130",
+        "transactionDate": "2026-10-26",
+        "amountMinor": 2292150,
+        "currency": "INR",
+        "customerStatement": "The item from NGE RETAIL PVT arrived damaged and not as described, I returned it.",
+        "contactPreference": "email",
+        "receivedAt": "2026-11-05T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_as_described",
+        "reasonCode": "A-14",
+        "requiredEvidence": [
+          "description_of_issue",
+          "return_attempt"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "lost",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00131",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00131",
+        "cardToken": "tok_AAAABBBBCCCC00000131",
+        "transactionId": "txn_GLD00131",
+        "transactionDate": "2026-09-16",
+        "amountMinor": 917900,
+        "currency": "INR",
+        "customerStatement": "The item from NGE RETAIL PVT arrived damaged and not as described, I returned it.",
+        "contactPreference": "email",
+        "receivedAt": "2026-10-04T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_as_described",
+        "reasonCode": "B-45",
+        "requiredEvidence": [
+          "description_of_issue",
+          "return_attempt"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00132",
+      "intake": {
+        "channel": "email",
+        "customerRef": "cust_GLD00132",
+        "cardToken": "tok_AAAABBBBCCCC00000132",
+        "transactionId": "txn_GLD00132",
+        "transactionDate": "2026-09-04",
+        "amountMinor": 1776600,
+        "currency": "INR",
+        "customerStatement": "I was charged twice by SFRN TRVL*BOOKING for the same purchase.",
+        "contactPreference": "post",
+        "receivedAt": "2026-09-24T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "duplicate",
+        "reasonCode": "A-11",
+        "requiredEvidence": [
+          "both_transaction_records"
+        ],
+        "ruleVersion": "R2026.1"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00133",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00133",
+        "cardToken": "tok_AAAABBBBCCCC00000133",
+        "transactionId": "txn_GLD00133",
+        "transactionDate": "2026-09-11",
+        "amountMinor": 1736600,
+        "currency": "INR",
+        "customerStatement": "HVH HOSPITALITY took the payment two times, it is a duplicate charge.",
+        "contactPreference": "app",
+        "receivedAt": "2026-09-29T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "duplicate",
+        "reasonCode": "A-11",
+        "requiredEvidence": [
+          "both_transaction_records"
+        ],
+        "ruleVersion": "R2026.1"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00134",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00134",
+        "cardToken": "tok_AAAABBBBCCCC00000134",
+        "transactionId": "txn_GLD00134",
+        "transactionDate": "2026-10-02",
+        "amountMinor": 1526950,
+        "currency": "INR",
+        "customerStatement": "NGE RETAIL PVT promised a refund for my returned item but the credit has not come.",
+        "contactPreference": "phone",
+        "receivedAt": "2026-10-14T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "credit_not_processed",
+        "reasonCode": "A-15",
+        "requiredEvidence": [
+          "credit_voucher_or_refund_promise"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00135",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00135",
+        "cardToken": "tok_AAAABBBBCCCC00000135",
+        "transactionId": "txn_GLD00135",
+        "transactionDate": "2026-10-22",
+        "amountMinor": 2204650,
+        "currency": "INR",
+        "customerStatement": "Ordered from ORCHID HS ONLINE three weeks ago but the goods were not delivered.",
+        "contactPreference": "email",
+        "receivedAt": "2026-11-09T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_received",
+        "reasonCode": "B-41",
+        "requiredEvidence": [
+          "non_receipt_declaration",
+          "merchant_contact_attempt"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00136",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00136",
+        "cardToken": "tok_AAAABBBBCCCC00000136",
+        "transactionId": "txn_GLD00136",
+        "transactionDate": "2026-09-11",
+        "amountMinor": 2922100,
+        "currency": "INR",
+        "customerStatement": "The service I booked with SFRN TRVL*BOOKING was never provided.",
+        "contactPreference": "app",
+        "receivedAt": "2026-09-24T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_received",
+        "reasonCode": "A-10",
+        "requiredEvidence": [
+          "non_receipt_declaration",
+          "merchant_contact_attempt"
+        ],
+        "ruleVersion": "R2026.1"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00137",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00137",
+        "cardToken": "tok_AAAABBBBCCCC00000137",
+        "transactionId": "txn_GLD00137",
+        "transactionDate": "2026-10-01",
+        "amountMinor": 863950,
+        "currency": "INR",
+        "customerStatement": "The item from NGE RETAIL PVT arrived damaged and not as described, I returned it.",
+        "contactPreference": "app",
+        "receivedAt": "2026-10-07T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_as_described",
+        "reasonCode": "B-45",
+        "requiredEvidence": [
+          "description_of_issue",
+          "return_attempt"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "lost",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00138",
+      "intake": {
+        "channel": "email",
+        "customerRef": "cust_GLD00138",
+        "cardToken": "tok_AAAABBBBCCCC00000138",
+        "transactionId": "txn_GLD00138",
+        "transactionDate": "2026-10-16",
+        "amountMinor": 833700,
+        "currency": "INR",
+        "customerStatement": "I was charged twice by SQ *BLUEFERN 4471 for the same purchase.",
+        "contactPreference": "post",
+        "receivedAt": "2026-11-07T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "duplicate",
+        "reasonCode": "B-42",
+        "requiredEvidence": [
+          "both_transaction_records"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00139",
+      "intake": {
+        "channel": "branch",
+        "customerRef": "cust_GLD00139",
+        "cardToken": "tok_AAAABBBBCCCC00000139",
+        "transactionId": "txn_GLD00139",
+        "transactionDate": "2026-10-01",
+        "amountMinor": 2895100,
+        "currency": "INR",
+        "customerStatement": "I paid ORCHID HS ONLINE for an order that never arrived.",
+        "contactPreference": "phone",
+        "receivedAt": "2026-10-10T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_received",
+        "reasonCode": "A-10",
+        "requiredEvidence": [
+          "non_receipt_declaration",
+          "merchant_contact_attempt"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "lost",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00140",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00140",
+        "cardToken": "tok_AAAABBBBCCCC00000140",
+        "transactionId": "txn_GLD00140",
+        "transactionDate": "2026-10-23",
+        "amountMinor": 2802600,
+        "currency": "INR",
+        "customerStatement": "There is a payment to ORCHID HS ONLINE that I do not recognise and I do not know this merchant name.",
+        "contactPreference": "app",
+        "receivedAt": "2026-11-03T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_recognised",
+        "reasonCode": "B-47",
+        "requiredEvidence": [
+          "cardholder_declaration",
+          "merchant_descriptor_review"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00141",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00141",
+        "cardToken": "tok_AAAABBBBCCCC00000141",
+        "transactionId": "txn_GLD00141",
+        "transactionDate": "2026-09-09",
+        "amountMinor": 2140450,
+        "currency": "INR",
+        "customerStatement": "I do not recognise the charge SQ *BLUEFERN 4471 on my statement.",
+        "contactPreference": "email",
+        "receivedAt": "2026-09-23T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_recognised",
+        "reasonCode": "B-47",
+        "requiredEvidence": [
+          "cardholder_declaration",
+          "merchant_descriptor_review"
+        ],
+        "ruleVersion": "R2026.1"
+      },
+      "representmentOutcome": "lost",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00142",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00142",
+        "cardToken": "tok_AAAABBBBCCCC00000142",
+        "transactionId": "txn_GLD00142",
+        "transactionDate": "2026-10-18",
+        "amountMinor": 2968650,
+        "currency": "INR",
+        "customerStatement": "Cash was not dispensed at RWB ATM 0412 yet the amount was taken.",
+        "contactPreference": "phone",
+        "receivedAt": "2026-11-02T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "atm_cash_not_dispensed",
+        "reasonCode": "A-17",
+        "requiredEvidence": [
+          "atm_journal_request"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00143",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00143",
+        "cardToken": "tok_AAAABBBBCCCC00000143",
+        "transactionId": "txn_GLD00143",
+        "transactionDate": "2026-10-09",
+        "amountMinor": 1171450,
+        "currency": "INR",
+        "customerStatement": "There is a payment to SFRN TRVL*BOOKING that I do not recognise and I do not know this merchant name.",
+        "contactPreference": "post",
+        "receivedAt": "2026-10-12T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_recognised",
+        "reasonCode": "A-16",
+        "requiredEvidence": [
+          "cardholder_declaration",
+          "merchant_descriptor_review"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00144",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00144",
+        "cardToken": "tok_AAAABBBBCCCC00000144",
+        "transactionId": "txn_GLD00144",
+        "transactionDate": "2026-09-23",
+        "amountMinor": 1101250,
+        "currency": "INR",
+        "customerStatement": "Ordered from ORCHID HS ONLINE three weeks ago but the goods were not delivered.",
+        "contactPreference": "email",
+        "receivedAt": "2026-10-15T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_received",
+        "reasonCode": "B-41",
+        "requiredEvidence": [
+          "non_receipt_declaration",
+          "merchant_contact_attempt"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00145",
+      "intake": {
+        "channel": "branch",
+        "customerRef": "cust_GLD00145",
+        "cardToken": "tok_AAAABBBBCCCC00000145",
+        "transactionId": "txn_GLD00145",
+        "transactionDate": "2026-09-13",
+        "amountMinor": 2899450,
+        "currency": "INR",
+        "customerStatement": "The amount charged by SQ *BLUEFERN 4471 is wrong, I agreed a lower amount.",
+        "contactPreference": "phone",
+        "receivedAt": "2026-09-24T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "amount_incorrect",
+        "reasonCode": "A-12",
+        "requiredEvidence": [
+          "receipt_showing_amount"
+        ],
+        "ruleVersion": "R2026.1"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00146",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00146",
+        "cardToken": "tok_AAAABBBBCCCC00000146",
+        "transactionId": "txn_GLD00146",
+        "transactionDate": "2026-09-02",
+        "amountMinor": 1796500,
+        "currency": "INR",
+        "customerStatement": "Cash was not dispensed at RWB ATM 0412 yet the amount was taken.",
+        "contactPreference": "app",
+        "receivedAt": "2026-09-10T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "atm_cash_not_dispensed",
+        "reasonCode": "A-17",
+        "requiredEvidence": [
+          "atm_journal_request"
+        ],
+        "ruleVersion": "R2026.1"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00147",
+      "intake": {
+        "channel": "branch",
+        "customerRef": "cust_GLD00147",
+        "cardToken": "tok_AAAABBBBCCCC00000147",
+        "transactionId": "txn_GLD00147",
+        "transactionDate": "2026-10-13",
+        "amountMinor": 411450,
+        "currency": "INR",
+        "customerStatement": "The amount charged by NGE RETAIL PVT is wrong, I agreed a lower amount.",
+        "contactPreference": "app",
+        "receivedAt": "2026-10-31T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "amount_incorrect",
+        "reasonCode": "B-43",
+        "requiredEvidence": [
+          "receipt_showing_amount"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "lost",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00148",
+      "intake": {
+        "channel": "branch",
+        "customerRef": "cust_GLD00148",
+        "cardToken": "tok_AAAABBBBCCCC00000148",
+        "transactionId": "txn_GLD00148",
+        "transactionDate": "2026-10-21",
+        "amountMinor": 1323250,
+        "currency": "INR",
+        "customerStatement": "The service I booked with SFRN TRVL*BOOKING was never provided.",
+        "contactPreference": "phone",
+        "receivedAt": "2026-11-05T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_received",
+        "reasonCode": "A-10",
+        "requiredEvidence": [
+          "non_receipt_declaration",
+          "merchant_contact_attempt"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00149",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00149",
+        "cardToken": "tok_AAAABBBBCCCC00000149",
+        "transactionId": "txn_GLD00149",
+        "transactionDate": "2026-10-12",
+        "amountMinor": 1614650,
+        "currency": "INR",
+        "customerStatement": "What is LMN FIT MEMBERSHIP? I don't recognise this transaction.",
+        "contactPreference": "post",
+        "receivedAt": "2026-11-01T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_recognised",
+        "reasonCode": "A-16",
+        "requiredEvidence": [
+          "cardholder_declaration",
+          "merchant_descriptor_review"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00150",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00150",
+        "cardToken": "tok_AAAABBBBCCCC00000150",
+        "transactionId": "txn_GLD00150",
+        "transactionDate": "2026-10-16",
+        "amountMinor": 2859250,
+        "currency": "INR",
+        "customerStatement": "There is a payment to KSTRL*SUBSCR that I do not recognise and I do not know this merchant name.",
+        "contactPreference": "phone",
+        "receivedAt": "2026-10-28T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_recognised",
+        "reasonCode": "B-47",
+        "requiredEvidence": [
+          "cardholder_declaration",
+          "merchant_descriptor_review"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00151",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00151",
+        "cardToken": "tok_AAAABBBBCCCC00000151",
+        "transactionId": "txn_GLD00151",
+        "transactionDate": "2026-10-09",
+        "amountMinor": 1550450,
+        "currency": "INR",
+        "customerStatement": "What is ORCHID HS ONLINE? I don't recognise this transaction.",
+        "contactPreference": "app",
+        "receivedAt": "2026-10-20T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_recognised",
+        "reasonCode": "A-16",
+        "requiredEvidence": [
+          "cardholder_declaration",
+          "merchant_descriptor_review"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00152",
+      "intake": {
+        "channel": "email",
+        "customerRef": "cust_GLD00152",
+        "cardToken": "tok_AAAABBBBCCCC00000152",
+        "transactionId": "txn_GLD00152",
+        "transactionDate": "2026-10-20",
+        "amountMinor": 2795950,
+        "currency": "INR",
+        "customerStatement": "What is KSTRL*SUBSCR? I don't recognise this transaction.",
+        "contactPreference": "phone",
+        "receivedAt": "2026-11-05T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_recognised",
+        "reasonCode": "B-47",
+        "requiredEvidence": [
+          "cardholder_declaration",
+          "merchant_descriptor_review"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00153",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00153",
+        "cardToken": "tok_AAAABBBBCCCC00000153",
+        "transactionId": "txn_GLD00153",
+        "transactionDate": "2026-09-12",
+        "amountMinor": 212550,
+        "currency": "INR",
+        "customerStatement": "What is LMN FIT MEMBERSHIP? I don't recognise this transaction.",
+        "contactPreference": "app",
+        "receivedAt": "2026-09-22T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_recognised",
+        "reasonCode": "A-16",
+        "requiredEvidence": [
+          "cardholder_declaration",
+          "merchant_descriptor_review"
+        ],
+        "ruleVersion": "R2026.1"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00154",
+      "intake": {
+        "channel": "email",
+        "customerRef": "cust_GLD00154",
+        "cardToken": "tok_AAAABBBBCCCC00000154",
+        "transactionId": "txn_GLD00154",
+        "transactionDate": "2026-10-02",
+        "amountMinor": 1108600,
+        "currency": "INR",
+        "customerStatement": "I was charged twice by HVH HOSPITALITY for the same purchase.",
+        "contactPreference": "app",
+        "receivedAt": "2026-10-05T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "duplicate",
+        "reasonCode": "A-11",
+        "requiredEvidence": [
+          "both_transaction_records"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "lost",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00155",
+      "intake": {
+        "channel": "branch",
+        "customerRef": "cust_GLD00155",
+        "cardToken": "tok_AAAABBBBCCCC00000155",
+        "transactionId": "txn_GLD00155",
+        "transactionDate": "2026-09-17",
+        "amountMinor": 2203150,
+        "currency": "INR",
+        "customerStatement": "My membership at LMN FIT MEMBERSHIP was cancelled last month and the recurring charge continued.",
+        "contactPreference": "post",
+        "receivedAt": "2026-09-28T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "cancelled_recurring",
+        "reasonCode": "B-44",
+        "requiredEvidence": [
+          "cancellation_confirmation"
+        ],
+        "ruleVersion": "R2026.1"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00156",
+      "intake": {
+        "channel": "branch",
+        "customerRef": "cust_GLD00156",
+        "cardToken": "tok_AAAABBBBCCCC00000156",
+        "transactionId": "txn_GLD00156",
+        "transactionDate": "2026-10-09",
+        "amountMinor": 1013900,
+        "currency": "INR",
+        "customerStatement": "The ATM RWB ATM 0412 did not dispense cash but my account was debited.",
+        "contactPreference": "post",
+        "receivedAt": "2026-10-24T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "atm_cash_not_dispensed",
+        "reasonCode": "B-48",
+        "requiredEvidence": [
+          "atm_journal_request"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00157",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00157",
+        "cardToken": "tok_AAAABBBBCCCC00000157",
+        "transactionId": "txn_GLD00157",
+        "transactionDate": "2026-10-25",
+        "amountMinor": 887900,
+        "currency": "INR",
+        "customerStatement": "There is a processing problem with the HVH HOSPITALITY transaction, it was posted on the wrong date.",
+        "contactPreference": "app",
+        "receivedAt": "2026-11-13T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "other",
+        "reasonCode": "A-19",
+        "requiredEvidence": [
+          "cardholder_declaration"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00158",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00158",
+        "cardToken": "tok_AAAABBBBCCCC00000158",
+        "transactionId": "txn_GLD00158",
+        "transactionDate": "2026-10-25",
+        "amountMinor": 134500,
+        "currency": "INR",
+        "customerStatement": "I was charged twice by SFRN TRVL*BOOKING for the same purchase.",
+        "contactPreference": "email",
+        "receivedAt": "2026-11-02T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "duplicate",
+        "reasonCode": "B-42",
+        "requiredEvidence": [
+          "both_transaction_records"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00159",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00159",
+        "cardToken": "tok_AAAABBBBCCCC00000159",
+        "transactionId": "txn_GLD00159",
+        "transactionDate": "2026-09-30",
+        "amountMinor": 2663450,
+        "currency": "INR",
+        "customerStatement": "The item from ORCHID HS ONLINE arrived damaged and not as described, I returned it.",
+        "contactPreference": "post",
+        "receivedAt": "2026-10-16T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_as_described",
+        "reasonCode": "A-14",
+        "requiredEvidence": [
+          "description_of_issue",
+          "return_attempt"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00160",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00160",
+        "cardToken": "tok_AAAABBBBCCCC00000160",
+        "transactionId": "txn_GLD00160",
+        "transactionDate": "2026-10-03",
+        "amountMinor": 2444000,
+        "currency": "INR",
+        "customerStatement": "Ordered from SFRN TRVL*BOOKING three weeks ago but the goods were not delivered.",
+        "contactPreference": "app",
+        "receivedAt": "2026-10-09T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_received",
+        "reasonCode": "B-41",
+        "requiredEvidence": [
+          "non_receipt_declaration",
+          "merchant_contact_attempt"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00161",
+      "intake": {
+        "channel": "branch",
+        "customerRef": "cust_GLD00161",
+        "cardToken": "tok_AAAABBBBCCCC00000161",
+        "transactionId": "txn_GLD00161",
+        "transactionDate": "2026-10-25",
+        "amountMinor": 2429800,
+        "currency": "INR",
+        "customerStatement": "I do not recognise the charge KSTRL*SUBSCR on my statement.",
+        "contactPreference": "app",
+        "receivedAt": "2026-11-16T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_recognised",
+        "reasonCode": "B-47",
+        "requiredEvidence": [
+          "cardholder_declaration",
+          "merchant_descriptor_review"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00162",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00162",
+        "cardToken": "tok_AAAABBBBCCCC00000162",
+        "transactionId": "txn_GLD00162",
+        "transactionDate": "2026-10-08",
+        "amountMinor": 2330350,
+        "currency": "INR",
+        "customerStatement": "What NGE RETAIL PVT delivered was defective and different from the listing.",
+        "contactPreference": "post",
+        "receivedAt": "2026-10-22T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_as_described",
+        "reasonCode": "B-45",
+        "requiredEvidence": [
+          "description_of_issue",
+          "return_attempt"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "lost",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00163",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00163",
+        "cardToken": "tok_AAAABBBBCCCC00000163",
+        "transactionId": "txn_GLD00163",
+        "transactionDate": "2026-10-05",
+        "amountMinor": 245850,
+        "currency": "INR",
+        "customerStatement": "I lost my card and this payment at NGE RETAIL PVT was not authorised by me.",
+        "contactPreference": "post",
+        "receivedAt": "2026-10-12T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "fraud_suspected",
+        "reasonCode": "X-FRAUD",
+        "requiredEvidence": [
+          "fraud_handoff_note"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "lost",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00164",
+      "intake": {
+        "channel": "branch",
+        "customerRef": "cust_GLD00164",
+        "cardToken": "tok_AAAABBBBCCCC00000164",
+        "transactionId": "txn_GLD00164",
+        "transactionDate": "2026-10-21",
+        "amountMinor": 1895200,
+        "currency": "INR",
+        "customerStatement": "My membership at LMN FIT MEMBERSHIP was cancelled last month and the recurring charge continued.",
+        "contactPreference": "post",
+        "receivedAt": "2026-10-30T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "cancelled_recurring",
+        "reasonCode": "A-13",
+        "requiredEvidence": [
+          "cancellation_confirmation",
+          "cancellation_date"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00165",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00165",
+        "cardToken": "tok_AAAABBBBCCCC00000165",
+        "transactionId": "txn_GLD00165",
+        "transactionDate": "2026-09-06",
+        "amountMinor": 2649400,
+        "currency": "INR",
+        "customerStatement": "Ordered from NGE RETAIL PVT three weeks ago but the goods were not delivered.",
+        "contactPreference": "app",
+        "receivedAt": "2026-09-24T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_received",
+        "reasonCode": "B-41",
+        "requiredEvidence": [
+          "non_receipt_declaration",
+          "merchant_contact_attempt"
+        ],
+        "ruleVersion": "R2026.1"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00166",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00166",
+        "cardToken": "tok_AAAABBBBCCCC00000166",
+        "transactionId": "txn_GLD00166",
+        "transactionDate": "2026-10-11",
+        "amountMinor": 2143900,
+        "currency": "INR",
+        "customerStatement": "The item from NGE RETAIL PVT arrived damaged and not as described, I returned it.",
+        "contactPreference": "post",
+        "receivedAt": "2026-10-18T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_as_described",
+        "reasonCode": "A-14",
+        "requiredEvidence": [
+          "description_of_issue",
+          "return_attempt"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "lost",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00167",
+      "intake": {
+        "channel": "email",
+        "customerRef": "cust_GLD00167",
+        "cardToken": "tok_AAAABBBBCCCC00000167",
+        "transactionId": "txn_GLD00167",
+        "transactionDate": "2026-09-11",
+        "amountMinor": 950950,
+        "currency": "INR",
+        "customerStatement": "Cash was not dispensed at RWB ATM 0412 yet the amount was taken.",
+        "contactPreference": "app",
+        "receivedAt": "2026-09-15T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "atm_cash_not_dispensed",
+        "reasonCode": "A-17",
+        "requiredEvidence": [
+          "atm_journal_request"
+        ],
+        "ruleVersion": "R2026.1"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00168",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00168",
+        "cardToken": "tok_AAAABBBBCCCC00000168",
+        "transactionId": "txn_GLD00168",
+        "transactionDate": "2026-10-19",
+        "amountMinor": 382800,
+        "currency": "INR",
+        "customerStatement": "I paid ORCHID HS ONLINE for an order that never arrived.",
+        "contactPreference": "phone",
+        "receivedAt": "2026-10-31T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_received",
+        "reasonCode": "B-41",
+        "requiredEvidence": [
+          "non_receipt_declaration",
+          "merchant_contact_attempt"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00169",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00169",
+        "cardToken": "tok_AAAABBBBCCCC00000169",
+        "transactionId": "txn_GLD00169",
+        "transactionDate": "2026-10-26",
+        "amountMinor": 1902750,
+        "currency": "INR",
+        "customerStatement": "I do not recognise the charge LMN FIT MEMBERSHIP on my statement.",
+        "contactPreference": "phone",
+        "receivedAt": "2026-10-30T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_recognised",
+        "reasonCode": "B-47",
+        "requiredEvidence": [
+          "cardholder_declaration",
+          "merchant_descriptor_review"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00170",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00170",
+        "cardToken": "tok_AAAABBBBCCCC00000170",
+        "transactionId": "txn_GLD00170",
+        "transactionDate": "2026-09-08",
+        "amountMinor": 2716500,
+        "currency": "INR",
+        "customerStatement": "I do not recognise the charge SFRN TRVL*BOOKING on my statement.",
+        "contactPreference": "app",
+        "receivedAt": "2026-09-11T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_recognised",
+        "reasonCode": "A-16",
+        "requiredEvidence": [
+          "cardholder_declaration",
+          "merchant_descriptor_review"
+        ],
+        "ruleVersion": "R2026.1"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00171",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00171",
+        "cardToken": "tok_AAAABBBBCCCC00000171",
+        "transactionId": "txn_GLD00171",
+        "transactionDate": "2026-09-24",
+        "amountMinor": 1109200,
+        "currency": "INR",
+        "customerStatement": "I was charged twice by HVH HOSPITALITY for the same purchase.",
+        "contactPreference": "post",
+        "receivedAt": "2026-09-30T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "duplicate",
+        "reasonCode": "B-42",
+        "requiredEvidence": [
+          "both_transaction_records"
+        ],
+        "ruleVersion": "R2026.1"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00172",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00172",
+        "cardToken": "tok_AAAABBBBCCCC00000172",
+        "transactionId": "txn_GLD00172",
+        "transactionDate": "2026-09-21",
+        "amountMinor": 1203000,
+        "currency": "INR",
+        "customerStatement": "I returned the goods to SFRN TRVL*BOOKING and the refund was never processed.",
+        "contactPreference": "email",
+        "receivedAt": "2026-10-01T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "credit_not_processed",
+        "reasonCode": "B-46",
+        "requiredEvidence": [
+          "credit_voucher_or_refund_promise"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00173",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00173",
+        "cardToken": "tok_AAAABBBBCCCC00000173",
+        "transactionId": "txn_GLD00173",
+        "transactionDate": "2026-10-19",
+        "amountMinor": 1329050,
+        "currency": "INR",
+        "customerStatement": "SQ *BLUEFERN 4471 took the payment two times, it is a duplicate charge.",
+        "contactPreference": "email",
+        "receivedAt": "2026-11-05T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "duplicate",
+        "reasonCode": "B-42",
+        "requiredEvidence": [
+          "both_transaction_records"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00174",
+      "intake": {
+        "channel": "branch",
+        "customerRef": "cust_GLD00174",
+        "cardToken": "tok_AAAABBBBCCCC00000174",
+        "transactionId": "txn_GLD00174",
+        "transactionDate": "2026-09-20",
+        "amountMinor": 2757050,
+        "currency": "INR",
+        "customerStatement": "I do not recognise the charge HVH HOSPITALITY on my statement.",
+        "contactPreference": "post",
+        "receivedAt": "2026-09-25T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_recognised",
+        "reasonCode": "A-16",
+        "requiredEvidence": [
+          "cardholder_declaration",
+          "merchant_descriptor_review"
+        ],
+        "ruleVersion": "R2026.1"
+      },
+      "representmentOutcome": "lost",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00175",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00175",
+        "cardToken": "tok_AAAABBBBCCCC00000175",
+        "transactionId": "txn_GLD00175",
+        "transactionDate": "2026-10-22",
+        "amountMinor": 2712450,
+        "currency": "INR",
+        "customerStatement": "I was charged twice by SQ *BLUEFERN 4471 for the same purchase.",
+        "contactPreference": "phone",
+        "receivedAt": "2026-10-25T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "duplicate",
+        "reasonCode": "A-11",
+        "requiredEvidence": [
+          "both_transaction_records"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00176",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00176",
+        "cardToken": "tok_AAAABBBBCCCC00000176",
+        "transactionId": "txn_GLD00176",
+        "transactionDate": "2026-10-09",
+        "amountMinor": 1616350,
+        "currency": "INR",
+        "customerStatement": "Cash was not dispensed at RWB ATM 0412 yet the amount was taken.",
+        "contactPreference": "app",
+        "receivedAt": "2026-10-12T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "atm_cash_not_dispensed",
+        "reasonCode": "A-17",
+        "requiredEvidence": [
+          "atm_journal_request"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00177",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00177",
+        "cardToken": "tok_AAAABBBBCCCC00000177",
+        "transactionId": "txn_GLD00177",
+        "transactionDate": "2026-09-09",
+        "amountMinor": 2180350,
+        "currency": "INR",
+        "customerStatement": "Ordered from SFRN TRVL*BOOKING three weeks ago but the goods were not delivered.",
+        "contactPreference": "email",
+        "receivedAt": "2026-09-26T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_received",
+        "reasonCode": "A-10",
+        "requiredEvidence": [
+          "non_receipt_declaration",
+          "merchant_contact_attempt"
+        ],
+        "ruleVersion": "R2026.1"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00178",
+      "intake": {
+        "channel": "email",
+        "customerRef": "cust_GLD00178",
+        "cardToken": "tok_AAAABBBBCCCC00000178",
+        "transactionId": "txn_GLD00178",
+        "transactionDate": "2026-10-06",
+        "amountMinor": 27250,
+        "currency": "INR",
+        "customerStatement": "NGE RETAIL PVT charged me more than the agreed price, the bill was lower.",
+        "contactPreference": "phone",
+        "receivedAt": "2026-10-23T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "amount_incorrect",
+        "reasonCode": "A-12",
+        "requiredEvidence": [
+          "receipt_showing_amount"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "lost",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00179",
+      "intake": {
+        "channel": "email",
+        "customerRef": "cust_GLD00179",
+        "cardToken": "tok_AAAABBBBCCCC00000179",
+        "transactionId": "txn_GLD00179",
+        "transactionDate": "2026-10-15",
+        "amountMinor": 2506500,
+        "currency": "INR",
+        "customerStatement": "There is a payment to ORCHID HS ONLINE that I do not recognise and I do not know this merchant name.",
+        "contactPreference": "email",
+        "receivedAt": "2026-10-20T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_recognised",
+        "reasonCode": "A-16",
+        "requiredEvidence": [
+          "cardholder_declaration",
+          "merchant_descriptor_review"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00180",
+      "intake": {
+        "channel": "branch",
+        "customerRef": "cust_GLD00180",
+        "cardToken": "tok_AAAABBBBCCCC00000180",
+        "transactionId": "txn_GLD00180",
+        "transactionDate": "2026-09-12",
+        "amountMinor": 880450,
+        "currency": "INR",
+        "customerStatement": "I cancelled my subscription with KSTRL*SUBSCR but they still charged me.",
+        "contactPreference": "app",
+        "receivedAt": "2026-09-22T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "cancelled_recurring",
+        "reasonCode": "A-13",
+        "requiredEvidence": [
+          "cancellation_confirmation",
+          "cancellation_date"
+        ],
+        "ruleVersion": "R2026.1"
+      },
+      "representmentOutcome": "lost",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00181",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00181",
+        "cardToken": "tok_AAAABBBBCCCC00000181",
+        "transactionId": "txn_GLD00181",
+        "transactionDate": "2026-09-28",
+        "amountMinor": 2092500,
+        "currency": "INR",
+        "customerStatement": "NGE RETAIL PVT charged me more than the agreed price, the bill was lower.",
+        "contactPreference": "email",
+        "receivedAt": "2026-10-14T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "amount_incorrect",
+        "reasonCode": "B-43",
+        "requiredEvidence": [
+          "receipt_showing_amount"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00182",
+      "intake": {
+        "channel": "email",
+        "customerRef": "cust_GLD00182",
+        "cardToken": "tok_AAAABBBBCCCC00000182",
+        "transactionId": "txn_GLD00182",
+        "transactionDate": "2026-10-13",
+        "amountMinor": 1960700,
+        "currency": "INR",
+        "customerStatement": "SFRN TRVL*BOOKING promised a refund for my returned item but the credit has not come.",
+        "contactPreference": "phone",
+        "receivedAt": "2026-10-29T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "credit_not_processed",
+        "reasonCode": "B-46",
+        "requiredEvidence": [
+          "credit_voucher_or_refund_promise"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "lost",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00183",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00183",
+        "cardToken": "tok_AAAABBBBCCCC00000183",
+        "transactionId": "txn_GLD00183",
+        "transactionDate": "2026-09-11",
+        "amountMinor": 243350,
+        "currency": "INR",
+        "customerStatement": "The item from ORCHID HS ONLINE arrived damaged and not as described, I returned it.",
+        "contactPreference": "post",
+        "receivedAt": "2026-09-17T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_as_described",
+        "reasonCode": "B-45",
+        "requiredEvidence": [
+          "description_of_issue",
+          "return_attempt"
+        ],
+        "ruleVersion": "R2026.1"
+      },
+      "representmentOutcome": "lost",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00184",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00184",
+        "cardToken": "tok_AAAABBBBCCCC00000184",
+        "transactionId": "txn_GLD00184",
+        "transactionDate": "2026-09-02",
+        "amountMinor": 55500,
+        "currency": "INR",
+        "customerStatement": "I do not recognise the charge NGE RETAIL PVT on my statement.",
+        "contactPreference": "phone",
+        "receivedAt": "2026-09-11T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_recognised",
+        "reasonCode": "B-47",
+        "requiredEvidence": [
+          "cardholder_declaration",
+          "merchant_descriptor_review"
+        ],
+        "ruleVersion": "R2026.1"
+      },
+      "representmentOutcome": "lost",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00185",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00185",
+        "cardToken": "tok_AAAABBBBCCCC00000185",
+        "transactionId": "txn_GLD00185",
+        "transactionDate": "2026-09-12",
+        "amountMinor": 1062500,
+        "currency": "INR",
+        "customerStatement": "There is a payment to SQ *BLUEFERN 4471 that I do not recognise and I do not know this merchant name.",
+        "contactPreference": "post",
+        "receivedAt": "2026-09-25T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_recognised",
+        "reasonCode": "A-16",
+        "requiredEvidence": [
+          "cardholder_declaration",
+          "merchant_descriptor_review"
+        ],
+        "ruleVersion": "R2026.1"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00186",
+      "intake": {
+        "channel": "email",
+        "customerRef": "cust_GLD00186",
+        "cardToken": "tok_AAAABBBBCCCC00000186",
+        "transactionId": "txn_GLD00186",
+        "transactionDate": "2026-10-16",
+        "amountMinor": 1286300,
+        "currency": "INR",
+        "customerStatement": "I was charged twice by HVH HOSPITALITY for the same purchase.",
+        "contactPreference": "post",
+        "receivedAt": "2026-10-29T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "duplicate",
+        "reasonCode": "A-11",
+        "requiredEvidence": [
+          "both_transaction_records"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00187",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00187",
+        "cardToken": "tok_AAAABBBBCCCC00000187",
+        "transactionId": "txn_GLD00187",
+        "transactionDate": "2026-10-14",
+        "amountMinor": 1791900,
+        "currency": "INR",
+        "customerStatement": "There is a processing problem with the HVH HOSPITALITY transaction, it was posted on the wrong date.",
+        "contactPreference": "phone",
+        "receivedAt": "2026-10-28T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "other",
+        "reasonCode": "A-19",
+        "requiredEvidence": [
+          "cardholder_declaration"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "lost",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00188",
+      "intake": {
+        "channel": "email",
+        "customerRef": "cust_GLD00188",
+        "cardToken": "tok_AAAABBBBCCCC00000188",
+        "transactionId": "txn_GLD00188",
+        "transactionDate": "2026-09-08",
+        "amountMinor": 2212700,
+        "currency": "INR",
+        "customerStatement": "I was charged twice by SFRN TRVL*BOOKING for the same purchase.",
+        "contactPreference": "phone",
+        "receivedAt": "2026-09-20T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "duplicate",
+        "reasonCode": "A-11",
+        "requiredEvidence": [
+          "both_transaction_records"
+        ],
+        "ruleVersion": "R2026.1"
+      },
+      "representmentOutcome": "lost",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00189",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00189",
+        "cardToken": "tok_AAAABBBBCCCC00000189",
+        "transactionId": "txn_GLD00189",
+        "transactionDate": "2026-09-28",
+        "amountMinor": 1047750,
+        "currency": "INR",
+        "customerStatement": "What ORCHID HS ONLINE delivered was defective and different from the listing.",
+        "contactPreference": "app",
+        "receivedAt": "2026-10-02T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_as_described",
+        "reasonCode": "A-14",
+        "requiredEvidence": [
+          "description_of_issue",
+          "return_attempt"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00190",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00190",
+        "cardToken": "tok_AAAABBBBCCCC00000190",
+        "transactionId": "txn_GLD00190",
+        "transactionDate": "2026-10-26",
+        "amountMinor": 256400,
+        "currency": "INR",
+        "customerStatement": "What is ORCHID HS ONLINE? I don't recognise this transaction.",
+        "contactPreference": "app",
+        "receivedAt": "2026-10-29T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_recognised",
+        "reasonCode": "A-16",
+        "requiredEvidence": [
+          "cardholder_declaration",
+          "merchant_descriptor_review"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00191",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00191",
+        "cardToken": "tok_AAAABBBBCCCC00000191",
+        "transactionId": "txn_GLD00191",
+        "transactionDate": "2026-10-24",
+        "amountMinor": 314400,
+        "currency": "INR",
+        "customerStatement": "I was charged twice by SFRN TRVL*BOOKING for the same purchase.",
+        "contactPreference": "phone",
+        "receivedAt": "2026-10-28T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "duplicate",
+        "reasonCode": "B-42",
+        "requiredEvidence": [
+          "both_transaction_records"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00192",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00192",
+        "cardToken": "tok_AAAABBBBCCCC00000192",
+        "transactionId": "txn_GLD00192",
+        "transactionDate": "2026-09-04",
+        "amountMinor": 2284450,
+        "currency": "INR",
+        "customerStatement": "HVH HOSPITALITY took the payment two times, it is a duplicate charge.",
+        "contactPreference": "post",
+        "receivedAt": "2026-09-24T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "duplicate",
+        "reasonCode": "B-42",
+        "requiredEvidence": [
+          "both_transaction_records"
+        ],
+        "ruleVersion": "R2026.1"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00193",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00193",
+        "cardToken": "tok_AAAABBBBCCCC00000193",
+        "transactionId": "txn_GLD00193",
+        "transactionDate": "2026-09-25",
+        "amountMinor": 739000,
+        "currency": "INR",
+        "customerStatement": "What is ORCHID HS ONLINE? I don't recognise this transaction.",
+        "contactPreference": "app",
+        "receivedAt": "2026-10-09T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_recognised",
+        "reasonCode": "A-16",
+        "requiredEvidence": [
+          "cardholder_declaration",
+          "merchant_descriptor_review"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00194",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00194",
+        "cardToken": "tok_AAAABBBBCCCC00000194",
+        "transactionId": "txn_GLD00194",
+        "transactionDate": "2026-09-16",
+        "amountMinor": 387950,
+        "currency": "INR",
+        "customerStatement": "My membership at LMN FIT MEMBERSHIP was cancelled last month and the recurring charge continued.",
+        "contactPreference": "post",
+        "receivedAt": "2026-09-19T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "cancelled_recurring",
+        "reasonCode": "A-13",
+        "requiredEvidence": [
+          "cancellation_confirmation",
+          "cancellation_date"
+        ],
+        "ruleVersion": "R2026.1"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00195",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00195",
+        "cardToken": "tok_AAAABBBBCCCC00000195",
+        "transactionId": "txn_GLD00195",
+        "transactionDate": "2026-10-09",
+        "amountMinor": 2066950,
+        "currency": "INR",
+        "customerStatement": "What is LMN FIT MEMBERSHIP? I don't recognise this transaction.",
+        "contactPreference": "post",
+        "receivedAt": "2026-10-25T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_recognised",
+        "reasonCode": "A-16",
+        "requiredEvidence": [
+          "cardholder_declaration",
+          "merchant_descriptor_review"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00196",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00196",
+        "cardToken": "tok_AAAABBBBCCCC00000196",
+        "transactionId": "txn_GLD00196",
+        "transactionDate": "2026-09-15",
+        "amountMinor": 1476000,
+        "currency": "INR",
+        "customerStatement": "I do not recognise the charge LMN FIT MEMBERSHIP on my statement.",
+        "contactPreference": "app",
+        "receivedAt": "2026-09-27T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_recognised",
+        "reasonCode": "A-16",
+        "requiredEvidence": [
+          "cardholder_declaration",
+          "merchant_descriptor_review"
+        ],
+        "ruleVersion": "R2026.1"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00197",
+      "intake": {
+        "channel": "email",
+        "customerRef": "cust_GLD00197",
+        "cardToken": "tok_AAAABBBBCCCC00000197",
+        "transactionId": "txn_GLD00197",
+        "transactionDate": "2026-10-26",
+        "amountMinor": 1192400,
+        "currency": "INR",
+        "customerStatement": "The item from NGE RETAIL PVT arrived damaged and not as described, I returned it.",
+        "contactPreference": "app",
+        "receivedAt": "2026-11-04T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_as_described",
+        "reasonCode": "A-14",
+        "requiredEvidence": [
+          "description_of_issue",
+          "return_attempt"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00198",
+      "intake": {
+        "channel": "phone",
+        "customerRef": "cust_GLD00198",
+        "cardToken": "tok_AAAABBBBCCCC00000198",
+        "transactionId": "txn_GLD00198",
+        "transactionDate": "2026-10-17",
+        "amountMinor": 1638400,
+        "currency": "INR",
+        "customerStatement": "NGE RETAIL PVT promised a refund for my returned item but the credit has not come.",
+        "contactPreference": "post",
+        "receivedAt": "2026-10-29T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "credit_not_processed",
+        "reasonCode": "B-46",
+        "requiredEvidence": [
+          "credit_voucher_or_refund_promise"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00199",
+      "intake": {
+        "channel": "branch",
+        "customerRef": "cust_GLD00199",
+        "cardToken": "tok_AAAABBBBCCCC00000199",
+        "transactionId": "txn_GLD00199",
+        "transactionDate": "2026-10-09",
+        "amountMinor": 2971050,
+        "currency": "INR",
+        "customerStatement": "There is a payment to SFRN TRVL*BOOKING that I do not recognise and I do not know this merchant name.",
+        "contactPreference": "email",
+        "receivedAt": "2026-10-23T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "not_recognised",
+        "reasonCode": "A-16",
+        "requiredEvidence": [
+          "cardholder_declaration",
+          "merchant_descriptor_review"
+        ],
+        "ruleVersion": "R2026.2"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    },
+    {
+      "id": "G00200",
+      "intake": {
+        "channel": "app",
+        "customerRef": "cust_GLD00200",
+        "cardToken": "tok_AAAABBBBCCCC00000200",
+        "transactionId": "txn_GLD00200",
+        "transactionDate": "2026-09-09",
+        "amountMinor": 2269150,
+        "currency": "INR",
+        "customerStatement": "HVH HOSPITALITY took the payment two times, it is a duplicate charge.",
+        "contactPreference": "post",
+        "receivedAt": "2026-09-25T04:00:00.000Z"
+      },
+      "labels": {
+        "category": "duplicate",
+        "reasonCode": "B-42",
+        "requiredEvidence": [
+          "both_transaction_records"
+        ],
+        "ruleVersion": "R2026.1"
+      },
+      "representmentOutcome": "won",
+      "labelledBy": "synthetic-label"
+    }
+  ]
+}

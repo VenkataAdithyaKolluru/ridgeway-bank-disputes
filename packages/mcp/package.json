@@ -1,0 +1,8 @@
+{
+  "name": "@rw/mcp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "dependencies": { "@rw/core": "1.0.0", "@rw/db": "1.0.0", "@modelcontextprotocol/sdk": "1.32.2", "zod": "4.6.7" }
+}

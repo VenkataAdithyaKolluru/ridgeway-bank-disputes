@@ -1,0 +1,8 @@
+{
+  "name": "@rw/eval",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "dependencies": { "@rw/core": "1.0.0", "@rw/db": "1.0.0", "@rw/workflows": "1.0.0", "@rw/agents": "1.0.0", "@rw/llm": "1.0.0", "@rw/mcp": "1.0.0" }
+}

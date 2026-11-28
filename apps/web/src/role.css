@@ -1,0 +1,6 @@
+/* Role switcher (demo): keeps the header from overflowing on phones. */
+.role-switch { display: inline-flex; gap: 6px; align-items: center; }
+.role-switch select { max-width: 170px; }
+@media (max-width: 640px) {
+  .role-switch { display: none; }
+}
