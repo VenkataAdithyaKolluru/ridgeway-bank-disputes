@@ -239,8 +239,9 @@ function GatePanel({ c, codes, assistants, hints, isolation, has, meRoles, busy,
   const [amount, setAmount] = useState(String(c.intake.amountMinor / 100));
   const [reason, setReason] = useState('');
   const won = c.filing?.outcome === 'won';
-  const [dir, setDir] = useState(won ? 'credit' : 'none');
-  const [pAmt, setPAmt] = useState(String(won ? c.intake.amountMinor / 100 : 0));
+  const lostWithTempCredit = c.filing?.outcome === 'lost' && c.tempCredit?.decision === 'grant';
+  const [dir, setDir] = useState(won ? 'credit' : lostWithTempCredit ? 'debit' : 'none');
+  const [pAmt, setPAmt] = useState(String(won ? c.intake.amountMinor / 100 : lostWithTempCredit ? (c.tempCredit?.amountMinor ?? 0) / 100 : 0));
   const [pReason, setPReason] = useState(c.filing?.outcome ? `Network outcome: ${c.filing.outcome}` : '');
 
   const act: Record<string, () => void> = {};

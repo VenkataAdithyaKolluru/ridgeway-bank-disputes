@@ -170,12 +170,12 @@ export function App() {
             <span className="avatar" aria-hidden="true">{initials(me.displayName ?? me.userId)}</span>
             <span className="user-meta"><strong>{(me.displayName ?? me.userId).replace(/\s*\(.*\)/, '')}</strong><span>{me.roles.map((r) => r.replace('_', ' ')).join(', ')}</span></span>
           </span>
-          <RoleSwitcher me={me} onSwitch={(m) => setMe(m)} />
+          <RoleSwitcher me={me} onSwitch={(m) => { setMe(m); if (!location.hash.startsWith('#/case/')) location.hash = '#/'; }} />
           <button className="ghost icon" onClick={signOut} aria-label="Sign out" title="Sign out"><Icon name="logout" /></button>
         </header>
         <main id="main" tabIndex={-1}><div key={route || home} className="page">{body}</div></main>
       </div>
-      <Chatbot me={me} caseId={current === 'case' && arg ? decodeURIComponent(arg) : undefined} />
+      {!me.roles.includes('customer') && <Chatbot me={me} caseId={current === 'case' && arg ? decodeURIComponent(arg) : undefined} />}
       {help && (
         <dialog open aria-labelledby="help-title" onKeyDown={(e) => e.key === 'Escape' && setHelp(false)}>
           <h3 id="help-title">Keyboard shortcuts</h3>

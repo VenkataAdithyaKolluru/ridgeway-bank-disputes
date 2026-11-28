@@ -20,7 +20,7 @@ const countdown = (c: DisputeCase) => {
 /** A card reference for the table: the token's tail only, never a card number. */
 const cardRef = (c: DisputeCase) => `tok_…${c.intake.cardToken.slice(-6)}`;
 /** The analyst who last worked the case, from its touch history. */
-const lastAnalyst = (c: DisputeCase) => [...c.touchedBy].reverse().find((u) => u.startsWith('ana.')) ?? null;
+const lastAnalyst = (c: DisputeCase) => [...c.touchedBy].reverse().find((u) => u.startsWith('ana.') || u.startsWith('ops.agent')) ?? null;
 
 export function Queue({ view, title, me }: { view: 'queue' | 'approvals'; title: string; me: Me }) {
   const q = useAsync(() => api<DisputeCase[]>('GET', `/v1/disputes?view=${view}`), [view]);
@@ -46,9 +46,19 @@ export function Queue({ view, title, me }: { view: 'queue' | 'approvals'; title:
     awaitingInfo: everything.filter((c) => c.status === 'awaiting_customer_info').length,
     fraud: everything.filter((c) => c.status === 'handed_off_fraud').length,
   };
+  const isMine = (c: DisputeCase) => {
+    if (view !== 'approvals') return ANALYST_ACTION.includes(c.status);
+    if (!APPROVER_GATES.includes(c.status)) return false;
+    if (c.status === 'awaiting_h6_checker' && c.posting?.preparedBy === me.userId) return false;
+    if (c.status === 'awaiting_final_letter') {
+      const l = c.letters.find((x) => x.status === 'awaiting_h5');
+      if (!l || l.approvals.includes(me.userId)) return false;
+    }
+    return true;
+  };
   const counts = {
     all: base.length,
-    mine: base.filter((c) => view === 'approvals' ? APPROVER_GATES.includes(c.status) : ANALYST_ACTION.includes(c.status)).length,
+    mine: base.filter(isMine).length,
     risk: base.filter((c) => c.risk.level !== 'on_track').length,
     blocked: base.filter(isBlocked).length,
   };
@@ -60,7 +70,7 @@ export function Queue({ view, title, me }: { view: 'queue' | 'approvals'; title:
   const rows = useMemo(() => {
     const needle = search.trim().toLowerCase();
     return base
-      .filter((c) => tab === 'all' || (tab === 'mine' && (view === 'approvals' || ANALYST_ACTION.includes(c.status))) || (tab === 'risk' && c.risk.level !== 'on_track') || (tab === 'blocked' && isBlocked(c)))
+      .filter((c) => tab === 'all' || (tab === 'mine' && isMine(c)) || (tab === 'risk' && c.risk.level !== 'on_track') || (tab === 'blocked' && isBlocked(c)))
       .filter((c) => status === 'all' || c.status === status)
       .filter((c) => channel === 'all' || c.intake.channel === channel)
       .filter((c) => urgency === 'all' || (urgency === 'overdue' ? hoursToSafeFiling(c) < 0 : hoursToSafeFiling(c) < 48))
@@ -72,7 +82,7 @@ export function Queue({ view, title, me }: { view: 'queue' | 'approvals'; title:
 
   const open = (i: number) => { const c = rows[i]; if (c) location.hash = `#/case/${encodeURIComponent(c.id)}`; };
   const startFocus = () => {
-    const first = base.find((c) => view === 'approvals' ? APPROVER_GATES.includes(c.status) : ANALYST_ACTION.includes(c.status));
+    const first = base.find(isMine);
     if (!first) return;
     try { sessionStorage.setItem('rw.autoAdvance', '1'); } catch { /* ignore */ }
     location.hash = `#/case/${encodeURIComponent(first.id)}`;
