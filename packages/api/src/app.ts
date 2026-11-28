@@ -1,4 +1,6 @@
 import { randomUUID } from 'node:crypto';
+import { existsSync, readFileSync, statSync } from 'node:fs';
+import { extname, resolve, sep } from 'node:path';
 import Fastify, { type FastifyInstance, type FastifyReply, type FastifyRequest } from 'fastify';
 import { trace } from '@opentelemetry/api';
 import { z } from 'zod';
@@ -36,19 +38,35 @@ const unwrap = <T>(r: { ok: true; value: T } | { ok: false; code: string; messag
 // Demo only: which customer reference each customer-portal account can see. In production, the bank's identity service supplies this.
 const CUSTOMER_REF_FOR: Record<string, string> = { 'cust.gld1': 'cust_GLD00001', 'cust.gld2': 'cust_GLD00002' };
 
+const WEB_DIST = resolve(import.meta.dirname, '../../../apps/web/dist');
+const MIME_TYPES: Record<string, string> = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.json': 'application/json; charset=utf-8',
+  '.woff2': 'font/woff2',
+  '.woff': 'font/woff',
+};
+
 export async function buildApp(p: Platform): Promise<FastifyInstance> {
   const c = p.config;
   const cal = calendarFrom(c);
   const now = () => p.service.d.now();
   const dev = c.AUTH_MODE === 'dev' ? devAuthenticator(c.DEV_AUTH_SECRET || c.APPROVAL_TOKEN_SECRET + ':dev') : null;
   const auth: Authenticator = dev ?? oidcAuthenticator(c);
+  const hasWebDist = existsSync(resolve(WEB_DIST, 'index.html'));
   const app = Fastify({ logger: false, bodyLimit: 1_000_000 });
 
   app.addHook('onRequest', async (req, reply) => {
     req.correlationId = (req.headers['x-correlation-id'] as string) || randomUUID();
     reply.header('x-correlation-id', req.correlationId);
-    reply.header('cache-control', 'no-store');
     reply.header('x-content-type-options', 'nosniff');
+    if (hasWebDist && !req.url.startsWith('/v1/') && req.url !== '/v1' && (req.method === 'GET' || req.method === 'HEAD')) {
+      return;
+    }
+    reply.header('cache-control', 'no-store');
     reply.header('content-security-policy', "default-src 'none'; frame-ancestors 'none'");
     reply.header('access-control-allow-origin', c.WEB_ORIGIN);
     reply.header('access-control-allow-headers', 'authorization, content-type, x-correlation-id');
@@ -568,6 +586,20 @@ export async function buildApp(p: Platform): Promise<FastifyInstance> {
     await p.store.appendAudit([{ actorId: req.actor.userId, actorKind: 'human', type: 'assistant.customer_helper', payload: { policyBlockedMoneyQuery: res.policyBlockedMoneyQuery, hasDescriptor: Boolean(descriptor) }, at: now() }]);
     return res;
   });
+
+  if (hasWebDist) {
+    app.setNotFoundHandler((req, reply) => {
+      if (req.url.startsWith('/v1/') || req.url === '/v1' || (req.method !== 'GET' && req.method !== 'HEAD')) {
+        return reply.code(404).send({ error: 'Not found' });
+      }
+      const cleanPath = req.url.split('?')[0]!.replace(/^\/+/, '');
+      const candidate = resolve(WEB_DIST, cleanPath);
+      const isSafe = candidate === WEB_DIST || candidate.startsWith(WEB_DIST + sep);
+      const file = isSafe && existsSync(candidate) && statSync(candidate).isFile() ? candidate : resolve(WEB_DIST, 'index.html');
+      const mime = MIME_TYPES[extname(file)] ?? 'application/octet-stream';
+      return reply.type(mime).send(readFileSync(file));
+    });
+  }
 
   return app;
 }

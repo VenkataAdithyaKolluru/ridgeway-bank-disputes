@@ -1,0 +1,12 @@
+node_modules
+.data
+.data-backup*
+.git
+.env
+.env.*
+coverage
+test-results
+playwright-report
+eval-report*.json
+staging
+*.pid

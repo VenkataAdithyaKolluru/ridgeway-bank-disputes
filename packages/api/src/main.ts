@@ -17,5 +17,7 @@ if (config.LLM_PRIMARY_PROVIDER === 'stub') platform.log.warn('LLM provider is t
 if (!config.OD5_MODEL_ID_VERIFIED) platform.log.warn('Primary model identifier has not been verified against the provider model list (OD5)');
 const app = await buildApp(platform);
 app.addHook('onClose', async () => { await telemetry.shutdown(); });
-await app.listen({ port: config.API_PORT, host: '127.0.0.1' });
-platform.log.info('api listening', { port: config.API_PORT, engine: platform.engine.kind, authMode: config.AUTH_MODE });
+const port = Number(process.env.PORT) || config.API_PORT;
+const host = process.env.API_HOST ?? '0.0.0.0';
+await app.listen({ port, host });
+platform.log.info('api listening', { port, host, engine: platform.engine.kind, authMode: config.AUTH_MODE });
