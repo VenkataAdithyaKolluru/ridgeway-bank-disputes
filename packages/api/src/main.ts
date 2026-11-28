@@ -1,3 +1,5 @@
+import { spawn } from 'node:child_process';
+import { resolve } from 'node:path';
 // API entry point: npm run dev:api
 import { calendarFrom, initTelemetry, loadConfig } from '@rw/core';
 import { TemporalEngine, createPlatform } from '@rw/workflows';
@@ -21,3 +23,12 @@ const port = Number(process.env.PORT) || config.API_PORT;
 const host = process.env.API_HOST ?? '0.0.0.0';
 await app.listen({ port, host });
 platform.log.info('api listening', { port, host, engine: platform.engine.kind, authMode: config.AUTH_MODE });
+
+if (process.env.SEED_DEMO === 'true') {
+  const seedScript = resolve(import.meta.dirname, '../../eval/src/seed-demo.ts');
+  const child = spawn(process.execPath, ['--import', 'tsx', seedScript], {
+    env: { ...process.env, SEED_API: `http://127.0.0.1:${port}` },
+    stdio: 'inherit',
+  });
+  child.on('exit', (code) => platform.log.info('demo seed finished', { code }));
+}
