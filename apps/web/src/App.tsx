@@ -173,7 +173,7 @@ export function App() {
           <RoleSwitcher me={me} onSwitch={(m) => { setMe(m); if (!location.hash.startsWith('#/case/')) location.hash = '#/'; }} />
           <button className="ghost icon" onClick={signOut} aria-label="Sign out" title="Sign out"><Icon name="logout" /></button>
         </header>
-        <main id="main" tabIndex={-1}><div key={route || home} className="page">{body}</div></main>
+        <main id="main" tabIndex={-1}><div key={`${me.userId}:${route || home}`} className="page">{body}</div></main>
       </div>
       {!me.roles.includes('customer') && <Chatbot me={me} caseId={current === 'case' && arg ? decodeURIComponent(arg) : undefined} />}
       {help && (
