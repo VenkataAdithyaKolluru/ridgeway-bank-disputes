@@ -10,8 +10,10 @@ permissions:
   id-token: write
 
 env:
+  PROJECT_ID: slabspro-slabsuser30
   SERVICE_NAME: ridgeway-bank-disputes
   REGION: ${{ vars.GCP_REGION || 'asia-south1' }}
+  AR_REPO: cloud-run-source-deploy
 
 jobs:
   deploy:
@@ -27,12 +29,19 @@ jobs:
       - name: Set up Cloud SDK
         uses: google-github-actions/setup-gcloud@v2
 
-      - name: Deploy to Cloud Run from source
+      - name: Build and push Docker image to Artifact Registry
+        run: |
+          IMAGE="${{ env.REGION }}-docker.pkg.dev/${{ env.PROJECT_ID }}/${{ env.AR_REPO }}/${{ env.SERVICE_NAME }}:${{ github.sha }}"
+          gcloud auth configure-docker ${{ env.REGION }}-docker.pkg.dev --quiet
+          docker build -t "$IMAGE" .
+          docker push "$IMAGE"
+
+      - name: Deploy to Cloud Run
         uses: google-github-actions/deploy-cloudrun@v2
         with:
           service: ${{ env.SERVICE_NAME }}
           region: ${{ env.REGION }}
-          source: .
+          image: ${{ env.REGION }}-docker.pkg.dev/${{ env.PROJECT_ID }}/${{ env.AR_REPO }}/${{ env.SERVICE_NAME }}:${{ github.sha }}
           flags: >-
             --allow-unauthenticated
             --port=8080
