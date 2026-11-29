@@ -114,6 +114,32 @@ export async function buildApp(p: Platform): Promise<FastifyInstance> {
       if (b.password !== undefined && b.password !== 'ridgeway-dev') throw new HttpError(401, 'Invalid development password');
       return { token: await dev.issue(b.userId) };
     });
+    // Prototype helper: advance intermediate H2 (Sana) / H4 (Arjun) gates so Stage 2 analysts can work Step 1 -> 2 -> 3 back-to-back.
+    route('POST', '/v1/dev/cases/:id/advance-analyst', async (req) => {
+      const id = (req.params as { id: string }).id;
+      const sanaActor = { kind: 'human' as const, userId: 'apr.sana', roles: ['approver' as const], queues: ['disputes-a', 'disputes-b'] };
+      const arjunActor = { kind: 'human' as const, userId: 'lead.arjun', roles: ['lead' as const], queues: ['disputes-a', 'disputes-b'] };
+      let d = await p.store.getCase(id);
+      if (!d) throw new HttpError(404, 'Case not found');
+      if (d.status === 'awaiting_h2') {
+        unwrap(await p.engine.command(id, {
+          type: 'DecideTempCredit',
+          decision: 'grant',
+          amountMinor: d.intake.amountMinor,
+          reason: 'Prototype auto-advance: within RBI shadow credit window',
+        }, sanaActor));
+        d = await p.store.getCase(id);
+      } else if (d.status === 'queued_for_filing') {
+        const batch = unwrap(await p.engine.proposeBatch(d.network, arjunActor));
+        if (batch.items.some((i) => i.caseId === d!.id)) {
+          unwrap(await p.engine.decideBatch(batch.id, { type: 'DecideItem', caseId: d.id, decision: 'approved' }, sanaActor));
+          unwrap(await p.engine.submitBatch(batch.id, sanaActor));
+          unwrap(await p.engine.ingestResponse(`case_ref,outcome,rebuttal_note\n${d.id},won,Prototype auto-advance`, sanaActor));
+        }
+        d = await p.store.getCase(id);
+      }
+      return d;
+    });
   }
   route('GET', '/v1/me', async (req) => ({ ...req.actor, environment: { dataClass: c.DATA_CLASS, appEnv: c.APP_ENV, engine: p.engine.kind, synthetic: c.DATA_CLASS === 'synthetic', promptRefinement: c.FEATURE_PROMPT_REFINEMENT } }));
 

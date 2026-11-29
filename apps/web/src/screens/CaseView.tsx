@@ -29,9 +29,14 @@ export function CaseView({ id, me }: { id: string; me: Me }) {
     setBusy(true);
     try {
       await api('POST', `/v1/disputes/${encodeURIComponent(id)}/commands`, cmd);
+      const isAnalystOnly = me.roles.includes('analyst') && !me.roles.includes('approver');
+      const isContinuousAnalystStep = isAnalystOnly && ((cmd.type === 'ConfirmCategory' && cmd.category !== 'fraud_suspected') || cmd.type === 'ConfirmReasonCodeEvidence');
+      if (isContinuousAnalystStep) {
+        await api('POST', `/v1/dev/cases/${encodeURIComponent(id)}/advance-analyst`).catch(() => {});
+      }
       toast(done);
       const nextId = q.data?.isolation?.nextWaitingCaseId;
-      if (autoAdv && nextId && ['ConfirmCategory', 'DecideTempCredit', 'ConfirmReasonCodeEvidence', 'PreparePosting', 'ApprovePosting', 'ApproveLetter'].includes(String(cmd.type))) {
+      if (!isContinuousAnalystStep && autoAdv && nextId && ['ConfirmCategory', 'DecideTempCredit', 'ConfirmReasonCodeEvidence', 'PreparePosting', 'ApprovePosting', 'ApproveLetter'].includes(String(cmd.type))) {
         location.hash = `#/case/${encodeURIComponent(nextId)}`;
         return;
       }

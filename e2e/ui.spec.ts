@@ -42,7 +42,7 @@ test('analyst confirms a standard dispute in no more than three actions, by keyb
   await expect(page.getByText('Critic passed').first()).toBeVisible();
   await page.locator('body').press('c');
   await expect(page.getByText('Category confirmed')).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'H2 · Temporary credit decision' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Step 2 · Upload & Verify Evidence/ })).toBeVisible();
 });
 
 test('approver records a temporary credit decision from the case screen', async ({ page, request }) => {
