@@ -14,6 +14,8 @@ export function Batch({ me }: { me: Me }) {
   const [network, setNetwork] = useState<'NETWORK_A' | 'NETWORK_B'>('NETWORK_A');
   const q = useAsync(() => api<Batch[]>('GET', '/v1/batches'), []);
   const rd = useAsync(() => api<Readiness>('GET', `/v1/batches/readiness?network=${network}`), [network]);
+  const rdA = useAsync(() => api<Readiness>('GET', '/v1/batches/readiness?network=NETWORK_A'), []);
+  const rdB = useAsync(() => api<Readiness>('GET', '/v1/batches/readiness?network=NETWORK_B'), []);
   const toast = useToast();
   const [busy, setBusy] = useState(false);
   const [csv, setCsv] = useState('');
@@ -22,7 +24,7 @@ export function Batch({ me }: { me: Me }) {
   const batch = (q.data ?? []).filter((b) => b.network === network).sort((a, b) => b.businessDate.localeCompare(a.businessDate) || b.id.length - a.id.length || b.id.localeCompare(a.id))[0];
   const run = async (fn: () => Promise<unknown>, ok: string) => {
     setBusy(true);
-    try { await fn(); toast(ok); q.reload(); rd.reload(); } catch (e) { toast((e as ApiError).message, 'error'); } finally { setBusy(false); }
+    try { await fn(); toast(ok); q.reload(); rd.reload(); rdA.reload(); rdB.reload(); } catch (e) { toast((e as ApiError).message, 'error'); } finally { setBusy(false); }
   };
   const decide = (caseId: string, decision: 'approved' | 'rejected') => run(() => api('POST', `/v1/batches/${batch!.id}/decisions`, { type: 'DecideItem', caseId, decision }), `Item ${decision}`);
   const approveAll = () => batch?.status === 'proposed' && run(() => api('POST', `/v1/batches/${batch.id}/decisions`, { type: 'ApproveAllPassed' }), 'All Critic-passed items approved');
@@ -34,7 +36,10 @@ export function Batch({ me }: { me: Me }) {
       <div className="page-head">
         <div><h1 id="b-title">Filing batch</h1><span className="sub">Stage 3/4 · daily bulk file for the network portal</span></div>
         <div className="row" role="tablist" aria-label="Network">
-          {(['NETWORK_A', 'NETWORK_B'] as const).map((n) => <button key={n} role="tab" aria-selected={network === n} className={network === n ? 'primary' : ''} onClick={() => setNetwork(n)}>{n}</button>)}
+          {(['NETWORK_A', 'NETWORK_B'] as const).map((n) => {
+            const ready = n === 'NETWORK_A' ? rdA.data?.readyForBatch : rdB.data?.readyForBatch;
+            return <button key={n} role="tab" aria-selected={network === n} className={network === n ? 'primary' : ''} onClick={() => setNetwork(n)}>{n}{typeof ready === 'number' && ready > 0 ? ` (${ready})` : ''}</button>;
+          })}
         </div>
         <span className="spacer" />
         <button disabled={busy} onClick={() => void run(() => api('POST', '/v1/batches/propose', { network }), 'Batch prepared from queued cases')}><Icon name="refresh" size={16} />Prepare or refresh batch</button>

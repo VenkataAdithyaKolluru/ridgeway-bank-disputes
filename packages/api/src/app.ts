@@ -137,6 +137,13 @@ export async function buildApp(p: Platform): Promise<FastifyInstance> {
           unwrap(await p.engine.ingestResponse(`case_ref,outcome,rebuttal_note\n${d.id},won,Prototype auto-advance`, sanaActor));
         }
         d = await p.store.getCase(id);
+      } else if (d.status === 'awaiting_final_letter') {
+        const devActor = { kind: 'human' as const, userId: 'apr.dev', roles: ['approver' as const], queues: ['disputes-a', 'disputes-b'] };
+        const letter = d.letters.find((l) => l.status === 'awaiting_h5' && !l.approvals.includes('apr.dev'));
+        if (letter) {
+          unwrap(await p.engine.command(id, { type: 'ApproveLetter', letterId: letter.letterId }, devActor));
+          d = await p.store.getCase(id);
+        }
       }
       return d;
     });

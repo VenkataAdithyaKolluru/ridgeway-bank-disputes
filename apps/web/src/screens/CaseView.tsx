@@ -31,7 +31,8 @@ export function CaseView({ id, me }: { id: string; me: Me }) {
       await api('POST', `/v1/disputes/${encodeURIComponent(id)}/commands`, cmd);
       const isAnalystOnly = me.roles.includes('analyst') && !me.roles.includes('approver');
       const isContinuousAnalystStep = isAnalystOnly && cmd.type === 'ConfirmCategory' && cmd.category !== 'fraud_suspected';
-      if (isContinuousAnalystStep) {
+      const isSecondLetterCosign = cmd.type === 'ApproveLetter' && me.userId === 'apr.sana';
+      if (isContinuousAnalystStep || isSecondLetterCosign) {
         await api('POST', `/v1/dev/cases/${encodeURIComponent(id)}/advance-analyst`).catch(() => {});
       }
       toast(done);
