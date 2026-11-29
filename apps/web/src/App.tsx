@@ -27,16 +27,16 @@ const NAV: { href: string; label: string; icon: string; section: string; roles: 
   // Grouped in the order a dispute moves through the bank: customer, intake, assignment, operations, batch, then oversight.
   { href: '#/portal', label: 'My disputes', icon: 'inbox', section: 'Customer Portal', roles: ['customer'] },
   { href: '#/home', label: 'Dashboard', icon: 'inbox', section: 'Intake & Triage', roles: ['contact_agent'] },
-  { href: '#/intake', label: 'Manual intake', icon: 'plus', section: 'Intake & Triage', roles: ['contact_agent', 'analyst'] },
-  { href: '#/emails', label: 'Email intake', icon: 'mail', section: 'Intake & Triage', roles: ['analyst', 'contact_agent', 'lead'] },
+  { href: '#/intake', label: 'Manual intake', icon: 'plus', section: 'Intake & Triage', roles: ['contact_agent'] },
+  { href: '#/emails', label: 'Email intake', icon: 'mail', section: 'Intake & Triage', roles: ['contact_agent', 'lead'] },
   { href: '#/queue', label: 'My queue', icon: 'inbox', section: 'Case Assignment & Queue', roles: ['analyst', 'lead'] },
   { href: '#/risk', label: 'Deadline risk', icon: 'clock', section: 'Case Assignment & Queue', roles: ['lead'] },
   { href: '#/approvals', label: 'Approvals', icon: 'checkCircle', section: 'Operations & Approvals', roles: ['approver'] },
   { href: '#/batch', label: 'Filing batch', icon: 'layers', section: 'Daily Batch', roles: ['approver', 'lead'] },
   { href: '#/audit', label: 'Letters and audit', icon: 'shield', section: 'Admin, KPIs & Governance', roles: ['conduct', 'auditor'] },
-  { href: '#/prompts', label: 'Prompt preferences', icon: 'sliders', section: 'Admin, KPIs & Governance', roles: ['analyst', 'lead'] },
+  { href: '#/prompts', label: 'Prompt preferences', icon: 'sliders', section: 'Admin, KPIs & Governance', roles: ['lead'] },
   { href: '#/admin', label: 'Administration', icon: 'settings', section: 'Admin, KPIs & Governance', roles: ['admin', 'lead'] },
-  { href: '#/customer-help', label: 'Cardholder helper', icon: 'help', section: 'Support', roles: ['analyst', 'lead', 'conduct'] },
+  { href: '#/customer-help', label: 'Cardholder helper', icon: 'help', section: 'Support', roles: ['conduct'] },
 ];
 const IDLE_MS = 15 * 60_000;
 
