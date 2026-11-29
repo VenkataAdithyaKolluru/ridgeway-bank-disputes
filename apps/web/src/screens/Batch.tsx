@@ -92,7 +92,7 @@ export function Batch({ me }: { me: Me }) {
                 <tbody>
                   {batch.items.map((i) => (
                     <tr key={i.caseId}>
-                      <td><a className="mono" href={`#/case/${encodeURIComponent(i.caseId)}`}>{i.caseId}</a><div className="small muted">{i.stage.replace('_', '-')} · H3 by {i.preparedBy}</div></td>
+                      <td><a className="mono" href={`#/case/${encodeURIComponent(i.caseId)}`}>{i.caseId}</a><div className="small muted">{i.stage.replace('_', '-')} · Prepared by {i.preparedBy}</div></td>
                       <td className="small">{batch.diff.added.includes(i.caseId) ? '+ New' : 'Unchanged'}</td>
                       <td className="mono">{i.reasonCode}<div className="small muted">{i.ruleVersion}</div></td>
                       <td className="num">{inr(i.amountMinor)}</td>
@@ -117,10 +117,10 @@ export function Batch({ me }: { me: Me }) {
             <div className="row" style={{ marginTop: 16 }}>
               <button disabled={busy} onClick={() => void approveAll()}>Approve all Critic-passed <kbd>Shift</kbd><kbd>A</kbd></button>
               <button className="primary" disabled={busy || approved === 0} onClick={() => void run(() => api('POST', `/v1/batches/${batch.id}/submit`), 'Approved items written to the bulk file')}>Write bulk file for {approved} approved</button>
-              <span className="small muted">Pending items roll to the next batch. Rejected items return to H3.</span>
+              <span className="small muted">Pending items roll to the next batch. Rejected items return to evidence review.</span>
             </div>
           )}
-          {!approver && <p className="small muted" style={{ marginTop: 8 }}>Only an approver can confirm filing items (H4).</p>}
+          {!approver && <p className="small muted" style={{ marginTop: 8 }}>Only an approver can confirm filing items.</p>}
         </>
       )}
       {approver && (

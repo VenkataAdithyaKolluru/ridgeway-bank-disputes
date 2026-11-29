@@ -49,4 +49,4 @@ jobs:
             --port=8080
             --memory=2Gi
             --cpu=2
-            --set-env-vars=NODE_ENV=development,APP_ENV=prototype,DATA_CLASS=synthetic,AUTH_MODE=dev,LLM_PRIMARY_PROVIDER=stub,LLM_SECONDARY_PROVIDER=stub,SEED_DEMO=true,APPROVAL_TOKEN_SECRET=${{ secrets.APPROVAL_TOKEN_SECRET }}
+            --set-env-vars=NODE_ENV=development,APP_ENV=prototype,DATA_CLASS=synthetic,AUTH_MODE=dev,LLM_PRIMARY_PROVIDER=stub,LLM_SECONDARY_PROVIDER=stub,CONFIDENCE_THRESHOLD=0.99,SEED_DEMO=true,APPROVAL_TOKEN_SECRET=${{ secrets.APPROVAL_TOKEN_SECRET }}
