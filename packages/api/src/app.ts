@@ -243,6 +243,14 @@ export async function buildApp(p: Platform): Promise<FastifyInstance> {
     return reply.type('application/json').header('content-disposition', `attachment; filename="${c.id}-fraud-packet.json"`).send(packet);
   });
 
+  // Zero-PAN transaction + merchant address lookup for staff Intake / Email Triage.
+  route('GET', '/v1/transactions/:id', async (req) => {
+    need(req, 'contact_agent', 'analyst', 'approver', 'lead');
+    const txnId = (req.params as { id: string }).id;
+    const res = await p.hub.call<{ found: boolean; descriptor?: { tradingName: string; descriptorOnStatement: string; location: string; amountMinor: number; currency: string; mcc: string } }>('merchant.describe', { transactionId: txnId }, { kind: 'api', userId: req.actor.userId });
+    return res;
+  });
+
   // Demo-only sample transactions for the "Fill synthetic data" buttons. Refused outside synthetic, non-production runs.
   route('GET', '/v1/demo/samples', async (req) => {
     need(req, 'contact_agent', 'analyst', 'lead', 'customer');

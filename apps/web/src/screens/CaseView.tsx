@@ -94,7 +94,7 @@ export function CaseView({ id, me }: { id: string; me: Me }) {
             <span><span className="small muted">Explanation window</span><strong>{c.deadlines.explanationDue ? when(c.deadlines.explanationDue) : '—'}</strong></span>
           </div>
         </div>
-        {!c.evidence && <p className="small muted" style={{ marginTop: 8 }}>Provisional deadlines use the shortest network window until the reason code is confirmed at H3.</p>}
+        {!c.evidence && <p className="small muted" style={{ marginTop: 8 }}>Provisional deadlines use the shortest network window until Task 2 (Reason Code &amp; Evidence) is confirmed.</p>}
       </div>
       {c.escalated && <div className="notice block" role="alert"><strong>Escalated to the lead.</strong> Latest safe filing {when(c.deadlines.latestSafeFiling)}; network deadline {when(c.deadlines.networkDeadline)}.</div>}
       {c.manualReason && <div className="notice warn"><strong>Manual handling.</strong> {c.manualReason}. Choose the values yourself; no suggestion is pre-selected.</div>}
@@ -107,7 +107,7 @@ export function CaseView({ id, me }: { id: string; me: Me }) {
             <dl className="facts">
               <dt>Trading name</dt><dd><strong>{c.merchant?.tradingName ?? 'Not found'}</strong></dd>
               <dt>On statement</dt><dd className="mono">{c.merchant?.descriptorOnStatement ?? '—'}</dd>
-              <dt>Location</dt><dd>{c.merchant?.location ?? '—'}</dd>
+              <dt>Merchant address</dt><dd>{c.merchant?.location ?? '—'}</dd>
               <dt>Date</dt><dd>{c.intake.transactionDate}</dd>
               <dt>Disputed</dt><dd>{inr(c.intake.amountMinor)}{c.merchant && c.merchant.amountMinor !== c.intake.amountMinor && <span className="muted"> of {inr(c.merchant.amountMinor)}</span>}</dd>
               <dt>Channel</dt><dd>{c.intake.channel} · received {when(c.intake.receivedAt)}</dd>
@@ -308,8 +308,8 @@ function GatePanel({ c, codes, assistants, hints, isolation, has, meRoles, busy,
         <p className="small muted" style={{ marginBottom: 10 }}>Review the AI suggestion below, then pick or confirm the Category and Reason Code.</p>
         {cs ? <Suggestion title={`${sentence(cs.proposal.category)} · ${cs.proposal.reasonCode}`} confidence={cs.shownConfidence} basis={cs.proposal.basis} critic={cs.critic} /> : <p className="muted">No AI suggestion available — pick manually below.</p>}
         <div className="grid2" style={{ marginTop: 14 }}>
-          <div className="field"><label htmlFor="cat">Category</label><select id="cat" value={cat} onChange={(e) => { setCat(e.target.value); setCode(''); }}><option value="">Choose…</option>{CATEGORIES.map((x) => <option key={x} value={x}>{label(x)}</option>)}</select></div>
-          <div className="field"><label htmlFor="code">Reason code ({c.ruleVersion})</label><select id="code" value={code} onChange={(e) => setCode(e.target.value)}><option value="">Choose…</option>{fitting.map((x) => <option key={x.code} value={x.code}>{x.code} · {x.label}</option>)}</select></div>
+          <div className="field"><label htmlFor="cat">Category</label><select id="cat" value={cat} onChange={(e) => { const next = e.target.value; setCat(next); setCode(codes.find((x) => x.categories.includes(next))?.code ?? ''); }}><option value="">Choose…</option>{CATEGORIES.map((x) => <option key={x} value={x}>{label(x)}</option>)}</select></div>
+          <div className="field"><label htmlFor="code">Reason code ({c.ruleVersion})</label><select id="code" value={code} onChange={(e) => setCode(e.target.value)}><option value="">Choose…</option>{(fitting.length ? fitting : codes).map((x) => <option key={x.code} value={x.code}>{x.code} · {x.label}</option>)}</select></div>
         </div>
         {cat === 'fraud_suspected' && <p className="notice warn small">Confirming fraud hands this case directly to the Fraud Risk team.</p>}
         <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>

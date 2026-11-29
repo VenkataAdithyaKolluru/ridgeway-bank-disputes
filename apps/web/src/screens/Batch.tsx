@@ -32,7 +32,7 @@ export function Batch({ me }: { me: Me }) {
   return (
     <section aria-labelledby="b-title">
       <div className="page-head">
-        <div><h1 id="b-title">Filing batch</h1><span className="sub">Gate H4 · daily bulk file for the network portal</span></div>
+        <div><h1 id="b-title">Filing batch</h1><span className="sub">Stage 3/4 · daily bulk file for the network portal</span></div>
         <div className="row" role="tablist" aria-label="Network">
           {(['NETWORK_A', 'NETWORK_B'] as const).map((n) => <button key={n} role="tab" aria-selected={network === n} className={network === n ? 'primary' : ''} onClick={() => setNetwork(n)}>{n}</button>)}
         </div>
@@ -51,14 +51,14 @@ export function Batch({ me }: { me: Me }) {
       {rd.data && (
         <div className="panel small" style={{ marginBottom: 16 }}>
           <strong>Pre-cutoff pipeline readiness ({network}):</strong>{' '}
-          <span>{rd.data.readyForBatch} queued at H4</span> ·{' '}
-          <span>{rd.data.blockedMissingEvidence.length} awaiting evidence/H3</span> ·{' '}
-          <span>{rd.data.awaitingTempCredit} awaiting H2</span> ·{' '}
-          <span>{rd.data.awaitingCategory} in categorisation/H1</span>
+          <span>{rd.data.readyForBatch} ready for filing</span> ·{' '}
+          <span>{rd.data.blockedMissingEvidence.length} awaiting evidence</span> ·{' '}
+          <span>{rd.data.awaitingTempCredit} awaiting temporary credit</span> ·{' '}
+          <span>{rd.data.awaitingCategory} in reason code review</span>
         </div>
       )}
       {q.loading && !q.data ? <Loading what="Loading batches" /> : q.error ? <ErrorState error={q.error} retry={q.reload} /> : !batch ? (
-        <Empty>No batch for {network} yet. Prepare one to collect cases queued at H3.</Empty>
+        <Empty>No batch for {network} yet. Prepare one to collect cases ready for filing.</Empty>
       ) : (
         <>
           <div className="stats">

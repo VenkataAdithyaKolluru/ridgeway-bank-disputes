@@ -8,7 +8,7 @@ const QUICK_PROMPTS = [
   'What do I do at this stage?',
   'Explain Critic findings',
   'Deadlines and SLA',
-  'How do H4 batches work?',
+  'How do filing batches work?',
 ];
 
 export function Chatbot({ caseId, me }: { caseId?: string | undefined; me: Me }) {

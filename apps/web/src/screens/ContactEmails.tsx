@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ApiError, api } from '../api';
 import { Empty, ErrorState, Loading, inr, useAsync, useToast } from '../ui';
 
@@ -177,13 +177,7 @@ export function ContactEmails() {
           </div>
 
           {autofilled && (
-            <dl className="facts" style={{ marginTop: 12 }}>
-              <dt>Customer ref</dt><dd className="mono">{selected.prefillDraft?.customerRef ?? 'Missing — enter manually'}</dd>
-              <dt>Card token</dt><dd className="mono">{selected.prefillDraft?.cardToken ?? 'Missing — enter manually'}</dd>
-              <dt>Transaction ref</dt><dd className="mono">{selected.prefillDraft?.transactionId ?? 'Missing — enter manually'}</dd>
-              <dt>Date &amp; amount</dt><dd>{selected.prefillDraft?.transactionDate ?? '—'} · {typeof selected.prefillDraft?.amountMinor === 'number' ? inr(selected.prefillDraft.amountMinor) : '—'}</dd>
-              <dt>Statement</dt><dd>{selected.prefillDraft?.customerStatement ?? '—'}</dd>
-            </dl>
+            <EmailAutofillFacts selected={selected} />
           )}
 
           {fraudCheck && (
@@ -215,5 +209,28 @@ export function ContactEmails() {
         </section>
       )}
     </section>
+  );
+}
+
+function EmailAutofillFacts({ selected }: { selected: EmailRow }) {
+  const txnId = selected.prefillDraft?.transactionId;
+  const [merchant, setMerchant] = useState<{ tradingName: string; location: string; descriptorOnStatement: string } | null>(null);
+  useEffect(() => {
+    if (!txnId) { setMerchant(null); return; }
+    let cancelled = false;
+    void api<{ found: boolean; descriptor?: { tradingName: string; location: string; descriptorOnStatement: string } }>('GET', `/v1/transactions/${encodeURIComponent(txnId)}`)
+      .then((res) => { if (!cancelled) setMerchant(res.found && res.descriptor ? res.descriptor : null); })
+      .catch(() => { if (!cancelled) setMerchant(null); });
+    return () => { cancelled = true; };
+  }, [txnId]);
+  return (
+    <dl className="facts" style={{ marginTop: 12 }}>
+      <dt>Customer ref</dt><dd className="mono">{selected.prefillDraft?.customerRef ?? 'Missing — enter manually'}</dd>
+      <dt>Card token</dt><dd className="mono">{selected.prefillDraft?.cardToken ?? 'Missing — enter manually'}</dd>
+      <dt>Transaction ref</dt><dd className="mono">{txnId ?? 'Missing — enter manually'}</dd>
+      <dt>Merchant &amp; address</dt><dd>{merchant ? <><strong>{merchant.tradingName}</strong> · {merchant.location} <span className="mono muted">({merchant.descriptorOnStatement})</span></> : 'Enter transaction ref in Manual Intake to look up'}</dd>
+      <dt>Date &amp; amount</dt><dd>{selected.prefillDraft?.transactionDate ?? '—'} · {typeof selected.prefillDraft?.amountMinor === 'number' ? inr(selected.prefillDraft.amountMinor) : '—'}</dd>
+      <dt>Statement</dt><dd>{selected.prefillDraft?.customerStatement ?? '—'}</dd>
+    </dl>
   );
 }

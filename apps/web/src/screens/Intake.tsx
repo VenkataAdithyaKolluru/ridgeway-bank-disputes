@@ -107,6 +107,16 @@ export function Intake() {
   const toast = useToast();
   const [scenario, setScenario] = useState<ScenarioKey>('normal');
   const [step1Done, setStep1Done] = useState(false);
+  const [merchantInfo, setMerchantInfo] = useState<{ tradingName: string; location: string; descriptorOnStatement: string } | null>(null);
+  useEffect(() => {
+    const id = f.transactionId.trim();
+    if (!TRANSACTION_REF.test(id)) { setMerchantInfo(null); return; }
+    let cancelled = false;
+    void api<{ found: boolean; descriptor?: { tradingName: string; location: string; descriptorOnStatement: string } }>('GET', `/v1/transactions/${encodeURIComponent(id)}`)
+      .then((res) => { if (!cancelled) setMerchantInfo(res.found && res.descriptor ? res.descriptor : null); })
+      .catch(() => { if (!cancelled) setMerchantInfo(null); });
+    return () => { cancelled = true; };
+  }, [f.transactionId]);
   const validateStep1 = () => {
     const allErrs = validate(f);
     const s1Keys: Field[] = ['customerRef', 'cardToken', 'transactionId', 'transactionDate', 'amount'];
@@ -273,7 +283,7 @@ export function Intake() {
       <form ref={formRef} onSubmit={(e) => void submit(e)} noValidate aria-label="Manual dispute intake">
         {step1Done ? (
           <div className="notice small" style={{ marginBottom: 12, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span><strong>✓ Step 1 validated:</strong> <span className="mono">{f.customerRef}</span> · <span className="mono">{f.transactionId}</span> · INR {f.amount}</span>
+            <span><strong>✓ Step 1 validated:</strong> {merchantInfo ? <strong>{merchantInfo.tradingName} ({merchantInfo.location}) · </strong> : null}<span className="mono">{f.transactionId}</span> · INR {f.amount}</span>
             <button type="button" className="ghost small" onClick={() => setStep1Done(false)}>Edit</button>
           </div>
         ) : (
@@ -286,6 +296,11 @@ export function Intake() {
               <div className="field"><label htmlFor="td">Transaction date</label><input id="td" name="transactionDate" type="date" max={today} value={f.transactionDate} onChange={set('transactionDate')} aria-invalid={invalid('transactionDate')} aria-describedby={described('transactionDate')} aria-required="true" /><FieldError id="transactionDate-error" message={errors.transactionDate} /></div>
               <div className="field"><label htmlFor="am">Disputed amount (INR)</label><input id="am" name="amount" inputMode="decimal" value={f.amount} onChange={set('amount')} placeholder="0.00" aria-invalid={invalid('amount')} aria-describedby={described('amount')} aria-required="true" /><FieldError id="amount-error" message={errors.amount} /></div>
             </div>
+            {merchantInfo && (
+              <div className="notice small" style={{ marginTop: 10, marginBottom: 10 }}>
+                <strong>Merchant &amp; Address Identified:</strong> {merchantInfo.tradingName} · {merchantInfo.location} <span className="mono muted">({merchantInfo.descriptorOnStatement})</span>
+              </div>
+            )}
             <button type="button" className="primary" onClick={validateStep1} disabled={!!existing}>Validate &amp; continue →</button>
           </div>
         )}
