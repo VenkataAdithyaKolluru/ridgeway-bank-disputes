@@ -9,8 +9,8 @@ type DevUser = { userId: string; displayName: string; roles: string[] };
 const PRIMARY_STAGE_ROLES: Record<string, string> = {
   'cust.gld1': 'Customer · Check payment & track disputes',
   'cc.priya': 'Stage 1 · Contact Agent (Intake & Recognition)',
-  'ana.meera': 'Stage 2 · Analyst Queue A (H1, H3 & H6 Maker)',
-  'apr.sana': 'Stage 3 · Approver 1 (H2, H4, H5 & H6 Checker)',
+  'ana.meera': 'Stage 2 · Analyst Queue A (Task 1 & Task 2: Reason Code & Evidence)',
+  'apr.sana': 'Stage 3 · Approver 1 (Credit, Batch Filing & Settlement)',
   'lead.arjun': 'Oversight · Team Lead (Deadline Risk & Reassign)',
   'adm.kiran': 'Admin 1 · Kill Switches, Rules & KPIs',
   'conduct.tara': 'Conduct & Audit · Letters & Hash Chain',
@@ -71,7 +71,7 @@ export function SignIn({ onSignedIn, error }: { onSignedIn: (m: Me) => void; err
         </div>
         <div style={{ display: 'grid', gap: 14 }}>
           <div className="signin-kpis">
-            <div className="signin-kpi"><strong>H1–H6</strong><span>Human-confirmed gates</span></div>
+            <div className="signin-kpi"><strong>Sequential</strong><span>Task-by-task workflow</span></div>
             <div className="signin-kpi"><strong>9 MCP</strong><span>Capability servers</span></div>
             <div className="signin-kpi"><strong>Zero PAN</strong><span>Luhn guard everywhere</span></div>
           </div>

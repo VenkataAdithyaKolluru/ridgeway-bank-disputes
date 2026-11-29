@@ -4,8 +4,8 @@ import { Empty, ErrorState, Loading, RiskChip, StatusChip, inr, sentence, status
 import { Icon } from '../icons';
 import '../queue.css';
 
-const APPROVER_GATES = ['awaiting_h2', 'awaiting_h6_checker', 'awaiting_final_letter'];
-const ANALYST_ACTION = ['awaiting_h1', 'awaiting_h3', 'awaiting_h6_maker', 'awaiting_customer_info'];
+const APPROVER_GATES = ['awaiting_h2', 'awaiting_h6_maker', 'awaiting_h6_checker', 'awaiting_final_letter'];
+const ANALYST_ACTION = ['awaiting_h1', 'awaiting_h3', 'awaiting_customer_info'];
 const QUEUES = ['disputes-a', 'disputes-b'];
 type Tab = 'all' | 'mine' | 'risk' | 'blocked';
 type Sort = { key: 'deadline' | 'amount' | 'received'; dir: 1 | -1 };
@@ -132,7 +132,7 @@ export function Queue({ view, title, me }: { view: 'queue' | 'approvals'; title:
         </div>
       )}
       {view === 'queue' && waitingForApprover > 0 && (
-        <p className="notice small" role="status">{waitingForApprover} case{waitingForApprover === 1 ? '' : 's'} in your queues {waitingForApprover === 1 ? 'is' : 'are'} waiting for an approver's temporary-credit decision (H2). {waitingForApprover === 1 ? 'It returns' : 'They return'} to this list once that decision is recorded.</p>
+        <p className="notice small" role="status">{waitingForApprover} case{waitingForApprover === 1 ? '' : 's'} in your queues {waitingForApprover === 1 ? 'is' : 'are'} waiting for an approver's temporary-credit decision. {waitingForApprover === 1 ? 'It returns' : 'They return'} to this list once that decision is recorded.</p>
       )}
 
       {q.loading && !q.data ? <Loading what="Loading cases" /> : q.error ? <ErrorState error={q.error} retry={q.reload} /> : (

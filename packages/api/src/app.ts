@@ -155,8 +155,8 @@ export async function buildApp(p: Platform): Promise<FastifyInstance> {
   route('GET', '/v1/disputes', async (req) => {
     const q = parse(z.object({ view: z.enum(['queue', 'at_risk', 'approvals', 'all']).default('queue'), status: z.string().optional() }), req.query);
     const statuses: Record<string, string[]> = {
-      queue: ['awaiting_h1', 'awaiting_h3', 'awaiting_h6_maker', 'awaiting_final_letter', 'categorising', 'gathering_evidence', 'awaiting_customer_info'],
-      approvals: ['awaiting_h2', 'awaiting_h6_checker', 'awaiting_final_letter'],
+      queue: ['awaiting_h1', 'awaiting_h3', 'awaiting_customer_info', 'categorising', 'gathering_evidence'],
+      approvals: ['awaiting_h2', 'awaiting_h6_maker', 'awaiting_h6_checker', 'awaiting_final_letter'],
       at_risk: ['categorising', 'awaiting_h1', 'awaiting_h2', 'gathering_evidence', 'awaiting_h3', 'queued_for_filing'],
       all: [],
     };

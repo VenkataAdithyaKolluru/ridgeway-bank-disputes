@@ -37,12 +37,12 @@ test('analyst confirms a standard dispute in no more than three actions, by keyb
   await expect(row).toBeVisible();
   // Action 1: open the case. Action 2: confirm the suggested category with the shortcut.
   await row.getByRole('link', { name: c.id }).click();
-  await expect(page.getByRole('heading', { name: /Step 1 · Choose Reason Code|Step 1 · Dual-Agent Reason-Code Review|H1 · Confirm category/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Task 1 · Choose Reason Code|Step 1 · Choose Reason Code|H1 · Confirm category/ })).toBeVisible();
   await expect(page.getByText('Basis:', { exact: false }).first()).toBeVisible();
   await expect(page.getByText('Critic passed').first()).toBeVisible();
   await page.locator('body').press('c');
   await expect(page.getByText('Category confirmed')).toBeVisible();
-  await expect(page.getByRole('heading', { name: /Step 2 · Upload & Verify Evidence/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Task 2 · Upload & Verify Evidence/ })).toBeVisible();
 });
 
 test('approver records a temporary credit decision from the case screen', async ({ page, request }) => {
@@ -57,7 +57,7 @@ test('approver records a temporary credit decision from the case screen', async 
   await page.locator('body').click({ position: { x: 1, y: 1 } });
   await page.locator('body').press('a');
   await expect(page.getByText('Temporary credit decision recorded')).toBeVisible();
-  await expect(page.getByRole('heading', { name: /H3 · Reason code and evidence/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Task 2 · Upload & Verify Evidence|Reason code and evidence/ })).toBeVisible();
 });
 
 test('shows Critic flags and the C7 finding for instruction-like customer text', async ({ page, request }) => {

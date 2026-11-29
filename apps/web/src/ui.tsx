@@ -33,9 +33,9 @@ export function ago(iso: string): string {
 export const reducedMotion = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const STATUS: Record<string, string> = {
-  categorising: 'Categorising', awaiting_h1: 'H1 category review', awaiting_h2: 'H2 temporary credit', gathering_evidence: 'Gathering evidence',
-  awaiting_h3: 'H3 reason code and evidence', queued_for_filing: 'H4 queued for filing', filed: 'Filed with network', awaiting_h6_maker: 'H6 prepare posting',
-  awaiting_h6_checker: 'H6 check posting', awaiting_final_letter: 'H5 final letter', closed: 'Closed', withdrawn: 'Withdrawn', handed_off_fraud: 'Transferred to Fraud Risk', awaiting_customer_info: 'Awaiting Customer Info',
+  categorising: 'Categorising', awaiting_h1: 'Task 1 · Reason Code', awaiting_h2: 'Temporary Credit', gathering_evidence: 'Preparing Evidence',
+  awaiting_h3: 'Task 2 · Evidence & Filing', queued_for_filing: 'Queued for Filing', filed: 'Filed with Network', awaiting_h6_maker: 'Prepare Settlement',
+  awaiting_h6_checker: 'Approve Settlement', awaiting_final_letter: 'Final Customer Letter', closed: 'Closed', withdrawn: 'Withdrawn', handed_off_fraud: 'Transferred to Fraud Risk', awaiting_customer_info: 'Awaiting Customer Info',
 };
 export const statusText = (s: string) => STATUS[s] ?? label(s);
 export const StatusChip = ({ status }: { status: string }) => <span className={`chip status status-${status}`}><span className="dot" aria-hidden="true" />{statusText(status)}</span>;
@@ -164,13 +164,13 @@ export function ProcessSteps({ steps, label }: { steps: { key: string; label: st
 /** The dispute lifecycle, in the order the gates must be passed. Each step names the role that acts at it. */
 const LIFECYCLE: { key: string; label: string; statuses: string[]; owner: string }[] = [
   { key: 'intake', label: 'Intake', statuses: ['categorising'], owner: 'the system' },
-  { key: 'h1', label: 'H1 Category', statuses: ['awaiting_h1'], owner: 'an analyst in the queue' },
-  { key: 'h2', label: 'H2 Credit', statuses: ['awaiting_h2'], owner: 'an approver (temporary credit)' },
-  { key: 'h3', label: 'H3 Evidence', statuses: ['gathering_evidence', 'awaiting_h3'], owner: 'an analyst (attach evidence, then confirm)' },
-  { key: 'h4', label: 'H4 Filing', statuses: ['queued_for_filing'], owner: 'an approver (batch approval)' },
-  { key: 'net', label: 'Network', statuses: ['filed'], owner: 'an approver (network response)' },
-  { key: 'h6', label: 'H6 Posting', statuses: ['awaiting_h6_maker', 'awaiting_h6_checker'], owner: 'an analyst to prepare, then a different approver to check' },
-  { key: 'h5', label: 'H5 Letter', statuses: ['awaiting_final_letter'], owner: 'an approver (customer letter)' },
+  { key: 'h1', label: '1. Reason Code', statuses: ['awaiting_h1'], owner: 'Stage 2 analyst' },
+  { key: 'h2', label: 'Temporary Credit', statuses: ['awaiting_h2'], owner: 'Stage 3 approver' },
+  { key: 'h3', label: '2. Evidence', statuses: ['gathering_evidence', 'awaiting_h3'], owner: 'Stage 2 analyst' },
+  { key: 'h4', label: 'Batch Filing', statuses: ['queued_for_filing'], owner: 'Stage 3/4 lead & approver' },
+  { key: 'net', label: 'Network', statuses: ['filed'], owner: 'card network response' },
+  { key: 'h6', label: 'Settlement', statuses: ['awaiting_h6_maker', 'awaiting_h6_checker'], owner: 'approver maker, then a different approver checker' },
+  { key: 'h5', label: 'Final Letter', statuses: ['awaiting_final_letter'], owner: 'Stage 3 approver' },
   { key: 'done', label: 'Closed', statuses: ['closed'], owner: '' },
 ];
 export function Stepper({ status, resumeStatus }: { status: string; resumeStatus?: string | null }) {

@@ -251,7 +251,7 @@ export function applyDisputeCommand(prev: DisputeCase, cmd: DisputeCommand, acto
     case 'PreparePosting': {
       const d = humanOnly(); if (d) return d;
       if (s.status !== 'awaiting_h6_maker') return deny('INVALID_STATE', 'Posting is not due');
-      if (!has(actor, 'analyst') || !inQueue(actor, s)) return deny('FORBIDDEN', 'Analyst in the assigned queue required (H6 maker)');
+      if (!has(actor, 'analyst', 'approver', 'lead') || !inQueue(actor, s)) return deny('FORBIDDEN', 'Staff member in the assigned queue required (settlement maker)');
       if (cmd.amountMinor > s.intake.amountMinor) return deny('VALIDATION', 'Amount exceeds disputed amount');
       s.posting = { direction: cmd.direction, amountMinor: cmd.amountMinor, reason: cmd.reason, preparedBy: actor.userId, approvedBy: null };
       s.status = 'awaiting_h6_checker';

@@ -30,7 +30,7 @@ export function CaseView({ id, me }: { id: string; me: Me }) {
     try {
       await api('POST', `/v1/disputes/${encodeURIComponent(id)}/commands`, cmd);
       const isAnalystOnly = me.roles.includes('analyst') && !me.roles.includes('approver');
-      const isContinuousAnalystStep = isAnalystOnly && ((cmd.type === 'ConfirmCategory' && cmd.category !== 'fraud_suspected') || cmd.type === 'ConfirmReasonCodeEvidence');
+      const isContinuousAnalystStep = isAnalystOnly && cmd.type === 'ConfirmCategory' && cmd.category !== 'fraud_suspected';
       if (isContinuousAnalystStep) {
         await api('POST', `/v1/dev/cases/${encodeURIComponent(id)}/advance-analyst`).catch(() => {});
       }
@@ -224,25 +224,23 @@ function CustomerInfoPanel({ c, has, busy, send }: { c: DisputeCase; has: Has; b
 }
 
 const ISOLATED_HEADINGS: Record<string, string> = {
-  awaiting_h1: 'H1 · Confirm category',
-  awaiting_h2: 'H2 · Temporary credit decision',
-  gathering_evidence: 'H3 · Reason code and evidence',
-  awaiting_h3: 'H3 · Reason code and evidence',
-  queued_for_filing: 'H4 · Filing batch',
-  filed: 'H4 · Filing batch',
-  awaiting_h6_maker: 'H6 · Prepare final posting (maker)',
-  awaiting_h6_checker: 'H6 · Check final posting (checker)',
-  awaiting_final_letter: 'H5 · Customer letter',
+  awaiting_h1: 'Task 1 · Choose Reason Code',
+  awaiting_h2: 'Temporary Credit Decision',
+  gathering_evidence: 'Task 2 · Upload & Verify Evidence',
+  awaiting_h3: 'Task 2 · Upload & Verify Evidence',
+  queued_for_filing: 'Stage 2 Complete · Queued for Batch Filing',
+  filed: 'Filed with Network',
+  awaiting_h6_maker: 'Prepare Final Settlement',
+  awaiting_h6_checker: 'Approve Final Settlement',
+  awaiting_final_letter: 'Approve Final Customer Letter',
 };
 
-function AnalystProgress({ step }: { step: 1 | 2 | 3 }) {
+function AnalystProgress({ step }: { step: 1 | 2 }) {
   return (
-    <div className="row small" style={{ marginBottom: 12 }} aria-label="Stage 2 review progress">
-      <span className={`chip ${step > 1 ? 'critic-pass' : 'gate-chip'}`}>{step > 1 ? '✓ ' : ''}1. Reason Code</span>
+    <div className="row small" style={{ marginBottom: 12 }} aria-label="Stage 2 task progress">
+      <span className={`chip ${step > 1 ? 'critic-pass' : 'gate-chip'}`}>{step > 1 ? '✓ ' : ''}Task 1 · Reason Code</span>
       <span aria-hidden="true">→</span>
-      <span className={`chip ${step > 2 ? 'critic-pass' : step === 2 ? 'gate-chip' : ''}`}>{step > 2 ? '✓ ' : ''}2. Evidence &amp; Queue</span>
-      <span aria-hidden="true">→</span>
-      <span className={`chip ${step === 3 ? 'gate-chip' : ''}`}>3. Final Posting</span>
+      <span className={`chip ${step === 2 ? 'gate-chip' : ''}`}>Task 2 · Evidence &amp; Submit</span>
     </div>
   );
 }
@@ -306,7 +304,7 @@ function GatePanel({ c, codes, assistants, hints, isolation, has, meRoles, busy,
     content = (
       <>
         <AnalystProgress step={1} />
-        <h3>Step 1 · Choose Reason Code</h3>
+        <h3>Task 1 · Choose Reason Code</h3>
         <p className="small muted" style={{ marginBottom: 10 }}>Review the AI suggestion below, then pick or confirm the Category and Reason Code.</p>
         {cs ? <Suggestion title={`${sentence(cs.proposal.category)} · ${cs.proposal.reasonCode}`} confidence={cs.shownConfidence} basis={cs.proposal.basis} critic={cs.critic} /> : <p className="muted">No AI suggestion available — pick manually below.</p>}
         <div className="grid2" style={{ marginTop: 14 }}>
@@ -325,7 +323,7 @@ function GatePanel({ c, codes, assistants, hints, isolation, has, meRoles, busy,
     if (has('approver')) act.a = approve;
     content = (
       <>
-        <h3>H2 · Temporary credit decision</h3>
+        <h3>Temporary Credit Decision</h3>
         <p className="small">Due by <strong>{when(c.deadlines.rbiTempCreditDue)}</strong> under the RBI timeline. The system raises this decision; it does not propose one.</p>
         {assistants?.h2Brief && (
           <p className="notice small" style={{ marginTop: 8 }}>
@@ -360,14 +358,14 @@ function GatePanel({ c, codes, assistants, hints, isolation, has, meRoles, busy,
       <>
         <AnalystProgress step={2} />
         <div className="notice small" style={{ marginBottom: 10 }}>
-          <strong>✓ Step 1 · Reason Code Confirmed:</strong> {c.category ? `${label(c.category.value)} · ${c.category.reasonCode}` : (ecode || '—')}
+          <strong>✓ Task 1 · Reason Code Confirmed:</strong> {c.category ? `${label(c.category.value)} · ${c.category.reasonCode}` : (ecode || '—')}
         </div>
 
-        {/* Step 2: Collapsed once all required evidence is verified */}
+        {/* Task 2: Collapsed once all required evidence is verified */}
         {!unmetRequired ? (
           <>
             <div className="notice small" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span><strong>✓ Step 2 · All Required Evidence Verified</strong> ({items.filter((i) => i.satisfiedBy).map((i) => `matched ${i.satisfiedBy}`).join(', ') || `${items.filter((i) => i.required).length} required item(s)`})</span>
+              <span><strong>✓ Task 2 · All Required Evidence Verified</strong> ({items.filter((i) => i.satisfiedBy).map((i) => `matched ${i.satisfiedBy}`).join(', ') || `${items.filter((i) => i.required).length} required item(s)`})</span>
               <button type="button" className="ghost small" onClick={() => setShowChecklist((v) => !v)}>{showChecklist ? 'Hide checklist' : 'Show checklist'}</button>
             </div>
             {showChecklist && (
@@ -378,14 +376,14 @@ function GatePanel({ c, codes, assistants, hints, isolation, has, meRoles, busy,
               </ul>
             )}
             <div style={{ marginTop: 14 }}>
-              <h3>Submit to Filing Batch</h3>
-              <p className="small muted" style={{ marginBottom: 10 }}>All required evidence for {ecode} is verified. Submit to queue this dispute for the daily filing batch.</p>
-              <button className="primary" disabled={busy || !has('analyst') || !ecode || !items.length} onClick={confirm}>Submit to Next Stage <kbd>c</kbd></button>
+              <h3>Submit to Approvals &amp; Filing</h3>
+              <p className="small muted" style={{ marginBottom: 10 }}>All required evidence for {ecode} is verified. Submit to complete Stage 2 and hand off to Approvals &amp; Filing.</p>
+              <button className="primary" disabled={busy || !has('analyst') || !ecode || !items.length} onClick={confirm}>Submit &amp; Complete Stage 2 <kbd>c</kbd></button>
             </div>
           </>
         ) : (
           <>
-            <h3>Step 2 · Upload &amp; Verify Evidence {c.filing?.stage === 'pre_arbitration' && <span className="chip">Pre-arbitration</span>}</h3>
+            <h3>Task 2 · Upload &amp; Verify Evidence {c.filing?.stage === 'pre_arbitration' && <span className="chip">Pre-arbitration</span>}</h3>
             <p className="small muted" style={{ marginBottom: 8 }}>Attach the required documents below, verify them, and submit to the filing batch.</p>
             {assistants?.preArbStrategy && (
               <div className="notice warn small" style={{ marginTop: 8 }}>
@@ -439,25 +437,18 @@ function GatePanel({ c, codes, assistants, hints, isolation, has, meRoles, busy,
       </>
     );
   } else if (c.status === 'awaiting_h6_maker') {
-    const prep = () => pReason.trim().length >= 3 && void send({ type: 'PreparePosting', direction: dir, amountMinor: dir === 'none' ? 0 : toMinor(pAmt), reason: pReason }, 'Posting prepared for checking');
-    if (has('analyst')) act.c = prep;
+    const prep = () => pReason.trim().length >= 3 && void send({ type: 'PreparePosting', direction: dir, amountMinor: dir === 'none' ? 0 : toMinor(pAmt), reason: pReason }, 'Settlement posting prepared for approval');
+    if (has('analyst', 'approver', 'lead')) act.c = prep;
     content = (
       <>
-        <AnalystProgress step={3} />
-        <div className="notice small" style={{ marginBottom: 8 }}>
-          <strong>✓ Step 1 · Reason Code Confirmed:</strong> {c.category ? `${label(c.category.value)} · ${c.category.reasonCode}` : '—'}
-        </div>
-        <div className="notice small" style={{ marginBottom: 12 }}>
-          <strong>✓ Step 2 · Evidence Verified &amp; Filed</strong> (Outcome: <strong>{c.filing?.outcome ?? '—'}</strong>)
-        </div>
-        <h3>Step 3 · Prepare Final Posting</h3>
-        <p className="small muted">Record the final credit, debit, or no-posting entry. A different approver checks this posting.</p>
+        <h3>Prepare Final Settlement</h3>
+        <p className="small muted">Network outcome: <strong>{c.filing?.outcome ?? '—'}</strong>. Record the final credit, debit, or no-posting entry. A different approver checks this posting.</p>
         <div className="grid3" style={{ marginTop: 14 }}>
           <div className="field"><label htmlFor="dir">Posting</label><select id="dir" value={dir} onChange={(e) => setDir(e.target.value)}><option value="credit">Credit</option><option value="debit">Debit</option><option value="none">No posting</option></select></div>
           <div className="field"><label htmlFor="pamt">Amount (INR)</label><input id="pamt" inputMode="decimal" value={pAmt} onChange={(e) => setPAmt(e.target.value)} disabled={dir === 'none'} /></div>
           <div className="field"><label htmlFor="prsn">Reason</label><input id="prsn" value={pReason} onChange={(e) => setPReason(e.target.value)} /></div>
         </div>
-        <button className="primary" disabled={busy || !has('analyst')} onClick={prep}>Prepare posting <kbd>c</kbd></button>
+        <button className="primary" disabled={busy || !has('analyst', 'approver', 'lead')} onClick={prep}>Prepare settlement <kbd>c</kbd></button>
       </>
     );
   } else if (c.status === 'awaiting_h6_checker' && c.posting) {
@@ -465,7 +456,7 @@ function GatePanel({ c, codes, assistants, hints, isolation, has, meRoles, busy,
     if (has('approver')) act.a = approve;
     content = (
       <>
-        <h3>H6 · Check final posting (checker)</h3>
+        <h3>Approve Final Settlement</h3>
         <dl className="facts"><dt>Posting</dt><dd>{c.posting.direction} {c.posting.direction !== 'none' && inr(c.posting.amountMinor)}</dd><dt>Reason</dt><dd>{c.posting.reason}</dd><dt>Prepared by</dt><dd className="mono">{c.posting.preparedBy}</dd></dl>
         <div className="row" style={{ marginTop: 16 }}>
           <button className="primary" disabled={busy || !has('approver')} onClick={approve}>Approve posting <kbd>a</kbd></button>
@@ -522,7 +513,7 @@ function LetterPanel({ l, has, busy, send, meId, allowShortcut }: { l: Letter; h
   useShortcuts(allowShortcut && has('analyst', 'approver') && !mine ? { a: approve } : {});
   return (
     <section className="panel" aria-labelledby={`l-${l.letterId}`}>
-      <h3 id={`l-${l.letterId}`}>H5 · Customer letter</h3>
+      <h3 id={`l-${l.letterId}`}>Customer Letter</h3>
       <div className="row small" style={{ marginBottom: 8 }}><span>Template <span className="mono">{l.templateId}@{l.templateVersion}</span></span><span>· {label(l.purpose)}</span><CriticChip critic={l.critic} /><span>· approvals {l.approvals.length} of {needed}{l.quotesAmount ? ' (quotes an amount)' : ''}</span></div>
       <CriticFindings critic={l.critic} />
       <div className="letter" aria-label="Exact text that will be sent">{l.content}</div>
