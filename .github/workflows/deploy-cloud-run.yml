@@ -31,6 +31,8 @@ jobs:
 
       - name: Build and push Docker image to Artifact Registry
         run: |
+          gcloud artifacts repositories describe ${{ env.AR_REPO }} --location=${{ env.REGION }} --project=${{ env.PROJECT_ID }} >/dev/null 2>&1 || \
+            gcloud artifacts repositories create ${{ env.AR_REPO }} --repository-format=docker --location=${{ env.REGION }} --project=${{ env.PROJECT_ID }}
           IMAGE="${{ env.REGION }}-docker.pkg.dev/${{ env.PROJECT_ID }}/${{ env.AR_REPO }}/${{ env.SERVICE_NAME }}:${{ github.sha }}"
           gcloud auth configure-docker ${{ env.REGION }}-docker.pkg.dev --quiet
           docker build -t "$IMAGE" .
