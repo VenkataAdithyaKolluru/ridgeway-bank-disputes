@@ -1,4 +1,5 @@
-import { requestJsonSecure, type AppConfig, type Logger, type MerchantDescriptor, type MtlsOptions, hasMtls } from '@rw/core';
+import { randomUUID } from 'node:crypto';
+import { containsPan, requestJsonSecure, type AppConfig, type Logger, type MerchantDescriptor, type MtlsOptions, hasMtls } from '@rw/core';
 import type { Store } from '@rw/db';
 import type { CardPlatform } from './card-platform.ts';
 import type { CrmSink } from './service.ts';
@@ -36,11 +37,18 @@ export function createCrmSink(store: Store, c: AppConfig, now: () => string, log
   const endpoint = c.CRM_WEBHOOK_URL.trim();
   const tls = mtlsFromConfig(c);
   return {
-    async pushSummary(caseId, fields) {
+    async pushSummary(caseId, fields, idempotencyKey = randomUUID()) {
       let delivered: boolean | null = null;
+      if (containsPan(fields)) {
+        await store.appendAudit([{
+          caseId, actorId: 'system:crm-sync', actorKind: 'system', type: 'crm.summary',
+          payload: { ...fields, idempotencyKey, delivered: false, blockedPan: true }, at: now(),
+        }]);
+        return;
+      }
       if (endpoint) {
         try {
-          const r = await requestJsonSecure(endpoint, 'POST', { caseId, ...fields, sentAt: now() }, { tls });
+          const r = await requestJsonSecure(endpoint, 'POST', { caseId, ...fields, idempotencyKey, sentAt: now() }, { tls });
           delivered = r.status >= 200 && r.status < 300;
           if (!delivered) log.warn('crm webhook non-2xx', { caseId, status: r.status });
         } catch (e) {
@@ -50,8 +58,9 @@ export function createCrmSink(store: Store, c: AppConfig, now: () => string, log
       }
       await store.appendAudit([{
         caseId, actorId: 'system:crm-sync', actorKind: 'system', type: 'crm.summary',
-        payload: { ...fields, ...(delivered === null ? {} : { delivered }) }, at: now(),
+        payload: { ...fields, idempotencyKey, ...(delivered === null ? {} : { delivered }) }, at: now(),
       }]);
+      if (delivered === false) throw new Error(`CRM summary delivery failed for ${caseId}`);
     },
   };
 }
@@ -70,7 +79,7 @@ export function httpCardPlatform(baseUrl: string, tls?: MtlsOptions): CardPlatfo
 }
 
 export interface ExternalNotifier {
-  notifyChannel(channel: string, event: { kind: string; caseId: string; status: string; detail?: string }): Promise<void>;
+  notifyChannel(channel: string, event: { kind: string; caseId: string; status: string; detail?: string; idempotencyKey?: string }): Promise<void>;
   notifyPortalStaged(info: { batchId: string; fileKey: string; itemCount: number }): Promise<void>;
 }
 
@@ -80,19 +89,24 @@ export function createExternalNotifier(store: Store, c: AppConfig, now: () => st
   const dispatch = async (target: string, url: string, caseId: string | null, body: Record<string, unknown>) => {
     const cleanUrl = url.trim();
     if (!cleanUrl) return;
+    let status: number;
     try {
       const r = await requestJsonSecure(cleanUrl, 'POST', { ...body, sentAt: now() }, { tls });
-      await store.appendAudit([{
-        caseId, actorId: `system:connector:${target}`, actorKind: 'system', type: 'connector.dispatched',
-        payload: { target, status: r.status, ok: r.status >= 200 && r.status < 300 }, at: now(),
-      }]);
+      status = r.status;
     } catch (e) {
       log.warn('external connector failed', { target, error: (e as Error).message });
       await store.appendAudit([{
         caseId, actorId: `system:connector:${target}`, actorKind: 'system', type: 'connector.failed',
         payload: { target, error: (e as Error).message.slice(0, 160) }, at: now(),
       }]);
+      throw new Error(`${target} connector delivery failed: ${(e as Error).message}`);
     }
+    const ok = status >= 200 && status < 300;
+    await store.appendAudit([{
+      caseId, actorId: `system:connector:${target}`, actorKind: 'system', type: 'connector.dispatched',
+      payload: { target, status, ok }, at: now(),
+    }]);
+    if (!ok) throw new Error(`${target} connector returned HTTP ${status}`);
   };
 
   return {

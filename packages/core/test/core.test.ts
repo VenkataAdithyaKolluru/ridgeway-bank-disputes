@@ -155,6 +155,8 @@ describe('Configuration guardrails (spec 11.4, 17)', () => {
     expect(() => loadConfig({ ...env, NODE_ENV: 'production', AUTH_MODE: 'dev' })).toThrow(/AUTH_MODE/);
     expect(() => loadConfig({ ...env, OD2_NETWORK_AUTOMATED_FILING: 'true' })).toThrow(/out of scope/);
     expect(() => loadConfig({ ...env, NODE_ENV: 'production', AUTH_MODE: 'oidc' })).toThrow(/DATABASE_URL.*REDIS_URL.*TEMPORAL_ADDRESS.*OBJECT_STORE_KEY/s);
+    expect(() => loadConfig({ ...env, APP_ENV: 'pilot', NODE_ENV: 'development', AUTH_MODE: 'oidc' })).toThrow(/DATABASE_URL.*REDIS_URL.*TEMPORAL_ADDRESS.*OBJECT_STORE_KEY/s);
+    expect(() => loadConfig({ ...env, APP_ENV: 'production', NODE_ENV: 'development', AUTH_MODE: 'dev' })).toThrow(/AUTH_MODE/);
     expect(() => loadConfig({ ...env, MTLS_CERT_PATH: '/tmp/client.crt' })).toThrow(/MTLS_KEY_PATH/);
   });
 });

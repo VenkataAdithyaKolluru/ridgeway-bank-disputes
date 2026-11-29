@@ -54,6 +54,7 @@ export type Effect =
   | { type: 'enqueue_filing' }
   | { type: 'draft_letter'; purpose: LetterDraft['purpose']; requestedBy: string; missingFields?: MissingField[] }
   | { type: 'send_letter'; letterId: string; approvals: string[] }
+  | { type: 'notify_channel'; channel: DisputeCase['intake']['channel']; kind: string; status: string; detail?: string }
   | { type: 'notify'; to: 'lead' | 'fraud_risk' | 'conduct'; reason: string }
   | { type: 'crm_summary' };
 

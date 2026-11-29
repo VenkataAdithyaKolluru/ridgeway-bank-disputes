@@ -112,13 +112,17 @@ export const ConfigSchema = z
     SHADOW_CAPABILITIES: z.string().default(''),
   })
   .superRefine((c, ctx) => {
-    if (c.NODE_ENV === 'production' && c.AUTH_MODE === 'dev')
-      ctx.addIssue({ code: 'custom', message: 'AUTH_MODE=dev is not allowed in production' });
-    if (c.NODE_ENV === 'production' || c.DATA_CLASS === 'real') {
+    // Pilot and production are managed environments even when Node is intentionally run with
+    // NODE_ENV=development (for example, behind a managed container runtime). Never let the
+    // application environment label bypass durable storage, workflow, key, or identity checks.
+    const managedEnvironment = c.APP_ENV !== 'prototype' || c.NODE_ENV === 'production' || c.DATA_CLASS === 'real';
+    if (managedEnvironment && c.AUTH_MODE === 'dev')
+      ctx.addIssue({ code: 'custom', message: 'AUTH_MODE=dev is only allowed in prototype environments' });
+    if (managedEnvironment) {
       // Local substitutes (embedded PGlite, in-memory Redis, in-process engine, ephemeral key) are for development only.
       for (const [k, v] of [['DATABASE_URL', c.DATABASE_URL], ['REDIS_URL', c.REDIS_URL], ['TEMPORAL_ADDRESS', c.TEMPORAL_ADDRESS], ['OBJECT_STORE_KEY', c.OBJECT_STORE_KEY]] as const)
-        if (!v) ctx.addIssue({ code: 'custom', message: `${k} is required in production and for real data` });
-      if (c.AUTH_MODE !== 'oidc') ctx.addIssue({ code: 'custom', message: 'AUTH_MODE=oidc is required in production and for real data' });
+        if (!v) ctx.addIssue({ code: 'custom', message: `${k} is required in pilot/production and for real data` });
+      if (c.AUTH_MODE !== 'oidc') ctx.addIssue({ code: 'custom', message: 'AUTH_MODE=oidc is required in pilot/production and for real data' });
     }
     if (c.FRAUD_IN_SCOPE) ctx.addIssue({ code: 'custom', message: 'Fraud disputes are out of scope for all versions (spec 3.3)' });
     if (c.OD1_AI_CUSTOMER_MONEY_CONVERSATION)

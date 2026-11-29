@@ -270,7 +270,6 @@ function GatePanel({ c, codes, assistants, hints, isolation, has, meRoles, busy,
   const [dir, setDir] = useState(won ? 'credit' : lostWithTempCredit ? 'debit' : 'none');
   const [pAmt, setPAmt] = useState(String(won ? c.intake.amountMinor / 100 : lostWithTempCredit ? (c.tempCredit?.amountMinor ?? 0) / 100 : 0));
   const [pReason, setPReason] = useState(c.filing?.outcome ? `Network outcome: ${c.filing.outcome}` : '');
-  const [emailDraft, setEmailDraft] = useState<string | null>(null);
   const [verifiedDocs, setVerifiedDocs] = useState(false);
   const [showChecklist, setShowChecklist] = useState(false);
 
@@ -414,25 +413,11 @@ function GatePanel({ c, codes, assistants, hints, isolation, has, meRoles, busy,
                 <button type="button" onClick={() => setVerifiedDocs(true)}>Verify Document</button>
               )}
               {has('analyst', 'contact_agent') && (
-                <button type="button" disabled={busy} onClick={() => setEmailDraft(`Dear Customer,\n\nRegarding your dispute ${c.id} for ${c.merchant?.tradingName ?? 'this payment'}, please provide the following required documents so we can proceed:\n- ${missingItemsList.join('\n- ')}\n\nPlease reply without including any full card numbers.\n\nRegards,\nRidgeWay Bank Disputes Team`)}>
-                  Request Missing Evidence
+                <button type="button" disabled={busy} onClick={() => void send({ type: 'RequestCustomerInfo', missingFields: missingItemsList.length ? missingItemsList : ['supporting document'] }, 'Request recorded in the customer dispute tracker; the case is paused until the information is received')}>
+                  Request Missing Evidence in Customer Tracker
                 </button>
               )}
             </div>
-            {emailDraft !== null && (
-              <dialog open aria-labelledby="ev-modal-title">
-                <h3 id="ev-modal-title">Request Missing Evidence</h3>
-                <p className="small muted">Legal-approved template listing missing items. Sending pauses the case at Awaiting Customer Info.</p>
-                <div className="field" style={{ marginTop: 8 }}>
-                  <label htmlFor="ev-email-draft">Message to customer</label>
-                  <textarea id="ev-email-draft" value={emailDraft} onChange={(e) => setEmailDraft(e.target.value)} rows={7} />
-                </div>
-                <div className="row" style={{ marginTop: 10 }}>
-                  <button type="button" className="primary" disabled={busy} onClick={() => { void send({ type: 'RequestCustomerInfo', missingFields: missingItemsList.length ? missingItemsList : ['supporting document'] }, 'Evidence request sent; case paused at Awaiting Customer Info'); setEmailDraft(null); }}>Confirm &amp; Send</button>
-                  <button type="button" className="ghost" onClick={() => setEmailDraft(null)}>Cancel</button>
-                </div>
-              </dialog>
-            )}
           </>
         )}
       </>

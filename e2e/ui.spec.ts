@@ -153,6 +153,24 @@ test('analyst attaches evidence on case screen and sees checklist match', async 
   await page.getByLabel('Attachment file name').fill('receipt.txt');
   await page.getByLabel('Attachment summary or text').fill('Invoice showing agreed amount');
   await page.getByRole('button', { name: 'Attach', exact: true }).click();
-  await expect(page.getByText('Evidence attached').first()).toBeVisible();
+  await expect(page.locator('.toasts').getByText('Evidence attached')).toBeVisible();
   await expect(page.getByText('matched att_')).toBeVisible();
+});
+
+test('requesting missing evidence pauses the case and updates the customer tracker without claiming to send email', async ({ page, request }) => {
+  const g = golden.filter((x) => x.labels.category === 'amount_incorrect' && onNetA(x))[1]!;
+  const c = await raise(request, g);
+  const at = await token(request, 'ana.meera');
+  const confirmed = await request.post(`${API}/v1/disputes/${c.id}/commands`, { headers: { authorization: `Bearer ${at}` }, data: { type: 'ConfirmCategory', category: 'amount_incorrect', reasonCode: 'A-12' } });
+  expect(confirmed.ok()).toBeTruthy();
+  const ap = await token(request, 'apr.sana');
+  const credit = await request.post(`${API}/v1/disputes/${c.id}/commands`, { headers: { authorization: `Bearer ${ap}` }, data: { type: 'DecideTempCredit', decision: 'decline', amountMinor: 0, reason: 'Reviewed the claim and evidence window' } });
+  expect(credit.ok()).toBeTruthy();
+
+  await signIn(page, /Meera Iyer/);
+  await page.goto(`/#/case/${c.id}`);
+  await page.getByRole('button', { name: 'Request Missing Evidence in Customer Tracker' }).click();
+  await expect(page.getByRole('heading', { name: 'Awaiting Customer Info' })).toBeVisible();
+  await expect(page.getByText(/Request recorded in the customer dispute tracker/)).toBeVisible();
+  await expect(page.getByRole('dialog', { name: 'Request Missing Evidence' })).toHaveCount(0);
 });

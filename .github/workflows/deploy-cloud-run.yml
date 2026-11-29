@@ -39,6 +39,7 @@ jobs:
           docker push "$IMAGE"
 
       - name: Deploy to Cloud Run
+        id: deploy
         uses: google-github-actions/deploy-cloudrun@v2
         with:
           service: ${{ env.SERVICE_NAME }}
@@ -50,3 +51,11 @@ jobs:
             --memory=2Gi
             --cpu=2
             --set-env-vars=NODE_ENV=development,APP_ENV=prototype,DATA_CLASS=synthetic,AUTH_MODE=dev,LLM_PRIMARY_PROVIDER=stub,LLM_SECONDARY_PROVIDER=stub,CONFIDENCE_THRESHOLD=0.99,SEED_DEMO=true,APPROVAL_TOKEN_SECRET=${{ secrets.APPROVAL_TOKEN_SECRET }}
+
+      - name: Verify deployed service and publish URL
+        env:
+          SERVICE_URL: ${{ steps.deploy.outputs.url }}
+        run: |
+          test -n "$SERVICE_URL"
+          curl --fail --silent --show-error "$SERVICE_URL/v1/health"
+          echo "Deployed service: $SERVICE_URL" >> "$GITHUB_STEP_SUMMARY"

@@ -480,6 +480,7 @@ export const templatesServer = (d: CapabilityDeps): ServerDef => ({
         if (JSON.stringify([...claims.approvers].sort()) !== JSON.stringify([...l.approvals].sort())) throw new Error('Approvers do not match');
         const tpl = (await d.templates()).find((t) => t.id === l.templateId && t.version === l.templateVersion && t.status === 'approved');
         if (!tpl) throw new Error('Template is not approved');
+        if (await d.store.hasLetterOutbox(l.letterId)) return { sent: true, idempotentReplay: true };
         if (!(await d.store.useNonce(claims.nonce, 'letter', l.letterId, d.now()))) throw new Error('Approval token already used');
         const inserted = await d.store.insertOutbox({ letterId: l.letterId, caseId: c.id, templateId: l.templateId, templateVersion: l.templateVersion, content: l.content, contentSha256: l.contentHash, approvers: l.approvals, at: d.now() });
         return { sent: true, idempotentReplay: !inserted };

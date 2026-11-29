@@ -12,7 +12,7 @@ import type { ExternalNotifier } from './connectors.ts';
 
 export type Result<T = DisputeCase> = { ok: true; value: T } | { ok: false; code: string; message: string; issues?: string[] };
 
-export interface CrmSink { pushSummary(caseId: string, fields: Record<string, string | null>): Promise<void> }
+export interface CrmSink { pushSummary(caseId: string, fields: Record<string, string | null>, idempotencyKey?: string): Promise<void> }
 
 export interface ServiceDeps {
   store: Store;
@@ -88,10 +88,11 @@ export class DisputeService {
       pendingGate: null, gateOpenedAt: null, categorySuggestion: null, category: null, tempCredit: null, evidenceSuggestion: null, evidence: null,
       filing: null, posting: null, letters: [], manualReason: null, escalated: false, touchedBy: [actor.userId], attachments: [], notes: [], createdAt: now, updatedAt: now,
     };
-    await this.d.store.insertCase(c);
-    await this.d.store.appendAudit([{ caseId: c.id, actorId: actor.userId, actorKind: 'human', type: 'case.created', ruleVersion: table.version, dataVersion, payload: { channel: intake.channel, provisionalDeadlines: c.deadlines }, at: now }]);
-    await this.d.notifier?.notifyChannel(intake.channel, { kind: 'case.created', caseId: c.id, status: c.status });
-    await this.runEffects(c.id, [{ type: 'run_categoriser' }]);
+    await this.d.store.insertCaseAndAudit(c, [{ caseId: c.id, actorId: actor.userId, actorKind: 'human', type: 'case.created', ruleVersion: table.version, dataVersion, payload: { channel: intake.channel, provisionalDeadlines: c.deadlines }, at: now }], [
+      { type: 'run_categoriser' },
+      { type: 'notify_channel', channel: intake.channel, kind: 'case.created', status: c.status },
+    ]);
+    await this.runEffects(c.id);
     return { ok: true, value: (await this.d.store.getCase(c.id))! };
   }
 
@@ -107,14 +108,14 @@ export class DisputeService {
         await this.d.store.appendAudit([{ caseId, actorId: actor.userId, actorKind: actor.kind, type: 'command.rejected', payload: { command: cmd.type, code: m.code, message: m.message }, at: this.d.now() }]);
         return { res: { ok: false as const, code: m.code, message: m.message }, effects: [] as Effect[] };
       }
-      await this.d.store.saveCase(m.state, prev.version);
-      await this.d.store.appendAudit(m.events.map((e) => this.toAudit(m.state, e, actor)));
+      const audit = m.events.map((e) => this.toAudit(m.state, e, actor));
       if (m.state.status === 'handed_off_fraud' && prev.status !== 'handed_off_fraud') {
-        await this.d.store.appendAudit([{ caseId, actorId: 'system:fraud-handoff', actorKind: 'system', type: 'fraud.handoff_packet', payload: { ...summarizeFraudHandoff(m.state, this.d.now()) }, at: this.d.now() }]);
+        audit.push({ caseId, actorId: 'system:fraud-handoff', actorKind: 'system', type: 'fraud.handoff_packet', payload: { ...summarizeFraudHandoff(m.state, this.d.now()) }, at: this.d.now() });
       }
+      await this.d.store.saveCaseAndAudit(m.state, prev.version, audit, m.effects);
       return { res: { ok: true as const, value: m.state }, effects: m.effects };
     });
-    if (r.effects.length) await this.runEffects(caseId, r.effects);
+    if (r.effects.length) await this.runEffects(caseId);
     if (!r.res.ok) return r.res;
     return { ok: true, value: (await this.d.store.getCase(caseId)) ?? r.res.value };
   }
@@ -161,23 +162,26 @@ export class DisputeService {
   private sys(caseId: string, cmd: DisputeCommand) { return this.applyCommand(caseId, cmd, SYSTEM_ACTOR); }
 
   // ------------------------------------------------------------------ effects
-  async runEffects(caseId: string, effects: Effect[]): Promise<void> {
-    for (const e of effects) {
-      const c = await this.d.store.getCase(caseId);
-      if (!c) return;
+  async runEffects(caseId?: string): Promise<void> {
+    for (;;) {
+      const row = await this.d.store.claimWorkflowEffect(this.d.now(), caseId);
+      if (!row) return;
+      const { id: effectId, caseId: effectCaseId, effect: e } = row;
+      const c = await this.d.store.getCase(effectCaseId);
+      if (!c) { await this.d.store.completeWorkflowEffect(effectId, this.d.now()); continue; }
       try {
         switch (e.type) {
           case 'run_categoriser': {
             try {
               const suggestion = await this.d.agents.categorise(c);
               if (this.isShadow('categoriser')) {
-                await this.d.store.appendAudit([{ caseId, actorId: 'system:shadow', actorKind: 'system', type: 'category.shadow_suggested', ruleVersion: suggestion.ruleVersion, modelId: suggestion.model?.modelId ?? null, modelRole: suggestion.model?.modelRole ?? null, promptVersion: suggestion.model?.promptVersion ?? null, payload: { proposal: suggestion.proposal, critic: suggestion.critic.verdict, shownConfidence: suggestion.shownConfidence }, at: this.d.now() }]);
-                await this.sys(caseId, { type: 'AgentUnavailable', step: 'categorise', reason: 'Shadow mode: suggestion logged, not shown (spec 10.3)' });
+                await this.d.store.appendAudit([{ caseId: effectCaseId, actorId: 'system:shadow', actorKind: 'system', type: 'category.shadow_suggested', ruleVersion: suggestion.ruleVersion, modelId: suggestion.model?.modelId ?? null, modelRole: suggestion.model?.modelRole ?? null, promptVersion: suggestion.model?.promptVersion ?? null, payload: { proposal: suggestion.proposal, critic: suggestion.critic.verdict, shownConfidence: suggestion.shownConfidence }, at: this.d.now() }]);
+                await this.sys(effectCaseId, { type: 'AgentUnavailable', step: 'categorise', reason: 'Shadow mode: suggestion logged, not shown (spec 10.3)' });
               } else {
-                await this.sys(caseId, { type: 'RecordCategorySuggestion', suggestion, confidenceThreshold: this.d.config.CONFIDENCE_THRESHOLD });
+                await this.sys(effectCaseId, { type: 'RecordCategorySuggestion', suggestion, confidenceThreshold: this.d.config.CONFIDENCE_THRESHOLD });
               }
             } catch (err) {
-              await this.agentFailed(caseId, 'categorise', err);
+              await this.agentFailed(effectCaseId, 'categorise', err);
             }
             break;
           }
@@ -186,48 +190,65 @@ export class DisputeService {
               if ((await this.d.store.killSwitches()).filing_suggestions === false) throw new Error('Capability filing_suggestions is switched off');
               const suggestion = await this.d.agents.gatherEvidence(c);
               if (this.isShadow('evidence') || this.isShadow('filing_suggestions')) {
-                await this.d.store.appendAudit([{ caseId, actorId: 'system:shadow', actorKind: 'system', type: 'evidence.shadow_suggested', ruleVersion: suggestion.ruleVersion, modelId: suggestion.model?.modelId ?? null, modelRole: suggestion.model?.modelRole ?? null, promptVersion: suggestion.model?.promptVersion ?? null, payload: { proposal: suggestion.proposal, critic: suggestion.critic.verdict }, at: this.d.now() }]);
-                await this.sys(caseId, { type: 'AgentUnavailable', step: 'evidence', reason: 'Shadow mode: suggestion logged, not shown (spec 10.3)' });
+                await this.d.store.appendAudit([{ caseId: effectCaseId, actorId: 'system:shadow', actorKind: 'system', type: 'evidence.shadow_suggested', ruleVersion: suggestion.ruleVersion, modelId: suggestion.model?.modelId ?? null, modelRole: suggestion.model?.modelRole ?? null, promptVersion: suggestion.model?.promptVersion ?? null, payload: { proposal: suggestion.proposal, critic: suggestion.critic.verdict }, at: this.d.now() }]);
+                await this.sys(effectCaseId, { type: 'AgentUnavailable', step: 'evidence', reason: 'Shadow mode: suggestion logged, not shown (spec 10.3)' });
               } else {
-                await this.sys(caseId, { type: 'RecordEvidenceSuggestion', suggestion });
+                await this.sys(effectCaseId, { type: 'RecordEvidenceSuggestion', suggestion });
               }
             } catch (err) {
-              await this.agentFailed(caseId, 'evidence', err);
+              await this.agentFailed(effectCaseId, 'evidence', err);
             }
             break;
           }
           case 'draft_letter': {
-            const draft = await this.d.agents.draftLetter(c, e.purpose, `L-${randomUUID().slice(0, 8)}`, e.missingFields);
-            await this.sys(caseId, { type: 'LetterDrafted', draft, requestedBy: e.requestedBy });
+            const stableLetterId = `L-${effectId.replace(/[^A-Za-z0-9]/g, '').slice(-12)}`;
+            if (!c.letters.some((letter) => letter.letterId === stableLetterId)) {
+              const draft = await this.d.agents.draftLetter(c, e.purpose, stableLetterId, e.missingFields);
+              await this.sys(effectCaseId, { type: 'LetterDrafted', draft, requestedBy: e.requestedBy });
+            }
             break;
           }
           case 'send_letter': {
             const letter = c.letters.find((l) => l.letterId === e.letterId);
             if (!letter) break;
-            const token = issueApprovalToken({ kind: 'letter', subject: letter.letterId, items: [caseId], approvers: e.approvals, contentHash: letter.contentHash }, this.d.config.APPROVAL_TOKEN_SECRET, this.d.config.APPROVAL_TOKEN_TTL_SECONDS);
-            await this.d.hub.call('templates.send', { caseId, letterId: letter.letterId, approvalToken: token }, WF);
-            await this.sys(caseId, { type: 'LetterSent', letterId: letter.letterId });
-            await this.d.notifier?.notifyChannel(c.intake.channel, { kind: 'letter.sent', caseId, status: c.status, detail: letter.purpose });
+            if (letter.status !== 'sent') {
+              const token = issueApprovalToken({ kind: 'letter', subject: letter.letterId, items: [effectCaseId], approvers: e.approvals, contentHash: letter.contentHash }, this.d.config.APPROVAL_TOKEN_SECRET, this.d.config.APPROVAL_TOKEN_TTL_SECONDS);
+              await this.d.hub.call('templates.send', { caseId: effectCaseId, letterId: letter.letterId, approvalToken: token }, WF);
+              await this.sys(effectCaseId, { type: 'LetterSent', letterId: letter.letterId });
+            }
+            await this.d.notifier?.notifyChannel(c.intake.channel, { kind: 'letter.sent', caseId: effectCaseId, status: c.status, detail: letter.purpose, idempotencyKey: effectId });
             break;
           }
+          case 'notify_channel':
+            await this.d.notifier?.notifyChannel(e.channel, { kind: e.kind, caseId: effectCaseId, status: e.status, detail: e.detail, idempotencyKey: effectId });
+            break;
           case 'notify':
-            await this.d.store.notify(e.to, e.reason, caseId, this.d.now());
+            await this.d.store.notify(e.to, e.reason, effectCaseId, this.d.now(), effectId);
             break;
           case 'crm_summary': {
             // Small agreed summary field set only (JTBD 6, CRM).
             const fields = { caseId: c.id, status: c.status, pendingGate: c.pendingGate, latestSafeFiling: c.deadlines.latestSafeFiling, rbiTempCreditDue: c.deadlines.rbiTempCreditDue };
-            await this.d.crm.pushSummary(c.id, fields);
+            await this.d.crm.pushSummary(c.id, fields, effectId);
             break;
           }
           case 'enqueue_filing':
             break; // picked up by the next batch proposal
         }
+        await this.d.store.completeWorkflowEffect(effectId, this.d.now());
       } catch (err) {
-        await this.d.store.appendAudit([{ caseId, actorId: 'system:workflow', actorKind: 'system', type: 'effect.failed', payload: { effect: e.type, error: (err as Error).message }, at: this.d.now() }]);
-        await this.d.store.notify('lead', `effect ${e.type} failed: ${(err as Error).message}`, caseId, this.d.now());
+        const message = (err as Error).message;
+        const backoffMs = Math.min(5 * 60_000, 1000 * 2 ** Math.min(row.attempts - 1, 8));
+        const failedAt = this.d.now();
+        await this.d.store.retryWorkflowEffect(effectId, message, new Date(Date.parse(failedAt) + backoffMs).toISOString(), failedAt);
+        await this.d.store.appendAudit([{ caseId: effectCaseId, actorId: 'system:workflow', actorKind: 'system', type: 'effect.failed', payload: { effect: e.type, attempt: row.attempts, error: message.slice(0, 300), retryInMs: backoffMs }, at: failedAt }]);
+        await this.d.store.notify('lead', `effect ${e.type} failed; retry scheduled: ${message.slice(0, 300)}`, effectCaseId, failedAt, `${effectId}:failure:${row.attempts}`);
+        return;
       }
     }
   }
+
+  /** Retry durable follow-up work after a transient error or process restart. */
+  async retryPendingEffects(): Promise<void> { await this.runEffects(); }
 
   private async agentFailed(caseId: string, step: 'categorise' | 'evidence', err: unknown) {
     if (err instanceof BudgetExceededError) {
@@ -244,8 +265,7 @@ export class DisputeService {
       const prev = await this.d.store.getBatch(proposal.id);
       const r = applyBatchCommand(prev, { type: 'ProposeBatch', ...proposal }, actor, this.d.now());
       if (!r.ok) return { ok: false, code: r.code, message: r.message };
-      await this.d.store.saveBatch(r.state, this.d.now());
-      await this.d.store.appendAudit(r.events.map((e) => ({ batchId: r.state.id, actorId: e.actorId, actorKind: actor.kind, type: e.type, payload: e.details, at: this.d.now() })));
+      await this.d.store.saveBatchAndAudit(r.state, this.d.now(), r.events.map((e) => ({ batchId: r.state.id, actorId: e.actorId, actorKind: actor.kind, type: e.type, payload: e.details, at: this.d.now() })));
       return { ok: true, value: r.state };
     });
   }
@@ -258,8 +278,7 @@ export class DisputeService {
         await this.d.store.appendAudit([{ batchId, actorId: actor.userId, actorKind: actor.kind, type: 'command.rejected', gate: 'H4', payload: { code: r.code, message: r.message }, at: this.d.now() }]);
         return { ok: false, code: r.code, message: r.message };
       }
-      await this.d.store.saveBatch(r.state, this.d.now());
-      await this.d.store.appendAudit(r.events.map((e) => ({ batchId, caseId: (e.details.caseId as string) ?? null, actorId: e.actorId, actorKind: actor.kind, type: e.type, gate: 'H4', payload: e.details, at: this.d.now() })));
+      await this.d.store.saveBatchAndAudit(r.state, this.d.now(), r.events.map((e) => ({ batchId, caseId: (e.details.caseId as string) ?? null, actorId: e.actorId, actorKind: actor.kind, type: e.type, gate: 'H4', payload: e.details, at: this.d.now() })));
       return { ok: true, value: r.state };
     });
   }
@@ -276,8 +295,7 @@ export class DisputeService {
       const sub = await this.d.hub.call<{ fileKey: string }>('filing.submit_batch', { batchId: b.id, approvalToken: token }, WF);
       const r = applyBatchCommand(b, { type: 'MarkSubmitted', fileKey: sub.fileKey }, SYSTEM_ACTOR, this.d.now());
       if (!r.ok) return { res: { ok: false as const, code: r.code, message: r.message }, b: null };
-      await this.d.store.saveBatch(r.state, this.d.now());
-      await this.d.store.appendAudit(r.events.map((e) => ({ batchId: b.id, actorId: e.actorId, actorKind: 'system' as const, type: e.type, payload: { ...e.details, fileKey: sub.fileKey, approvers }, at: this.d.now() })));
+      await this.d.store.saveBatchAndAudit(r.state, this.d.now(), r.events.map((e) => ({ batchId: b.id, actorId: e.actorId, actorKind: 'system' as const, type: e.type, payload: { ...e.details, fileKey: sub.fileKey, approvers }, at: this.d.now() })));
       await this.d.notifier?.notifyPortalStaged({ batchId: b.id, fileKey: sub.fileKey, itemCount: approved.length });
       return { res: { ok: true as const, value: r.state }, b: r.state };
     });

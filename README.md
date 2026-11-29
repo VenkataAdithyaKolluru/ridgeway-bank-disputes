@@ -56,7 +56,7 @@ To run with production services, set `DATABASE_URL` (then run `npm run db:migrat
 - Deadlines: `FILING_CUTOFF_LOCAL` (16:00), `FILING_BUFFER_BUSINESS_DAYS` (1), `AT_RISK_WINDOW_HOURS` (72), `BANK_HOLIDAYS`, `GATE_TIMEOUT_HOURS` (24), `BANK_UTC_OFFSET_MINUTES` (330).
 - Security: `APPROVAL_TOKEN_SECRET`, `OBJECT_STORE_KEY`, `AUTH_MODE` (`oidc` or `dev`), `OIDC_ISSUER`, `OIDC_AUDIENCE`, `OIDC_JWKS_URL`, `REQUIRE_MFA` (true), and on the web side `VITE_OIDC_AUTHORITY`, `VITE_OIDC_CLIENT_ID`, `VITE_OIDC_REDIRECT_URI`.
 
-The `.env` file is for a sandboxed prototype with synthetic data only, and `.gitignore` excludes it. With `NODE_ENV=production` or `DATA_CLASS=real`, configuration validation refuses to start unless all of the following hold: PostgreSQL, Redis, Temporal and an object-store key are configured; `AUTH_MODE=oidc` is set; both model base URLs are on `AI_GATEWAY_HOSTS`; and both OD5 flags are true. Replace the Gemini key with a gateway-issued credential from the secret manager before any real data is used (spec 11.4).
+The `.env` file is for a sandboxed prototype with synthetic data only, and `.gitignore` excludes it. With `APP_ENV=pilot` or `APP_ENV=production`, `NODE_ENV=production`, or `DATA_CLASS=real`, configuration validation refuses to start unless PostgreSQL, Redis, Temporal, an object-store key and `AUTH_MODE=oidc` are configured. Real data additionally requires both model base URLs on `AI_GATEWAY_HOSTS` and both OD5 flags. Replace the Gemini key with a gateway-issued credential from the secret manager before any real data is used (spec 11.4).
 
 ## Environments and the AI gateway
 

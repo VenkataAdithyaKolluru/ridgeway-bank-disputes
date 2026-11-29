@@ -18,8 +18,19 @@ const worker = await Worker.create({
   activities: createActivities(platform.service),
 });
 platform.log.info('temporal worker started', { taskQueue: config.TEMPORAL_TASK_QUEUE });
+// Temporal owns durable timers, while connector/agent follow-up effects use the database outbox.
+// Keep the outbox moving in the long-lived worker even when the API receives no traffic.
+let retryingEffects = false;
+const effectRetry = setInterval(() => {
+  if (retryingEffects) return;
+  retryingEffects = true;
+  platform.service.retryPendingEffects()
+    .catch((e) => platform.log.error('workflow effect retry failed', { error: (e as Error).message }))
+    .finally(() => { retryingEffects = false; });
+}, 10_000);
 try {
   await worker.run();
 } finally {
+  clearInterval(effectRetry);
   await telemetry.shutdown();
 }

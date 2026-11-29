@@ -11,10 +11,13 @@ const platform = await createPlatform(config);
 if (telemetry.enabled) platform.log.info('telemetry OTLP exporter enabled', { endpoint: config.OTEL_EXPORTER_OTLP_ENDPOINT, service: config.OTEL_SERVICE_NAME });
 if (config.TEMPORAL_ADDRESS) {
   (platform as { engine: unknown }).engine = await TemporalEngine.connect(config.TEMPORAL_ADDRESS, config.TEMPORAL_NAMESPACE, config.TEMPORAL_TASK_QUEUE, platform.service, calendarFrom(config));
-} else {
-  // In-process engine: local development only. Deadline alerting runs as a scheduled job (spec 13).
-  setInterval(() => { platform.engine.sweep().catch((e) => platform.log.error('sweep failed', { error: (e as Error).message })); }, 60_000);
 }
+// Deadline sweeps are needed only by the in-process engine. Durable workflow effects are retried
+// in either mode; Temporal handles gate timers when configured.
+setInterval(() => {
+  platform.service.retryPendingEffects().catch((e) => platform.log.error('workflow effect retry failed', { error: (e as Error).message }));
+  if (platform.engine.kind === 'in-process') platform.engine.sweep().catch((e) => platform.log.error('sweep failed', { error: (e as Error).message }));
+}, 60_000);
 if (config.LLM_PRIMARY_PROVIDER === 'stub') platform.log.warn('LLM provider is the deterministic stub; outputs are not model outputs');
 if (!config.OD5_MODEL_ID_VERIFIED) platform.log.warn('Primary model identifier has not been verified against the provider model list (OD5)');
 const app = await buildApp(platform);
