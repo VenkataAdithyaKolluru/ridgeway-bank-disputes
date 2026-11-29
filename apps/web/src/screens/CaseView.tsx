@@ -125,7 +125,7 @@ export function CaseView({ id, me }: { id: string; me: Me }) {
             </section>
           )}
           {c.status === 'awaiting_customer_info' && <CustomerInfoPanel c={c} has={has} busy={busy} send={send} />}
-          <GatePanel key={`${c.id}:${c.status}:${c.version}`} c={c} codes={reasonCodes} assistants={assistants} hints={evidenceHints ?? {}} isolation={isolation} has={has} meRoles={me.roles} busy={busy} send={send} />
+          <GatePanel key={`${c.id}:${c.status}:${c.version}`} c={c} codes={reasonCodes} assistants={assistants} hints={evidenceHints ?? {}} isolation={isolation} has={has} meRoles={me.roles} busy={busy} send={send} reload={q.reload} />
           {!isolation?.isolated && c.letters.filter((l) => l.status === 'awaiting_h5').map((l, idx) => (
             <LetterPanel key={l.letterId} l={l} has={has} busy={busy} send={send} meId={me.userId} allowShortcut={idx === 0 && !['awaiting_h2', 'awaiting_h6_checker'].includes(c.status)} />
           ))}
@@ -142,22 +142,27 @@ export function CaseView({ id, me }: { id: string; me: Me }) {
         </div>
       </div>
 
-      <section className="panel" aria-labelledby="t-title">
-        <h3 id="t-title">Activity <span className="small muted">immutable audit trail</span><span className="spacer" />
-          <button className="ghost" onClick={() => setAllEvents((v) => !v)} aria-pressed={allEvents}>{allEvents ? 'Show key events' : `Show all ${timeline.length} events`}</button>
-        </h3>
-        <ol className="feed">
-          {[...timeline].reverse().filter((e) => allEvents || !isNoiseEvent(e.type)).map((e, i) => (
-            <li key={i} className={`feed-item ${e.type.startsWith('gate.confirmed') ? 'ok' : e.type.includes('rejected') || e.type.includes('escalat') || e.type.includes('timeout') ? 'bad' : e.modelId ? 'ai' : ''}`}>
-              <span className="feed-dot" aria-hidden="true" />
-              <div className="feed-body">
-                <div className="row"><span className="feed-title">{eventText(e.type)}</span>{e.gate && <span className="chip gate-chip">{e.gate}</span>}<span className="spacer" /><time className="small muted" dateTime={e.at} title={when(e.at)}>{ago(e.at)}</time></div>
-                <div className="small muted"><span className="mono">{e.actor}</span>{e.modelId && <> · {e.modelId} ({e.modelRole})</>}{e.ruleVersion && <> · rules {e.ruleVersion}</>}</div>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </section>
+      <details className="panel" aria-labelledby="t-title">
+        <summary id="t-title" style={{ cursor: 'pointer', fontWeight: 600 }}>Activity &amp; Audit Trail ({timeline.length} events)</summary>
+        <div style={{ marginTop: 12 }}>
+          <div className="row" style={{ marginBottom: 8 }}>
+            <span className="small muted">Immutable audit trail</span>
+            <span className="spacer" />
+            <button className="ghost small" onClick={() => setAllEvents((v) => !v)} aria-pressed={allEvents}>{allEvents ? 'Show key events' : `Show all ${timeline.length} events`}</button>
+          </div>
+          <ol className="feed">
+            {[...timeline].reverse().filter((e) => allEvents || !isNoiseEvent(e.type)).map((e, i) => (
+              <li key={i} className={`feed-item ${e.type.startsWith('gate.confirmed') ? 'ok' : e.type.includes('rejected') || e.type.includes('escalat') || e.type.includes('timeout') ? 'bad' : e.modelId ? 'ai' : ''}`}>
+                <span className="feed-dot" aria-hidden="true" />
+                <div className="feed-body">
+                  <div className="row"><span className="feed-title">{eventText(e.type)}</span>{e.gate && <span className="chip gate-chip">{e.gate}</span>}<span className="spacer" /><time className="small muted" dateTime={e.at} title={when(e.at)}>{ago(e.at)}</time></div>
+                  <div className="small muted"><span className="mono">{e.actor}</span>{e.modelId && <> · {e.modelId} ({e.modelRole})</>}{e.ruleVersion && <> · rules {e.ruleVersion}</>}</div>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </details>
     </article>
   );
 }
@@ -225,7 +230,19 @@ const ISOLATED_HEADINGS: Record<string, string> = {
   awaiting_final_letter: 'H5 · Customer letter',
 };
 
-function GatePanel({ c, codes, assistants, hints, isolation, has, meRoles, busy, send }: { c: DisputeCase; codes: ReasonCode[]; assistants?: Assistants | undefined; hints: Record<string, string[]>; isolation?: StageIsolation | undefined; has: Has; meRoles: string[]; busy: boolean; send: Send }) {
+function AnalystProgress({ step }: { step: 1 | 2 | 3 }) {
+  return (
+    <div className="row small" style={{ marginBottom: 12 }} aria-label="Stage 2 review progress">
+      <span className={`chip ${step > 1 ? 'critic-pass' : 'gate-chip'}`}>{step > 1 ? '✓ ' : ''}1. Reason Code</span>
+      <span aria-hidden="true">→</span>
+      <span className={`chip ${step > 2 ? 'critic-pass' : step === 2 ? 'gate-chip' : ''}`}>{step > 2 ? '✓ ' : ''}2. Evidence &amp; Queue</span>
+      <span aria-hidden="true">→</span>
+      <span className={`chip ${step === 3 ? 'gate-chip' : ''}`}>3. Final Posting</span>
+    </div>
+  );
+}
+
+function GatePanel({ c, codes, assistants, hints, isolation, has, meRoles, busy, send, reload }: { c: DisputeCase; codes: ReasonCode[]; assistants?: Assistants | undefined; hints: Record<string, string[]>; isolation?: StageIsolation | undefined; has: Has; meRoles: string[]; busy: boolean; send: Send; reload: () => void }) {
   const cs = c.categorySuggestion;
   const csUsable = cs && cs.critic.verdict !== 'block' && !c.manualReason;
   const [cat, setCat] = useState(csUsable ? cs.proposal.category : '');
@@ -283,13 +300,7 @@ function GatePanel({ c, codes, assistants, hints, isolation, has, meRoles, busy,
     if (has('analyst')) act.c = confirm;
     content = (
       <>
-        <div className="row small" style={{ marginBottom: 12 }} aria-label="Stage 2 review progress">
-          <span className="chip gate-chip">1. Reason Code</span>
-          <span aria-hidden="true">→</span>
-          <span className="chip">2. Evidence</span>
-          <span aria-hidden="true">→</span>
-          <span className="chip">3. Submit</span>
-        </div>
+        <AnalystProgress step={1} />
         <h3>Step 1 · Choose Reason Code</h3>
         <p className="small muted" style={{ marginBottom: 10 }}>Review the AI suggestion below, then pick or confirm the Category and Reason Code.</p>
         {cs ? <Suggestion title={`${sentence(cs.proposal.category)} · ${cs.proposal.reasonCode}`} confidence={cs.shownConfidence} basis={cs.proposal.basis} critic={cs.critic} /> : <p className="muted">No AI suggestion available — pick manually below.</p>}
@@ -342,19 +353,16 @@ function GatePanel({ c, codes, assistants, hints, isolation, has, meRoles, busy,
     const fitting = codes.filter((x) => !c.category || x.categories.includes(c.category.value));
     content = (
       <>
-        <div className="row small" style={{ marginBottom: 12 }} aria-label="Stage 2 review progress">
-          <span className="chip critic-pass">✓ 1. Reason Code: {ecode || '—'}</span>
-          <span aria-hidden="true">→</span>
-          <span className={`chip ${unmetRequired ? 'gate-chip' : 'critic-pass'}`}>{!unmetRequired ? '✓ ' : ''}2. Evidence</span>
-          <span aria-hidden="true">→</span>
-          <span className={`chip ${!unmetRequired ? 'gate-chip' : ''}`}>3. Submit</span>
+        <AnalystProgress step={2} />
+        <div className="notice small" style={{ marginBottom: 10 }}>
+          <strong>✓ Step 1 · Reason Code Confirmed:</strong> {c.category ? `${label(c.category.value)} · ${c.category.reasonCode}` : (ecode || '—')}
         </div>
 
         {/* Step 2: Collapsed once all required evidence is verified */}
         {!unmetRequired ? (
           <>
             <div className="notice small" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span><strong>✓ All Required Evidence Verified</strong> ({items.filter((i) => i.satisfiedBy).map((i) => `matched ${i.satisfiedBy}`).join(', ') || `${items.filter((i) => i.required).length} required item(s)`})</span>
+              <span><strong>✓ Step 2 · All Required Evidence Verified</strong> ({items.filter((i) => i.satisfiedBy).map((i) => `matched ${i.satisfiedBy}`).join(', ') || `${items.filter((i) => i.required).length} required item(s)`})</span>
               <button type="button" className="ghost small" onClick={() => setShowChecklist((v) => !v)}>{showChecklist ? 'Hide checklist' : 'Show checklist'}</button>
             </div>
             {showChecklist && (
@@ -365,14 +373,15 @@ function GatePanel({ c, codes, assistants, hints, isolation, has, meRoles, busy,
               </ul>
             )}
             <div style={{ marginTop: 14 }}>
-              <h3>Step 3 · Complete Stage</h3>
+              <h3>Submit to Filing Batch</h3>
               <p className="small muted" style={{ marginBottom: 10 }}>All required evidence for {ecode} is verified. Submit to queue this dispute for the daily filing batch.</p>
               <button className="primary" disabled={busy || !has('analyst') || !ecode || !items.length} onClick={confirm}>Submit to Next Stage <kbd>c</kbd></button>
             </div>
           </>
         ) : (
           <>
-            <h3>Step 2 · Evidence &amp; Verification {c.filing?.stage === 'pre_arbitration' && <span className="chip">Pre-arbitration</span>}</h3>
+            <h3>Step 2 · Upload &amp; Verify Evidence {c.filing?.stage === 'pre_arbitration' && <span className="chip">Pre-arbitration</span>}</h3>
+            <p className="small muted" style={{ marginBottom: 8 }}>Attach the required documents below, verify them, and submit to the filing batch.</p>
             {assistants?.preArbStrategy && (
               <div className="notice warn small" style={{ marginTop: 8 }}>
                 <strong>Pre-arbitration strategy:</strong>
@@ -380,7 +389,7 @@ function GatePanel({ c, codes, assistants, hints, isolation, has, meRoles, busy,
                 <ul style={{ margin: '4px 0 0', paddingLeft: 16 }}>{assistants.preArbStrategy.counterPoints.map((pt) => <li key={pt}>{pt}</li>)}</ul>
               </div>
             )}
-            <div className="field" style={{ marginTop: 12 }}><label htmlFor="ecode">Reason code</label><select id="ecode" value={ecode} onChange={(e) => setEcode(e.target.value)}><option value="">Choose…</option>{(fitting.length ? fitting : codes).map((x) => <option key={x.code} value={x.code}>{x.code} · {x.label}</option>)}</select></div>
+            <div className="field" style={{ marginTop: 10 }}><label htmlFor="ecode">Reason code</label><select id="ecode" value={ecode} onChange={(e) => setEcode(e.target.value)}><option value="">Choose…</option>{(fitting.length ? fitting : codes).map((x) => <option key={x.code} value={x.code}>{x.code} · {x.label}</option>)}</select></div>
             {!ecode && <p className="small muted" style={{ marginTop: 8 }}>↑ Select a reason code above to load the evidence checklist.</p>}
             <ul className="checklist" aria-label="Evidence checklist">
               {items.map((i) => {
@@ -395,7 +404,8 @@ function GatePanel({ c, codes, assistants, hints, isolation, has, meRoles, busy,
                 );
               })}
             </ul>
-            <div className="row" style={{ marginTop: 10, flexWrap: 'wrap', gap: 8 }}>
+            <UploadDocBox c={c} codes={codes} hints={hints} has={has} busy={busy} reload={reload} inline />
+            <div className="row" style={{ marginTop: 12, flexWrap: 'wrap', gap: 8 }}>
               {c.attachments.length > 0 && (
                 <button type="button" onClick={() => setVerifiedDocs(true)}>Verify Document</button>
               )}
@@ -428,9 +438,16 @@ function GatePanel({ c, codes, assistants, hints, isolation, has, meRoles, busy,
     if (has('analyst')) act.c = prep;
     content = (
       <>
-        <h3>H6 · Prepare final posting (maker)</h3>
-        <p className="small">Network outcome: <strong>{c.filing?.outcome ?? '—'}</strong>. A different approver checks this posting.</p>
-        <div className="grid3" style={{ marginTop: 16 }}>
+        <AnalystProgress step={3} />
+        <div className="notice small" style={{ marginBottom: 8 }}>
+          <strong>✓ Step 1 · Reason Code Confirmed:</strong> {c.category ? `${label(c.category.value)} · ${c.category.reasonCode}` : '—'}
+        </div>
+        <div className="notice small" style={{ marginBottom: 12 }}>
+          <strong>✓ Step 2 · Evidence Verified &amp; Filed</strong> (Outcome: <strong>{c.filing?.outcome ?? '—'}</strong>)
+        </div>
+        <h3>Step 3 · Prepare Final Posting</h3>
+        <p className="small muted">Record the final credit, debit, or no-posting entry. A different approver checks this posting.</p>
+        <div className="grid3" style={{ marginTop: 14 }}>
           <div className="field"><label htmlFor="dir">Posting</label><select id="dir" value={dir} onChange={(e) => setDir(e.target.value)}><option value="credit">Credit</option><option value="debit">Debit</option><option value="none">No posting</option></select></div>
           <div className="field"><label htmlFor="pamt">Amount (INR)</label><input id="pamt" inputMode="decimal" value={pAmt} onChange={(e) => setPAmt(e.target.value)} disabled={dir === 'none'} /></div>
           <div className="field"><label htmlFor="prsn">Reason</label><input id="prsn" value={pReason} onChange={(e) => setPReason(e.target.value)} /></div>
@@ -514,7 +531,7 @@ function LetterPanel({ l, has, busy, send, meId, allowShortcut }: { l: Letter; h
 
 const MISSING_FIELDS = ['transaction reference', 'transaction date', 'amount', 'customer reference', 'card token from the app', 'receipt', 'cancellation confirmation'] as const;
 
-function SidePanels({ c, codes, hints, isolated, has, busy, send, reload }: { c: DisputeCase; codes: ReasonCode[]; hints: Record<string, string[]>; isolated: boolean; has: Has; busy: boolean; send: Send; reload: () => void }) {
+function UploadDocBox({ c, codes, hints, has, busy, reload, inline }: { c: DisputeCase; codes: ReasonCode[]; hints: Record<string, string[]>; has: Has; busy: boolean; reload: () => void; inline?: boolean }) {
   const toast = useToast();
   const [attName, setAttName] = useState('');
   const [attText, setAttText] = useState('');
@@ -525,7 +542,6 @@ function SidePanels({ c, codes, hints, isolated, has, busy, send, reload }: { c:
   };
   const [attBusy, setAttBusy] = useState(false);
   const open = !['closed', 'withdrawn', 'handed_off_fraud'].includes(c.status);
-  const showEvidence = ['gathering_evidence', 'awaiting_h3'].includes(c.status);
   const attach = async () => {
     if (!attName.trim() || !attText.trim()) return;
     setAttBusy(true);
@@ -539,15 +555,14 @@ function SidePanels({ c, codes, hints, isolated, has, busy, send, reload }: { c:
       toast((e as ApiError).message, 'error');
     } finally { setAttBusy(false); }
   };
-  if (isolated || !showEvidence) return null;
   const fallbackItems = codes.find((x) => x.code === (c.evidenceSuggestion?.proposal.reasonCode ?? c.category?.reasonCode))?.evidence.map((e) => ({ ...e, satisfiedBy: null })) ?? [];
   const itemsList = c.evidenceSuggestion?.proposal.items?.length ? c.evidenceSuggestion.proposal.items : fallbackItems;
   const nextMissing = itemsList.find((i) => i.required && !i.satisfiedBy);
   if (!nextMissing) return null;
-  return (
-    <section className="panel" aria-labelledby="att">
-      <h3 id="att">Upload Document</h3>
-      {DEMO_TOOLS && (() => {
+  const body = (
+    <>
+      <h4 id="att" style={{ margin: inline ? '12px 0 6px' : '0 0 6px' }}>Upload Document</h4>
+      {DEMO_TOOLS && !attName && !attText && (() => {
         const baseSample = sampleDocument(nextMissing.label, {
           transactionId: c.intake.transactionId, cardToken: c.intake.cardToken, customerRef: c.intake.customerRef,
           transactionDate: c.intake.transactionDate, amountMinor: c.intake.amountMinor, currency: c.intake.currency,
@@ -586,8 +601,15 @@ function SidePanels({ c, codes, hints, isolated, has, busy, send, reload }: { c:
           <p className="small muted" style={{ marginTop: 4 }}>PDFs and images are not read by the platform. Attach them in the source system and summarise them in the text box.</p>
         </div>
       )}
-    </section>
+    </>
   );
+  if (inline) return <div style={{ borderTop: '1px solid var(--border)', marginTop: 12 }}>{body}</div>;
+  return <section className="panel" aria-labelledby="att">{body}</section>;
+}
+
+function SidePanels({ c, codes, hints, isolated, has, busy, reload }: { c: DisputeCase; codes: ReasonCode[]; hints: Record<string, string[]>; isolated: boolean; has: Has; busy: boolean; send: Send; reload: () => void }) {
+  if (isolated || c.status !== 'gathering_evidence') return null;
+  return <UploadDocBox c={c} codes={codes} hints={hints} has={has} busy={busy} reload={reload} />;
 }
 
 function OptionalSidePanels({ c, has, busy, send }: { c: DisputeCase; has: Has; busy: boolean; send: Send }) {
