@@ -37,7 +37,7 @@ test('analyst confirms a standard dispute in no more than three actions, by keyb
   await expect(row).toBeVisible();
   // Action 1: open the case. Action 2: confirm the suggested category with the shortcut.
   await row.getByRole('link', { name: c.id }).click();
-  await expect(page.getByRole('heading', { name: /Step 1 · Dual-Agent Reason-Code Review|H1 · Confirm category/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Step 1 · Choose Reason Code|Step 1 · Dual-Agent Reason-Code Review|H1 · Confirm category/ })).toBeVisible();
   await expect(page.getByText('Basis:', { exact: false }).first()).toBeVisible();
   await expect(page.getByText('Critic passed').first()).toBeVisible();
   await page.locator('body').press('c');

@@ -117,21 +117,10 @@ export function CaseView({ id, me }: { id: string; me: Me }) {
 
         <div>
           {stageAgent && !isolation?.isolated && (
-            <section className="panel stage-agent" aria-label={stageAgent.agentTitle}>
-              <div className="row">
-                <strong><Icon name="shield" size={15} /> {stageAgent.agentTitle}</strong>
-                <span className="chip">{stageAgent.scopeBadge}</span>
-                <span className="spacer" />
-                <span className="chip gate-chip">Your step: {stageAgent.stageKey}</span>
-              </div>
-              <ul className="small" style={{ margin: '8px 0 6px', paddingLeft: 18 }}>
-                {stageAgent.checklist.map((pt) => <li key={pt}>{pt}</li>)}
-              </ul>
-              <p className="small muted">{stageAgent.coachingTip}</p>
-              <div className="row" style={{ marginTop: 8, flexWrap: 'wrap', gap: 6 }}>
-                <button type="button" className="small" onClick={() => window.dispatchEvent(new CustomEvent('rw:ask-copilot', { detail: { question: 'What do I do at this stage?', caseId: c.id } }))}>Ask AI: What do I do?</button>
-                <button type="button" className="small" onClick={() => window.dispatchEvent(new CustomEvent('rw:ask-copilot', { detail: { question: 'Explain Critic findings', caseId: c.id } }))}>Ask AI: Explain Critic</button>
-                <button type="button" className="small" onClick={() => window.dispatchEvent(new CustomEvent('rw:ask-copilot', { detail: { question: 'Deadlines and SLA', caseId: c.id } }))}>Ask AI: Deadlines</button>
+            <section className="panel stage-agent" aria-label={stageAgent.agentTitle} style={{ padding: '12px 16px' }}>
+              <div className="row" style={{ justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
+                <span><strong><Icon name="shield" size={15} /> {stageAgent.agentTitle}:</strong> <span className="small muted">{stageAgent.coachingTip}</span></span>
+                <button type="button" className="ghost small" onClick={() => window.dispatchEvent(new CustomEvent('rw:ask-copilot', { detail: { question: 'What do I do at this stage?', caseId: c.id } }))}>Ask Help Assistant</button>
               </div>
             </section>
           )}
@@ -294,25 +283,23 @@ function GatePanel({ c, codes, assistants, hints, isolation, has, meRoles, busy,
     if (has('analyst')) act.c = confirm;
     content = (
       <>
-        <div className="row small" style={{ marginBottom: 10 }} aria-label="Stage 2 review progress">
-          <span className="chip gate-chip">Step 1 · Reason Code Confirmation</span>
+        <div className="row small" style={{ marginBottom: 12 }} aria-label="Stage 2 review progress">
+          <span className="chip gate-chip">1. Reason Code</span>
           <span aria-hidden="true">→</span>
-          <span className="chip">Step 2 · Evidence &amp; Verification</span>
+          <span className="chip">2. Evidence</span>
           <span aria-hidden="true">→</span>
-          <span className="chip">Step 3 · Complete Stage</span>
+          <span className="chip">3. Submit</span>
         </div>
-        <h3>Step 1 · Dual-Agent Reason-Code Review</h3>
-        {cs ? <Suggestion title={`${sentence(cs.proposal.category)} · ${cs.proposal.reasonCode}`} confidence={cs.shownConfidence} basis={cs.proposal.basis} critic={cs.critic} model={cs.model?.modelId} /> : <p className="muted">No suggestion available.</p>}
-        {Boolean(assistants?.similarWinRates?.length) && (
-          <p className="small muted" style={{ marginTop: 8 }}>Historical representment win rates ({c.network}): {assistants!.similarWinRates!.map((w) => `${w.code} ${w.winRate}% (n=${w.total})`).join(' · ')}</p>
-        )}
-        <div className="grid2" style={{ marginTop: 16 }}>
+        <h3>Step 1 · Choose Reason Code</h3>
+        <p className="small muted" style={{ marginBottom: 10 }}>Review the AI suggestion below, then pick or confirm the Category and Reason Code.</p>
+        {cs ? <Suggestion title={`${sentence(cs.proposal.category)} · ${cs.proposal.reasonCode}`} confidence={cs.shownConfidence} basis={cs.proposal.basis} critic={cs.critic} /> : <p className="muted">No AI suggestion available — pick manually below.</p>}
+        <div className="grid2" style={{ marginTop: 14 }}>
           <div className="field"><label htmlFor="cat">Category</label><select id="cat" value={cat} onChange={(e) => { setCat(e.target.value); setCode(''); }}><option value="">Choose…</option>{CATEGORIES.map((x) => <option key={x} value={x}>{label(x)}</option>)}</select></div>
           <div className="field"><label htmlFor="code">Reason code ({c.ruleVersion})</label><select id="code" value={code} onChange={(e) => setCode(e.target.value)}><option value="">Choose…</option>{fitting.map((x) => <option key={x.code} value={x.code}>{x.code} · {x.label}</option>)}</select></div>
         </div>
-        {cat === 'fraud_suspected' && <p className="notice warn small">Confirming fraud hands the case to Fraud Risk through the documented handoff.</p>}
+        {cat === 'fraud_suspected' && <p className="notice warn small">Confirming fraud hands this case directly to the Fraud Risk team.</p>}
         <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
-          <button className="primary" disabled={busy || !has('analyst') || !cat || !code} onClick={confirm}>Confirm Reason Code <kbd>c</kbd></button>
+          <button className="primary" disabled={busy || !has('analyst') || !cat || !code} onClick={confirm}>Confirm &amp; Continue <kbd>c</kbd></button>
           <button type="button" className="danger" disabled={busy || !has('analyst')} onClick={flagFraud}>Flag as Fraud</button>
         </div>
       </>
@@ -355,12 +342,12 @@ function GatePanel({ c, codes, assistants, hints, isolation, has, meRoles, busy,
     const fitting = codes.filter((x) => !c.category || x.categories.includes(c.category.value));
     content = (
       <>
-        <div className="row small" style={{ marginBottom: 10 }} aria-label="Stage 2 review progress">
-          <span className="chip critic-pass">✓ Step 1 · Reason Code Confirmed: {ecode || '—'}</span>
+        <div className="row small" style={{ marginBottom: 12 }} aria-label="Stage 2 review progress">
+          <span className="chip critic-pass">✓ 1. Reason Code: {ecode || '—'}</span>
           <span aria-hidden="true">→</span>
-          <span className={`chip ${unmetRequired ? 'gate-chip' : 'critic-pass'}`}>{!unmetRequired ? '✓ ' : ''}Step 2 · Evidence &amp; Verification</span>
+          <span className={`chip ${unmetRequired ? 'gate-chip' : 'critic-pass'}`}>{!unmetRequired ? '✓ ' : ''}2. Evidence</span>
           <span aria-hidden="true">→</span>
-          <span className={`chip ${!unmetRequired ? 'gate-chip' : ''}`}>Step 3 · Complete Stage</span>
+          <span className={`chip ${!unmetRequired ? 'gate-chip' : ''}`}>3. Submit</span>
         </div>
 
         {/* Step 2: Collapsed once all required evidence is verified */}
@@ -488,13 +475,20 @@ function GatePanel({ c, codes, assistants, hints, isolation, has, meRoles, busy,
   return <section className="panel accent-top" aria-live="polite">{content}</section>;
 }
 
-function Suggestion({ title, confidence, basis, critic, model }: { title: string; confidence?: number; basis: string; critic: Critic; model?: string | undefined }) {
+function Suggestion({ title, confidence, basis, critic }: { title: string; confidence?: number; basis: string; critic: Critic; model?: string | undefined }) {
   return (
     <div className={`suggestion ${critic.verdict === 'block' ? 'blocked' : ''}`}>
-      <div className="row"><span className="small muted">Suggestion Agent</span><strong className="suggestion-title">{title}</strong>{confidence !== undefined && <span className="chip">{(confidence * 100).toFixed(0)}% confidence</span>}<CriticChip critic={critic} /></div>
+      <div className="row">
+        <span className="small muted">AI Suggestion</span>
+        <strong className="suggestion-title">{title}</strong>
+        {confidence !== undefined && critic.verdict !== 'block' && <span className="chip">{(confidence * 100).toFixed(0)}% match</span>}
+        <CriticChip critic={critic} />
+      </div>
       <Basis text={basis} />
       <CriticFindings critic={critic} />
-      {model && <p className="small muted" style={{ marginTop: 6 }}>Model <span className="mono">{model}</span></p>}
+      {critic.verdict === 'block' && (
+        <p className="small" style={{ marginTop: 6, color: 'var(--danger)' }}>This suggestion cannot be used automatically. Please pick a valid Category and Reason Code below.</p>
+      )}
     </div>
   );
 }
