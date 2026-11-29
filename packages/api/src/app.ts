@@ -559,6 +559,7 @@ export async function buildApp(p: Platform): Promise<FastifyInstance> {
 
   // ------------------------------------------------------------------ chatbots (A2: staff copilot & policy-safe customer helper)
   route('POST', '/v1/assistant/chat', async (req) => {
+    if (req.actor.roles.includes('customer')) throw new HttpError(403, 'Staff access required');
     const body = parse(z.object({ message: z.string().trim().min(1).max(1000), caseId: z.string().optional() }), req.body);
     let targetCase = null;
     let isolation = null;
@@ -575,7 +576,7 @@ export async function buildApp(p: Platform): Promise<FastifyInstance> {
   });
 
   route('POST', '/v1/customer-helper/chat', async (req) => {
-    need(req, 'contact_agent', 'analyst', 'lead', 'conduct');
+    need(req, 'customer', 'contact_agent', 'analyst', 'lead', 'conduct');
     const body = parse(z.object({ message: z.string().trim().min(1).max(1000), transactionId: z.string().optional() }), req.body);
     let descriptor: MerchantDescriptor | null = null;
     if (body.transactionId?.trim()) {

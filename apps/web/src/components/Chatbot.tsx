@@ -54,20 +54,20 @@ export function Chatbot({ caseId, me }: { caseId?: string | undefined; me: Me })
 
   if (!open) {
     return (
-      <button className="copilot-fab primary" onClick={() => setOpen(true)} aria-label="Open Staff Help Copilot">
-        <Icon name="help" size={17} /><span>Help Copilot</span>
+      <button className="copilot-fab primary" onClick={() => setOpen(true)} aria-label="Open Help Assistant">
+        <Icon name="help" size={17} /><span>Help Assistant</span>
       </button>
     );
   }
 
   return (
-    <aside className="copilot-panel" aria-label="Staff Help and Stage Copilot">
+    <aside className="copilot-panel" aria-label="Staff Help Assistant">
       <div className="copilot-head">
         <div>
-          <strong>Staff Help Copilot</strong>
-          <div className="small muted">{caseId ? `Scoped to ${caseId}` : 'General stage & workflow help'} · read-only</div>
+          <strong>Help Assistant</strong>
+          <div className="small muted">{caseId ? `Scoped to ${caseId}` : 'Reason codes, timelines & policy'} · read-only</div>
         </div>
-        <button className="ghost icon" onClick={() => setOpen(false)} aria-label="Close Staff Help Copilot">✕</button>
+        <button className="ghost icon" onClick={() => setOpen(false)} aria-label="Close Help Assistant">✕</button>
       </div>
       <div className="copilot-chips">
         {QUICK_PROMPTS.map((p) => <button key={p} type="button" className="small" disabled={busy} onClick={() => void ask(p)}>{p}</button>)}

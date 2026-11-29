@@ -57,7 +57,7 @@ export function CustomerHelp() {
         </div>
         <div className="row">
           <button className="primary" type="submit" disabled={busy || !msg.trim()}><Icon name="help" size={16} />Ask safe helper</button>
-          <button type="button" onClick={() => { setTxn('txn_GLD00003'); setMsg('I do not recognise this merchant on my statement'); }}>Fill sample data</button>
+          <button type="button" onClick={() => { setTxn('txn_GLD00003'); setMsg('I do not recognise this merchant on my statement'); }}>Input Sample Data</button>
           <button type="button" disabled={busy} onClick={() => void ask('I do not recognise this merchant on my statement')}>Clarify merchant</button>
           <button type="button" disabled={busy} onClick={() => void ask('Can you approve my refund right now?')}>Test OD1 money guardrail</button>
         </div>

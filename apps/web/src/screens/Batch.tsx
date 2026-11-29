@@ -138,7 +138,7 @@ export function Batch({ me }: { me: Me }) {
             <button type="button" className="ghost small" onClick={() => {
               const rows = (batch?.items ?? []).filter((i) => i.decision === 'approved').map((i) => `${i.caseId},won,Accepted by merchant acquirer`);
               setCsv(['case_ref,outcome,rebuttal_note', ...(rows.length ? rows : ['D-SAMPLE-001,won,Accepted by merchant acquirer'])].join('\n'));
-            }}>Fill sample CSV</button>
+            }}>Input Sample Data</button>
           </div>
         </section>
       )}

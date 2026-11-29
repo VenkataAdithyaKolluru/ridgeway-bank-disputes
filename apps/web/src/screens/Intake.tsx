@@ -106,6 +106,21 @@ export function Intake() {
   const alertRef = useRef<HTMLDivElement>(null);
   const toast = useToast();
   const [scenario, setScenario] = useState<ScenarioKey>('normal');
+  const [step1Done, setStep1Done] = useState(false);
+  const validateStep1 = () => {
+    const allErrs = validate(f);
+    const s1Keys: Field[] = ['customerRef', 'cardToken', 'transactionId', 'transactionDate', 'amount'];
+    const s1Errs: Partial<Record<Field, string>> = {};
+    for (const k of s1Keys) if (allErrs[k]) s1Errs[k] = allErrs[k];
+    if (existing) s1Errs.transactionId = `An open dispute (${existing.id}) already exists for this transaction.`;
+    setErrors(s1Errs);
+    if (Object.keys(s1Errs).length) {
+      setSummary(Object.values(s1Errs).filter(Boolean) as string[]);
+      return;
+    }
+    setSummary([]);
+    setStep1Done(true);
+  };
   // Demo only: fill the form with a sample transaction that has no open dispute, using tokens only.
   const fillSynthetic = async () => {
     try {
@@ -221,7 +236,12 @@ export function Intake() {
       <div className="page-head">
         <div>
           <h1 id="i-title">Manual intake</h1>
-          <span className="sub">Type in the dispute. Never enter a full card number.</span>
+          <span className="sub">Type in the dispute step-by-step. Never enter a full card number.</span>
+        </div>
+        <div className="row small" aria-label="Intake progress">
+          <span className={`chip ${step1Done ? 'critic-pass' : 'gate-chip'}`}>{step1Done ? '✓ ' : ''}Step 1 · Transaction &amp; Validation</span>
+          <span aria-hidden="true">→</span>
+          <span className={`chip ${step1Done ? 'gate-chip' : ''}`}>Step 2 · Statement &amp; Submit</span>
         </div>
       </div>
       {existing && (
@@ -247,25 +267,40 @@ export function Intake() {
         <div className="panel row" style={{ gap: 8, flexWrap: 'wrap', alignItems: 'center', marginBottom: 12 }} aria-label="Demo tools">
           <span className="small muted">Demo:</span>
           <label className="small" htmlFor="demo-scenario">Scenario <select id="demo-scenario" value={scenario} onChange={(e) => setScenario(e.target.value as ScenarioKey)}>{(Object.keys(SCENARIOS) as ScenarioKey[]).map((k) => <option key={k} value={k}>{SCENARIOS[k].label}</option>)}</select></label>
-          <button type="button" onClick={() => void fillSynthetic()}>Fill synthetic data</button>
+          <button type="button" onClick={() => void fillSynthetic()}>Input Sample Data</button>
         </div>
       )}
       <form ref={formRef} onSubmit={(e) => void submit(e)} noValidate aria-label="Manual dispute intake">
-        <div className="panel">
-          <div className="grid2">
-            <div className="field"><label htmlFor="cr">Customer reference</label><input id="cr" name="customerRef" value={f.customerRef} onChange={set('customerRef')} placeholder="cust_…" autoComplete="off" aria-invalid={invalid('customerRef')} aria-describedby={described('customerRef')} aria-required="true" /><FieldError id="customerRef-error" message={errors.customerRef} /></div>
-            <div className="field"><label htmlFor="ct">Card token</label><input id="ct" name="cardToken" value={f.cardToken} onChange={set('cardToken')} placeholder="tok_…" autoComplete="off" aria-invalid={invalid('cardToken')} aria-describedby={described('cardToken')} aria-required="true" /><FieldError id="cardToken-error" message={errors.cardToken} /></div>
-            <div className="field"><label htmlFor="tx">Transaction reference</label><input id="tx" name="transactionId" value={f.transactionId} onChange={set('transactionId')} placeholder="txn_…" autoComplete="off" aria-invalid={invalid('transactionId')} aria-describedby={described('transactionId')} aria-required="true" /><FieldError id="transactionId-error" message={errors.transactionId} /></div>
-            <div className="field"><label htmlFor="td">Transaction date</label><input id="td" name="transactionDate" type="date" max={today} value={f.transactionDate} onChange={set('transactionDate')} aria-invalid={invalid('transactionDate')} aria-describedby={described('transactionDate')} aria-required="true" /><FieldError id="transactionDate-error" message={errors.transactionDate} /></div>
-            <div className="field"><label htmlFor="am">Disputed amount (INR)</label><input id="am" name="amount" inputMode="decimal" value={f.amount} onChange={set('amount')} placeholder="0.00" aria-invalid={invalid('amount')} aria-describedby={described('amount')} aria-required="true" /><FieldError id="amount-error" message={errors.amount} /></div>
+        {step1Done ? (
+          <div className="notice small" style={{ marginBottom: 12, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <span><strong>✓ Step 1 validated:</strong> <span className="mono">{f.customerRef}</span> · <span className="mono">{f.transactionId}</span> · INR {f.amount}</span>
+            <button type="button" className="ghost small" onClick={() => setStep1Done(false)}>Edit</button>
           </div>
-          <div className="field">
-            <label htmlFor="st">What the customer says</label>
-            <textarea id="st" name="customerStatement" value={f.customerStatement} onChange={set('customerStatement')} placeholder="Describe what happened without entering any card number…" aria-invalid={invalid('customerStatement')} aria-describedby={described('customerStatement')} aria-required="true" />
-            <FieldError id="customerStatement-error" message={errors.customerStatement} />
+        ) : (
+          <div className="panel">
+            <h2 style={{ fontSize: 16, marginBottom: 8 }}>Step 1 · Transaction &amp; validation</h2>
+            <div className="grid2">
+              <div className="field"><label htmlFor="cr">Customer reference</label><input id="cr" name="customerRef" value={f.customerRef} onChange={set('customerRef')} placeholder="cust_…" autoComplete="off" aria-invalid={invalid('customerRef')} aria-describedby={described('customerRef')} aria-required="true" /><FieldError id="customerRef-error" message={errors.customerRef} /></div>
+              <div className="field"><label htmlFor="ct">Card token</label><input id="ct" name="cardToken" value={f.cardToken} onChange={set('cardToken')} placeholder="tok_…" autoComplete="off" aria-invalid={invalid('cardToken')} aria-describedby={described('cardToken')} aria-required="true" /><FieldError id="cardToken-error" message={errors.cardToken} /></div>
+              <div className="field"><label htmlFor="tx">Transaction reference</label><input id="tx" name="transactionId" value={f.transactionId} onChange={set('transactionId')} placeholder="txn_…" autoComplete="off" aria-invalid={invalid('transactionId')} aria-describedby={described('transactionId')} aria-required="true" /><FieldError id="transactionId-error" message={errors.transactionId} /></div>
+              <div className="field"><label htmlFor="td">Transaction date</label><input id="td" name="transactionDate" type="date" max={today} value={f.transactionDate} onChange={set('transactionDate')} aria-invalid={invalid('transactionDate')} aria-describedby={described('transactionDate')} aria-required="true" /><FieldError id="transactionDate-error" message={errors.transactionDate} /></div>
+              <div className="field"><label htmlFor="am">Disputed amount (INR)</label><input id="am" name="amount" inputMode="decimal" value={f.amount} onChange={set('amount')} placeholder="0.00" aria-invalid={invalid('amount')} aria-describedby={described('amount')} aria-required="true" /><FieldError id="amount-error" message={errors.amount} /></div>
+            </div>
+            <button type="button" className="primary" onClick={validateStep1} disabled={!!existing}>Validate &amp; continue →</button>
           </div>
-          <button className="primary" type="submit" disabled={busy || !!existing}>{busy ? 'Raising dispute…' : 'Raise dispute'}</button>
-        </div>
+        )}
+
+        {step1Done && (
+          <div className="panel accent-top">
+            <h2 style={{ fontSize: 16, marginBottom: 8 }}>Step 2 · Dispute statement &amp; submit</h2>
+            <div className="field">
+              <label htmlFor="st">What the customer says</label>
+              <textarea id="st" name="customerStatement" value={f.customerStatement} onChange={set('customerStatement')} placeholder="Describe what happened without entering any card number…" aria-invalid={invalid('customerStatement')} aria-describedby={described('customerStatement')} aria-required="true" />
+              <FieldError id="customerStatement-error" message={errors.customerStatement} />
+            </div>
+            <button className="primary" type="submit" disabled={busy || !!existing}>{busy ? 'Raising dispute…' : 'Raise dispute'}</button>
+          </div>
+        )}
       </form>
     </section>
   );

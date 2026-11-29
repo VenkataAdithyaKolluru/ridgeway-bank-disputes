@@ -21,6 +21,7 @@ export function ContactHome({ me }: { me: Me }) {
   const incomplete = all.filter((e) => !isFlagged(e) && !e.raisedCaseId && (e.missingFields?.length ?? 0) > 0);
   const ready = all.filter((e) => !isFlagged(e) && !e.raisedCaseId && (e.missingFields?.length ?? 0) === 0 && e.prefillDraft);
   const raised = all.filter((e) => !isFlagged(e) && e.raisedCaseId);
+  const atRiskCases = (cases.data ?? []).filter((c) => c.risk?.level !== 'on_track');
   const mine = (cases.data ?? [])
     .filter((c) => c.touchedBy.includes(me.userId))
     .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt))
@@ -30,13 +31,20 @@ export function ContactHome({ me }: { me: Me }) {
     <section aria-labelledby="ch-title">
       <div className="page-head">
         <div>
-          <h1 id="ch-title">Dashboard</h1>
-          <span className="sub">Work that needs you today.</span>
+          <h1 id="ch-title">Email Triage &amp; Intake Dashboard</h1>
+          <span className="sub">Total dispute emails, urgency breakdown, and approaching deadlines.</span>
         </div>
         <div className="row">
           <a className="button" href="#/emails">Email intake</a>
           <a className="button primary" href="#/intake">Manual intake</a>
         </div>
+      </div>
+
+      <div className="stats" aria-label="Email triage summary" style={{ marginBottom: 'var(--s4)' }}>
+        <div className="stat"><span className="small muted">Total dispute emails</span><strong>{all.length}</strong><span className="small muted">{ready.length} ready · {incomplete.length} incomplete</span></div>
+        <div className="stat"><span className="small muted">Urgent / flagged</span><strong style={{ color: urgent.length ? 'var(--danger)' : undefined }}>{urgent.length}</strong><span className="small muted">PAN, malware, or injection</span></div>
+        <div className="stat"><span className="small muted">Approaching deadlines</span><strong style={{ color: atRiskCases.length ? 'var(--warning)' : undefined }}>{atRiskCases.length}</strong><span className="small muted">At-risk or overdue cases</span></div>
+        <div className="stat"><span className="small muted">Already raised</span><strong>{raised.length}</strong><span className="small muted">Moved to Stage 2</span></div>
       </div>
 
       <section className="panel" aria-labelledby="urgent">

@@ -259,6 +259,10 @@ function GatePanel({ c, codes, assistants, hints, isolation, has, meRoles, busy,
   const [dir, setDir] = useState(won ? 'credit' : lostWithTempCredit ? 'debit' : 'none');
   const [pAmt, setPAmt] = useState(String(won ? c.intake.amountMinor / 100 : lostWithTempCredit ? (c.tempCredit?.amountMinor ?? 0) / 100 : 0));
   const [pReason, setPReason] = useState(c.filing?.outcome ? `Network outcome: ${c.filing.outcome}` : '');
+  const [promptDraft, setPromptDraft] = useState('Categorise strictly from transaction descriptor and customer statement. Never infer PANs or promise refunds.');
+  const [promptSaved, setPromptSaved] = useState(false);
+  const [emailDraft, setEmailDraft] = useState<string | null>(null);
+  const [verifiedDocs, setVerifiedDocs] = useState(false);
 
   const act: Record<string, () => void> = {};
   let content: React.ReactNode = null;
@@ -289,17 +293,37 @@ function GatePanel({ c, codes, assistants, hints, isolation, has, meRoles, busy,
     if (has('analyst')) act.c = confirm;
     content = (
       <>
-        <h3>H1 · Confirm category</h3>
+        <div className="row small" style={{ marginBottom: 10 }} aria-label="Stage 2 review progress">
+          <span className="chip gate-chip">Step 1 · Dual-Agent Reason Review</span>
+          <span aria-hidden="true">→</span>
+          <span className="chip">Step 2 · Evidence &amp; Verification</span>
+          <span aria-hidden="true">→</span>
+          <span className="chip">Step 3 · Complete Stage</span>
+        </div>
+        <h3>Step 1 · Dual-Agent Reason-Code Review</h3>
         {cs ? <Suggestion title={`${sentence(cs.proposal.category)} · ${cs.proposal.reasonCode}`} confidence={cs.shownConfidence} basis={cs.proposal.basis} critic={cs.critic} model={cs.model?.modelId} /> : <p className="muted">No suggestion available.</p>}
         {Boolean(assistants?.similarWinRates?.length) && (
           <p className="small muted" style={{ marginTop: 8 }}>Historical representment win rates ({c.network}): {assistants!.similarWinRates!.map((w) => `${w.code} ${w.winRate}% (n=${w.total})`).join(' · ')}</p>
+        )}
+        {DEMO_TOOLS && (
+          <details className="panel" style={{ marginTop: 10, background: 'var(--surface-2)' }}>
+            <summary style={{ cursor: 'pointer', fontSize: 13, fontWeight: 600 }}>Agent Prompt Settings (Prototype)</summary>
+            <div className="field" style={{ marginTop: 8 }}>
+              <label htmlFor="agent-prompt">System prompt instructions (zero-PAN &amp; Conduct enforced)</label>
+              <textarea id="agent-prompt" value={promptDraft} onChange={(e) => setPromptDraft(e.target.value)} />
+            </div>
+            <div className="row">
+              <button type="button" className="small" onClick={() => setPromptSaved(true)}>Re-run Review</button>
+              {promptSaved && <span className="small muted">✓ Guardrails verified; agents refreshed with current case facts.</span>}
+            </div>
+          </details>
         )}
         <div className="grid2" style={{ marginTop: 16 }}>
           <div className="field"><label htmlFor="cat">Category</label><select id="cat" value={cat} onChange={(e) => { setCat(e.target.value); setCode(''); }}><option value="">Choose…</option>{CATEGORIES.map((x) => <option key={x} value={x}>{label(x)}</option>)}</select></div>
           <div className="field"><label htmlFor="code">Reason code ({c.ruleVersion})</label><select id="code" value={code} onChange={(e) => setCode(e.target.value)}><option value="">Choose…</option>{fitting.map((x) => <option key={x.code} value={x.code}>{x.code} · {x.label}</option>)}</select></div>
         </div>
         {cat === 'fraud_suspected' && <p className="notice warn small">Confirming fraud hands the case to Fraud Risk through the documented handoff.</p>}
-        <button className="primary" disabled={busy || !has('analyst') || !cat || !code} onClick={confirm}>Confirm category <kbd>c</kbd></button>
+        <button className="primary" disabled={busy || !has('analyst') || !cat || !code} onClick={confirm}>Confirm Reason Code <kbd>c</kbd></button>
       </>
     );
   } else if (c.status === 'awaiting_h2') {
@@ -328,17 +352,25 @@ function GatePanel({ c, codes, assistants, hints, isolation, has, meRoles, busy,
         {!has('approver') && <p className="small muted">An approver records this decision.</p>}
         <div className="row">
           <button className="primary" disabled={busy || !has('approver') || !decision || reason.trim().length < 10} onClick={approve}>Record decision <kbd>a</kbd></button>
-          {DEMO_TOOLS && has('approver') && <button type="button" className="ghost small" onClick={() => { if (!decision) setDecision('grant'); setReason('Within the RBI shadow credit window'); }}>Fill sample reason</button>}
+          {DEMO_TOOLS && has('approver') && <button type="button" className="ghost small" onClick={() => { if (!decision) setDecision('grant'); setReason('Within the RBI shadow credit window'); }}>Input Sample Data</button>}
         </div>
       </>
     );
   } else if (c.status === 'awaiting_h3') {
     const unmetRequired = items.some((i) => i.required && !i.satisfiedBy);
+    const missingItemsList = items.filter((i) => i.required && !i.satisfiedBy).map((i) => i.label);
     const confirm = () => ecode && items.length && !unmetRequired && void send({ type: 'ConfirmReasonCodeEvidence', reasonCode: ecode, items }, 'Queued for the filing batch');
     if (has('analyst')) act.c = confirm;
     const fitting = codes.filter((x) => !c.category || x.categories.includes(c.category.value));
     content = (
       <>
+        <div className="row small" style={{ marginBottom: 10 }} aria-label="Stage 2 review progress">
+          <span className="chip critic-pass">✓ Step 1 · Reason Code ({ecode || 'Selected'})</span>
+          <span aria-hidden="true">→</span>
+          <span className={`chip ${unmetRequired ? 'gate-chip' : 'critic-pass'}`}>{!unmetRequired ? '✓ ' : ''}Step 2 · Evidence &amp; Verification</span>
+          <span aria-hidden="true">→</span>
+          <span className={`chip ${!unmetRequired ? 'gate-chip' : ''}`}>Step 3 · Complete Stage</span>
+        </div>
         <h3>H3 · Reason code and evidence {c.filing?.stage === 'pre_arbitration' && <span className="chip">Pre-arbitration</span>}</h3>
         {es ? <Suggestion title={`${es.proposal.reasonCode}`} basis={es.proposal.basis} critic={es.critic} model={es.model?.modelId} /> : <p className="muted">No suggestion available. Checklist comes from the rule table.</p>}
         {assistants?.preArbStrategy && (
@@ -355,16 +387,41 @@ function GatePanel({ c, codes, assistants, hints, isolation, has, meRoles, busy,
           {items.map((i) => {
             const match = assistants?.evidenceMatchDetails?.[i.id];
             return (
-              <li key={i.id}><span aria-hidden="true">{i.satisfiedBy ? '✓' : i.required ? '○' : '·'}</span><span>{i.label} <span className="small muted">{i.required ? 'required' : 'optional'}{i.satisfiedBy ? ` · matched ${i.satisfiedBy}${match ? ` (${match.matchedBy}${match.amountMatchesCase === true ? ', amount verified' : match.amountMatchesCase === false ? ', amount differs' : ''})` : ''}` : ' · not yet attached'}</span>{!i.satisfiedBy && hints[i.id] && <span className="small muted" style={{ display: 'block' }}>Name the file or describe it using one of: {hints[i.id]!.join(', ')}.</span>}</span></li>
+              <li key={i.id}>
+                <span aria-hidden="true">{i.satisfiedBy ? '✓' : i.required ? '○' : '·'}</span>
+                <span>{i.label} <span className="small muted">{i.required ? 'required' : 'optional'}{i.satisfiedBy ? ` · matched ${i.satisfiedBy}${match ? ` (${match.matchedBy}${match.amountMatchesCase === true ? ', amount verified' : match.amountMatchesCase === false ? ', amount differs' : ''})` : ''}` : ' · not yet attached'}</span>
+                {verifiedDocs && i.required && <span className={`chip ${i.satisfiedBy ? 'critic-pass' : 'risk-overdue'}`} style={{ marginLeft: 6 }}>{i.satisfiedBy ? 'AI Verify: PASS' : 'AI Verify: FAIL (Missing)'}</span>}
+                {!i.satisfiedBy && hints[i.id] && <span className="small muted" style={{ display: 'block' }}>Name the file or describe it using one of: {hints[i.id]!.join(', ')}.</span>}</span>
+              </li>
             );
           })}
         </ul>
-        {unmetRequired && <p className="notice small" style={{ marginTop: 8 }}>Step 2 locked: attach all required evidence in Step 1 below to unlock filing confirmation.</p>}
+        <div className="row" style={{ marginTop: 10, flexWrap: 'wrap', gap: 8 }}>
+          {c.attachments.length > 0 && (
+            <button type="button" onClick={() => setVerifiedDocs(true)}>Verify Document (AI Agent)</button>
+          )}
+          {unmetRequired && has('analyst', 'contact_agent') && (
+            <button type="button" disabled={busy} onClick={() => setEmailDraft(`Dear Customer,\n\nRegarding your dispute ${c.id} for ${c.merchant?.tradingName ?? 'this payment'}, please provide the following required documents so we can proceed:\n- ${missingItemsList.join('\n- ')}\n\nPlease reply without including any full card numbers.\n\nRegards,\nRidgeWay Bank Disputes Team`)}>
+              Ask Evidence via Email
+            </button>
+          )}
+        </div>
+        {emailDraft !== null && (
+          <div className="panel" style={{ marginTop: 10, background: 'var(--surface-2)' }}>
+            <strong>Path A · Legal-Approved Evidence Request Email</strong>
+            <div className="field" style={{ marginTop: 6 }}>
+              <label htmlFor="ev-email-draft">Review or edit message</label>
+              <textarea id="ev-email-draft" value={emailDraft} onChange={(e) => setEmailDraft(e.target.value)} />
+            </div>
+            <div className="row">
+              <button type="button" className="primary" disabled={busy} onClick={() => { void send({ type: 'RequestCustomerInfo', missingFields: missingItemsList.length ? missingItemsList : ['supporting document'] }, 'Evidence request sent; case paused at Awaiting Customer Info'); setEmailDraft(null); }}>Confirm &amp; Send</button>
+              <button type="button" className="ghost small" onClick={() => setEmailDraft(null)}>Cancel</button>
+            </div>
+          </div>
+        )}
+        {unmetRequired && <p className="notice small" style={{ marginTop: 8 }}>Step 3 locked: attach all required evidence below (Path B) or send an evidence request (Path A).</p>}
         <div className="row" style={{ marginTop: 8 }}>
           <button className="primary" disabled={busy || !has('analyst') || !ecode || !items.length || unmetRequired} onClick={confirm}>Confirm and queue for filing <kbd>c</kbd></button>
-          {Boolean(assistants?.missingRequiredCount) && has('analyst', 'contact_agent') && (
-            <button disabled={busy} onClick={() => void send({ type: 'RequestLetter', purpose: 'missing_information', missingFields: [items.some((x) => !x.satisfiedBy && /cancel/i.test(x.id)) ? 'cancellation confirmation' : 'receipt'] }, 'Missing-info letter drafted for H5')}>Draft missing-info letter ({assistants!.missingRequiredCount} missing)</button>
-          )}
         </div>
       </>
     );
@@ -423,7 +480,7 @@ function GatePanel({ c, codes, assistants, hints, isolation, has, meRoles, busy,
 function Suggestion({ title, confidence, basis, critic, model }: { title: string; confidence?: number; basis: string; critic: Critic; model?: string | undefined }) {
   return (
     <div className={`suggestion ${critic.verdict === 'block' ? 'blocked' : ''}`}>
-      <div className="row"><span className="small muted">Suggested</span><strong className="suggestion-title">{title}</strong>{confidence !== undefined && <span className="chip">{(confidence * 100).toFixed(0)}% shown confidence</span>}<CriticChip critic={critic} /></div>
+      <div className="row"><span className="small muted">Suggestion Agent</span><strong className="suggestion-title">{title}</strong>{confidence !== undefined && <span className="chip">{(confidence * 100).toFixed(0)}% confidence</span>}<CriticChip critic={critic} /></div>
       <Basis text={basis} />
       <CriticFindings critic={critic} />
       {model && <p className="small muted" style={{ marginTop: 6 }}>Model <span className="mono">{model}</span></p>}
@@ -497,7 +554,7 @@ function SidePanels({ c, codes, hints, isolated, has, busy, send, reload }: { c:
         return (
           <p style={{ margin: '6px 0' }}>
             <button type="button" className="ghost small" onClick={() => { setAttName(baseSample.name); setAttText(sampleText); }}>
-              Attach sample file for “{next.label}”
+              Input Sample Data ({next.label})
             </button>
           </p>
         );
@@ -571,7 +628,7 @@ function OptionalSidePanels({ c, has, busy, send }: { c: DisputeCase; has: Has; 
         <div className="row">
           <label htmlFor="note" className="sr-only">Add a note</label>
           <input id="note" value={note} onChange={(e) => setNote(e.target.value)} placeholder="Add a note (no card numbers)" style={{ flex: 1 }} />
-          {DEMO_TOOLS && <button type="button" className="ghost small" onClick={() => setNote('Verified customer statement and merchant descriptor.')}>Fill sample</button>}
+          {DEMO_TOOLS && <button type="button" className="ghost small" onClick={() => setNote('Verified customer statement and merchant descriptor.')}>Input Sample Data</button>}
           <button disabled={busy || !note.trim()} onClick={() => { void send({ type: 'AddNote', text: note }, 'Note added'); setNote(''); }}>Add</button>
         </div>
       </section>

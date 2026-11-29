@@ -124,7 +124,7 @@ export function Admin({ me }: { me: Me }) {
                   NETWORK_A: { reasonCodes: [{ code: 'A-10', label: 'Goods or services not received', categories: ['not_received'], chargebackWindowDays: 90, representmentWindowDays: 45, evidence: [{ id: 'receipt', label: 'Order confirmation', required: true }] }] },
                   NETWORK_B: { reasonCodes: [{ code: 'B-20', label: 'Duplicate processing', categories: ['duplicate'], chargebackWindowDays: 90, representmentWindowDays: 45, evidence: [{ id: 'statement', label: 'Duplicate statement entry', required: true }] }] },
                 },
-              }, null, 2))}>Load sample rule table</button>
+              }, null, 2))}>Input Sample Data</button>
               {impact && <span className={`chip ${impact.safeToSubmit ? 'critic-pass' : 'risk-overdue'}`}>{impact.safeToSubmit ? 'Safe to submit' : 'Issues detected'}</span>}
             </div>
             {impact && (
